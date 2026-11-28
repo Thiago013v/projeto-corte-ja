@@ -1,8 +1,16 @@
 import Rating from "@mui/material/Rating";
 import { LiaStarSolid } from "react-icons/lia";
+import ScheduleCard from "./_components/ScheduleCard";
 
 export default function PageBarberShop() {
   return (
+    <main className="flex flex-row justify-center items-center">
+      <ScheduleCard></ScheduleCard>
+    </main>
+  );
+}
+
+/*
     <main className="flex flex-col w-full h-full">
       <section className="bg-red-500 w-full h-[40%]"></section>
 
@@ -52,5 +60,4 @@ export default function PageBarberShop() {
         </aside>
       </section>
     </main>
-  );
-}
+*/
