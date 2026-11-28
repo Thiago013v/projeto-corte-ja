@@ -1,0 +1,29 @@
+"use client";
+
+import { createContext } from "react";
+import { useState } from "react";
+
+interface BarberShopContextType {
+  showScheduleCard: boolean;
+  setShowScheduleCard: (boolean: boolean) => void;
+}
+
+export const BarberShopContext = createContext<BarberShopContextType | null>(
+  null,
+);
+
+export default function BarberShopContextProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const [showScheduleCard, setShowScheduleCard] = useState<boolean>(false);
+
+  return (
+    <BarberShopContext.Provider
+      value={{ setShowScheduleCard, showScheduleCard }}
+    >
+      {children}
+    </BarberShopContext.Provider>
+  );
+}
