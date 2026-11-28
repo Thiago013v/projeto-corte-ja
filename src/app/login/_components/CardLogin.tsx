@@ -1,7 +1,6 @@
 "use client";
 
 import { ButtonGroup } from "@/components/ui/button-group";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { IoEyeOff } from "react-icons/io5";
@@ -9,6 +8,7 @@ import { IoEye } from "react-icons/io5";
 import { useState } from "react";
 import useLogin from "../_hooks/useLogin";
 import { Spinner } from "@/components/ui/spinner";
+import Input from "@/components/ui/InputCorteJa";
 
 export default function CardLogin() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
@@ -47,10 +47,9 @@ export default function CardLogin() {
             control={control}
             render={({ field }) => (
               <Input
-                className="h-10 bg-surface"
                 name={field.name}
-                id="email"
-                defaultValue={field.value}
+                id={field.name}
+                value={field.value}
                 onChange={field.onChange}
                 onBlur={field.onBlur}
                 ref={field.ref}
@@ -78,11 +77,10 @@ export default function CardLogin() {
               control={control}
               render={({ field }) => (
                 <Input
-                  className="h-10 bg-surface"
-                  name="password"
-                  id="password"
+                  name={field.name}
+                  id={field.name}
                   type={showPassword ? "text" : "password"}
-                  defaultValue={field.value}
+                  value={field.value}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
                   ref={field.ref}

@@ -1,7 +1,6 @@
 "use client";
 
 import { ButtonGroup } from "@/components/ui/button-group";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import Link from "next/link";
@@ -9,6 +8,7 @@ import { IoEyeOff } from "react-icons/io5";
 import { IoEye } from "react-icons/io5";
 import { useState } from "react";
 import { useCadaster } from "../_hooks/useCadaster";
+import Input from "@/components/ui/InputCorteJa";
 
 export default function CardCadaster() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
@@ -49,10 +49,9 @@ export default function CardCadaster() {
             control={control}
             render={({ field }) => (
               <Input
-                className="h-10 bg-surface"
                 name={field.name}
-                id="fullName"
-                defaultValue={field.value}
+                id={field.name}
+                value={field.value}
                 ref={field.ref}
                 onChange={field.onChange}
                 onBlur={field.onBlur}
@@ -77,10 +76,9 @@ export default function CardCadaster() {
             control={control}
             render={({ field }) => (
               <Input
-                className="h-10 bg-surface"
                 name={field.name}
-                id="email"
-                defaultValue={field.value}
+                id={field.name}
+                value={field.value}
                 ref={field.ref}
                 onChange={field.onChange}
                 onBlur={field.onBlur}
@@ -106,10 +104,9 @@ export default function CardCadaster() {
               control={control}
               render={({ field }) => (
                 <Input
-                  className="h-10 bg-surface"
                   name={field.name}
-                  id="password"
-                  defaultValue={field.value}
+                  id={field.name}
+                  value={field.value}
                   ref={field.ref}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
@@ -145,10 +142,9 @@ export default function CardCadaster() {
               control={control}
               render={({ field }) => (
                 <Input
-                  className="h-10 bg-surface"
                   name={field.name}
-                  id="confirmPassword"
-                  defaultValue={field.value}
+                  id={field.name}
+                  value={field.value}
                   ref={field.ref}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
