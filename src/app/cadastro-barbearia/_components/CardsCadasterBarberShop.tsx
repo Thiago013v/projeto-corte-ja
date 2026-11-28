@@ -105,8 +105,7 @@ export default function CardsCadasterBarberShop() {
                 name="cep"
                 control={control}
                 render={({ field }) => (
-                  <input
-                    className="h-10 bg-surface rounded-md border border-black p-2"
+                  <Input
                     id={field.name}
                     name={field.name}
                     onChange={(e: ChangeEvent<HTMLInputElement>) => {
@@ -116,7 +115,7 @@ export default function CardsCadasterBarberShop() {
                     onBlur={field.onBlur}
                     ref={field.ref}
                     value={field.value}
-                  ></input>
+                  ></Input>
                 )}
               ></Controller>
             </div>
