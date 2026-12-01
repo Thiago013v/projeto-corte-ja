@@ -23,3 +23,35 @@ export async function cadasterBarberShop(
 
   return;
 }
+
+export async function RatingBarberShop(
+  barberShopId: string | undefined,
+  userId: string | undefined,
+  rating: number | undefined,
+) {
+  const supabase = await createClient();
+
+  await supabase.from("rating_barber_shop").insert({
+    user_id: userId,
+    barber_shop_id: barberShopId,
+    rating: rating,
+  });
+}
+
+export async function UpdateRatingBarberShop(
+  barberShopId: string | undefined,
+  userId: string | undefined,
+  rating: number | undefined,
+) {
+  const supabase = await createClient();
+
+  await supabase
+    .from("rating_barber_shop")
+    .update({
+      user_id: userId,
+      barber_shop_id: barberShopId,
+      rating: rating,
+    })
+    .eq("barber_shop_id", barberShopId)
+    .eq("user_id", userId);
+}
