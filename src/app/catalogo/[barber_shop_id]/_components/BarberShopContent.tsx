@@ -2,11 +2,19 @@
 
 import Rating from "@mui/material/Rating";
 import { LiaStarSolid } from "react-icons/lia";
-import ScheduleCard from "./_components/ScheduleCard";
-import useBarberShopContext from "./_hooks/useBarberShopContext";
+import ScheduleCard from "../_components/ScheduleCard";
+import useBarberShopContext from "../_hooks/useBarberShopContext";
+import { use } from "react";
 
-export default function PageBarberShop() {
+export default function BarberShopContent({
+  params,
+}: {
+  params: Promise<{ barber_shop_id: string }>;
+}) {
+  const { barber_shop_id } = use(params);
   const { setShowScheduleCard, showScheduleCard } = useBarberShopContext();
+
+  console.log(barber_shop_id);
 
   return (
     <>
@@ -21,10 +29,10 @@ export default function PageBarberShop() {
           <div className="flex flex-col">
             <h1 className="text-3xl">Nome da Barbearia</h1>
             <div className="flex flex-row items-center mt-4 gap-2">
-              <h2 className="flex flex-row text-2xl">Avaliação:</h2>
+              <h2 className="flex flex-row text-2xl">Avalie essa barbearia:</h2>
               <Rating
                 readOnly={true}
-                value={3}
+                value={0}
                 icon={<LiaStarSolid />}
                 emptyIcon={<LiaStarSolid className="text-zinc-300" />}
               ></Rating>
