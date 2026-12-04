@@ -17,6 +17,7 @@ import { createClient } from "@/lib/supabase/client";
 import barberShopType from "../_type/barberShopType";
 import { Suspense } from "react";
 import RatingBarberShopComponent from "./RatingBarberShopComponent";
+import { UpdateBarberShopName } from "@/lib/supabase/barberShop";
 
 export default function BarberShopContent({
   params,
@@ -110,6 +111,17 @@ export default function BarberShopContent({
                       setNameBarber(e.target.value)
                     }
                     ref={refBarberShopName}
+                    onBlur={async () => {
+                      const supabase = createClient();
+
+                      const { data } = await supabase.auth.getUser();
+
+                      UpdateBarberShopName(
+                        data.user?.id,
+                        barber_shop_id,
+                        nameBarber
+                      );
+                    }}
                   ></input>
                   <FaEdit
                     className="text-2xl cursor-pointer"
@@ -128,6 +140,7 @@ export default function BarberShopContent({
                   barberShopId={barber_shop_id}
                   newRating={newRating}
                   setNewRating={setNewRating}
+                  isBarber={isBarber}
                 ></RatingBarberShopComponent>
               </div>
               <article className="flex flex-col gap-2 w-[80%] mt-4">

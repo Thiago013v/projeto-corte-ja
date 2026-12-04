@@ -10,14 +10,17 @@ export default function RatingBarberShopComponent({
   barberShopId,
   newRating,
   setNewRating,
+  isBarber,
 }: {
   barberShopId: string;
   newRating: number;
   setNewRating: (newRating: number) => void;
+  isBarber: boolean;
 }) {
   return (
     <Rating
       name="simple-controlled"
+      readOnly={isBarber && true}
       onChange={async (event, newValue) => {
         setNewRating(newValue ?? 0);
 
@@ -35,7 +38,7 @@ export default function RatingBarberShopComponent({
           await UpdateRatingBarberShop(
             barberShopId,
             data.user?.id,
-            newValue ?? 0,
+            newValue ?? 0
           );
 
           return;
