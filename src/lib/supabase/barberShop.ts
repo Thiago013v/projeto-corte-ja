@@ -81,7 +81,7 @@ export async function UpdateBarberShopName(
 
   const barberShopInfo = await supabase
     .from("barber_shop")
-    .select("barber_shop_id barber_id")
+    .select("barber_shop_id, barber_id")
     .eq("barber_shop_id", barberShopId)
     .eq("barber_id", userId);
 
@@ -92,7 +92,9 @@ export async function UpdateBarberShopName(
 
   if (
     !barberShopInfo.data ||
-    barberShopInfo.data[0].length <= 0 ||
+    barberShopInfo.data.length <= 0 ||
+    !barberShopInfo.data[0].barber_id ||
+    !barberShopInfo.data[0].barber_shop_id ||
     !userInfo.data ||
     userInfo.data.length <= 0 ||
     userInfo.data[0].role !== "barber"
@@ -103,6 +105,5 @@ export async function UpdateBarberShopName(
   await supabase
     .from("barber_shop")
     .update({ barber_shop_name: newName })
-    .eq("barber_shop_id", barberShopId)
-    .eq("barber_id", userId);
+    .eq("barber_shop_id", barberShopId);
 }

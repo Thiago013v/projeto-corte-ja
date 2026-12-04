@@ -116,7 +116,7 @@ export default function BarberShopContent({
 
                       const { data } = await supabase.auth.getUser();
 
-                      UpdateBarberShopName(
+                      await UpdateBarberShopName(
                         data.user?.id,
                         barber_shop_id,
                         nameBarber
