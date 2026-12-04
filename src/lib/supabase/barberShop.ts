@@ -4,7 +4,7 @@ import { createClient } from "./server";
 import type { cadasterBarberShopType } from "@/app/cadastro-barbearia/_hooks/useCadasterBarberShop";
 
 export async function cadasterBarberShop(
-  dataBarberShop: cadasterBarberShopType,
+  dataBarberShop: cadasterBarberShopType
 ) {
   const supabase = await createClient();
 
@@ -27,9 +27,18 @@ export async function cadasterBarberShop(
 export async function RatingBarberShop(
   barberShopId: string | undefined,
   userId: string | undefined,
-  rating: number | undefined,
+  rating: number | undefined
 ) {
   const supabase = await createClient();
+
+  const userInfo = await supabase
+    .from("users")
+    .select("role")
+    .eq("user_id", userId);
+
+  if (!userInfo.data || userInfo.data[0].role !== "barber") {
+    return;
+  }
 
   await supabase.from("rating_barber_shop").insert({
     user_id: userId,
@@ -41,17 +50,59 @@ export async function RatingBarberShop(
 export async function UpdateRatingBarberShop(
   barberShopId: string | undefined,
   userId: string | undefined,
-  rating: number | undefined,
+  rating: number | undefined
 ) {
   const supabase = await createClient();
+
+  const userInfo = await supabase
+    .from("users")
+    .select("role")
+    .eq("user_id", userId);
+
+  if (!userInfo.data || userInfo.data[0].role !== "barber") {
+    return;
+  }
 
   await supabase
     .from("rating_barber_shop")
     .update({
-      user_id: userId,
-      barber_shop_id: barberShopId,
       rating: rating,
     })
     .eq("barber_shop_id", barberShopId)
     .eq("user_id", userId);
+}
+
+export async function UpdateBarberShopName(
+  userId: string | undefined,
+  barberShopId: string | undefined,
+  newName: string
+) {
+  const supabase = await createClient();
+
+  const barberShopInfo = await supabase
+    .from("barber_shop")
+    .select("barber_shop_id barber_id")
+    .eq("barber_shop_id", barberShopId)
+    .eq("barber_id", userId);
+
+  const userInfo = await supabase
+    .from("users")
+    .select("role")
+    .eq("user_id", userId);
+
+  if (
+    !barberShopInfo.data ||
+    barberShopInfo.data[0].length <= 0 ||
+    !userInfo.data ||
+    userInfo.data.length <= 0 ||
+    userInfo.data[0].role !== "barber"
+  ) {
+    return;
+  }
+
+  await supabase
+    .from("barber_shop")
+    .update({ barber_shop_name: newName })
+    .eq("barber_shop_id", barberShopId)
+    .eq("barber_id", userId);
 }

@@ -2,9 +2,17 @@
 
 import Rating from "@mui/material/Rating";
 import { LiaStarSolid } from "react-icons/lia";
+import { FaEdit } from "react-icons/fa";
 import ScheduleCard from "../_components/ScheduleCard";
 import useBarberShopContext from "../_hooks/useBarberShopContext";
-import { use, useEffect, useState } from "react";
+import {
+  ChangeEvent,
+  use,
+  useEffect,
+  useState,
+  useRef,
+  RefObject,
+} from "react";
 import { createClient } from "@/lib/supabase/client";
 import barberShopType from "../_type/barberShopType";
 import { Suspense } from "react";
@@ -12,14 +20,19 @@ import RatingBarberShopComponent from "./RatingBarberShopComponent";
 
 export default function BarberShopContent({
   params,
+  barber,
 }: {
   params: Promise<{ barber_shop_id: string }>;
+  barber: boolean;
 }) {
   const { barber_shop_id } = use(params);
   const { setShowScheduleCard, showScheduleCard } = useBarberShopContext();
   const [barberShop, setBarberShop] = useState<barberShopType | null>(null);
   const [ratingBarberShop, setRatingBarberShop] = useState<number>(0);
   const [newRating, setNewRating] = useState<number>(0);
+  const [isBarber, setIsBarber] = useState<boolean>(barber);
+  const [nameBarber, setNameBarber] = useState<string>("");
+  const refBarberShopName = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     async function getBarberShop() {
@@ -38,6 +51,11 @@ export default function BarberShopContent({
         .eq("barber_shop_id", barber_shop_id)
         .eq("user_id", user.data.user?.id);
 
+      const barberShopInfo = await supabase
+        .from("barber_shop")
+        .select("*")
+        .eq("barber_shop_id", barber_shop_id);
+
       if (data) {
         const BarberShopObject: barberShopType = data[0];
 
@@ -47,6 +65,10 @@ export default function BarberShopContent({
 
         if (ratingUser.data) {
           setNewRating(ratingUser?.data[0]?.rating ?? 0);
+        }
+
+        if (barberShopInfo.data && barberShopInfo.data.length > 0) {
+          setNameBarber(barberShopInfo?.data[0]?.barber_shop_name);
         }
 
         setBarberShop(BarberShopObject);
@@ -64,7 +86,10 @@ export default function BarberShopContent({
 
       <Suspense fallback={<p>Carregando...</p>}>
         <main
-          className={`flex flex-col w-full h-full ${showScheduleCard && "blur-md brightness-50 pointer-events-none select-none"}`}
+          className={`flex flex-col w-full h-full ${
+            showScheduleCard &&
+            "blur-md brightness-50 pointer-events-none select-none"
+          }`}
         >
           <section className="bg-red-500 w-full h-[40%] flex flex-col justify-end items-end p-3">
             <Rating
@@ -76,7 +101,24 @@ export default function BarberShopContent({
           </section>
           <section className="flex flex-row justify-between w-full pl-4 pr-4 mt-4">
             <div className="flex flex-col">
-              <h1 className="text-3xl">{barberShop?.barber_shop_name}</h1>
+              {isBarber ? (
+                <div className="flex flex-row justify-center items-center">
+                  <input
+                    className="text-3xl"
+                    value={nameBarber}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                      setNameBarber(e.target.value)
+                    }
+                    ref={refBarberShopName}
+                  ></input>
+                  <FaEdit
+                    className="text-2xl cursor-pointer"
+                    onClick={() => refBarberShopName.current?.focus()}
+                  />
+                </div>
+              ) : (
+                <h1 className="text-3xl">{barberShop?.barber_shop_name}</h1>
+              )}
               <div className="flex flex-row items-center mt-4 gap-2">
                 <h2 className="flex flex-row text-2xl">
                   Avalie essa barbearia:

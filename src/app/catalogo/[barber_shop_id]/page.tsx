@@ -1,4 +1,4 @@
-import BarberShopContent from "./_components/BarberShopContent";
+import VerifyIsBarber from "./_components/VerifyIsBarber";
 import { Suspense } from "react";
 import { Spinner } from "@/components/ui/spinner";
 
@@ -12,7 +12,7 @@ export default async function PageBarberShop({
       <Suspense
         fallback={<Spinner className="w-100 h-25 text-secondary"></Spinner>}
       >
-        <BarberShopContent params={params}></BarberShopContent>
+        <VerifyIsBarber params={params}></VerifyIsBarber>
       </Suspense>
     </div>
   );
