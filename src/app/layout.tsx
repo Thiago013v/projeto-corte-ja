@@ -19,31 +19,32 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const [user, setUser] = useState<object | null>(null);
-  const [isBarber, setIsBarber] = useState<boolean>(false);
+  const [isBarber, setIsBarber] = useState<boolean | undefined>(false);
+  const [barberShopId, setBarberShopId] = useState<string>("");
 
   useEffect(() => {
     const supabase = createClient();
 
     supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user ?? null);
-    });
 
-    async function confirmBarberUser() {
-      const userInfo = await supabase.from("users").select("role");
+      if (session?.user.user_metadata?.role === "barber") {
+        setIsBarber(true);
+      }
 
-      if (userInfo.data && userInfo.data?.length > 0) {
-        if (userInfo.data[0].role) {
-          const userRole: string = userInfo.data[0].role;
+      async function confirmBarberShop() {
+        const barberShop = await supabase
+          .from("barber_shop")
+          .select("barber_shop_id")
+          .eq("barber_id", session?.user.id);
 
-          if (userRole === "barber") {
-            setIsBarber(true);
-            return;
-          }
+        if (barberShop.data && barberShop.data.length > 0) {
+          setBarberShopId(barberShop.data[0].barber_shop_id);
         }
       }
-    }
 
-    confirmBarberUser();
+      confirmBarberShop();
+    });
   }, []);
 
   return (
@@ -65,7 +66,9 @@ export default function RootLayout({
 
             <nav>
               <ul
-                className={`flex flex-row ${isBarber && "flex-wrap"} justify-center items-center gap-8`}
+                className={`flex flex-row ${
+                  isBarber && "flex-wrap"
+                } justify-center items-center gap-8`}
               >
                 <li>
                   <Link
@@ -84,13 +87,24 @@ export default function RootLayout({
                   </Link>
                 </li>
                 <li>
-                  {user && isBarber && (
+                  {user && isBarber && barberShopId === "" ? (
                     <Link
-                      href="/cadastro-barbearia"
+                      href={"/cadastro-barbearia"}
                       className="bg-secondary p-2 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem]"
                     >
                       Cadastrar Barbearia
                     </Link>
+                  ) : (
+                    user &&
+                    isBarber &&
+                    barberShopId && (
+                      <Link
+                        href={`/catalogo/${barberShopId}`}
+                        className="bg-secondary p-2 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem]"
+                      >
+                        Acessar Barbearia
+                      </Link>
+                    )
                   )}
                 </li>
                 <li>
