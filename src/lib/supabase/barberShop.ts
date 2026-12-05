@@ -105,5 +105,43 @@ export async function UpdateBarberShopName(
   await supabase
     .from("barber_shop")
     .update({ barber_shop_name: newName })
-    .eq("barber_shop_id", barberShopId);
+    .eq("barber_shop_id", barberShopId)
+    .eq("barber_id", userId);
+}
+
+export async function UpdateBarberShopDescription(
+  userId: string | undefined,
+  barberShopId: string | undefined,
+  newDescription: string,
+) {
+  const supabase = await createClient();
+
+  const barberShopInfo = await supabase
+    .from("barber_shop")
+    .select("barber_shop_id, barber_id")
+    .eq("barber_shop_id", barberShopId)
+    .eq("barber_id", userId);
+
+  const userInfo = await supabase
+    .from("users")
+    .select("role")
+    .eq("user_id", userId);
+
+  if (
+    !barberShopInfo.data ||
+    barberShopInfo.data.length <= 0 ||
+    !barberShopInfo.data[0].barber_id ||
+    !barberShopInfo.data[0].barber_shop_id ||
+    !userInfo.data ||
+    userInfo.data.length <= 0 ||
+    userInfo.data[0].role !== "barber"
+  ) {
+    return;
+  }
+
+  await supabase
+    .from("barber_shop")
+    .update({ description: newDescription })
+    .eq("barber_shop_id", barberShopId)
+    .eq("barber_id", userId);
 }

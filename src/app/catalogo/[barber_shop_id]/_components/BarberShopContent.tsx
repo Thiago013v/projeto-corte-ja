@@ -83,7 +83,7 @@ export default function BarberShopContent({
   return (
     <>
       <ScheduleCard></ScheduleCard>
-      <EditDescription></EditDescription>
+      <EditDescription barberShopId={barber_shop_id}></EditDescription>
 
       <Suspense fallback={<p>Carregando...</p>}>
         <main
@@ -103,7 +103,7 @@ export default function BarberShopContent({
           <section className="flex flex-row justify-between w-full pl-4 pr-4 mt-4">
             <div className="flex flex-col">
               {isBarber ? (
-                <div className="flex flex-row justify-center items-center">
+                <div className="flex flex-row items-center">
                   <input
                     className="text-3xl"
                     value={nameBarber}
