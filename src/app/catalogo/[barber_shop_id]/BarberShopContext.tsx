@@ -6,6 +6,8 @@ import { useState } from "react";
 interface BarberShopContextType {
   showScheduleCard: boolean;
   setShowScheduleCard: (boolean: boolean) => void;
+  showEditDescriptionCard: boolean;
+  setShowEditDescriptionCard: (boolean: boolean) => void;
 }
 
 export const BarberShopContext = createContext<BarberShopContextType | null>(
@@ -18,10 +20,17 @@ export default function BarberShopContextProvider({
   children: React.ReactNode;
 }) {
   const [showScheduleCard, setShowScheduleCard] = useState<boolean>(false);
+  const [showEditDescriptionCard, setShowEditDescriptionCard] =
+    useState<boolean>(false);
 
   return (
     <BarberShopContext.Provider
-      value={{ setShowScheduleCard, showScheduleCard }}
+      value={{
+        setShowScheduleCard,
+        showScheduleCard,
+        showEditDescriptionCard,
+        setShowEditDescriptionCard,
+      }}
     >
       {children}
     </BarberShopContext.Provider>

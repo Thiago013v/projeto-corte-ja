@@ -4,7 +4,7 @@ import { createClient } from "./server";
 import type { cadasterBarberShopType } from "@/app/cadastro-barbearia/_hooks/useCadasterBarberShop";
 
 export async function cadasterBarberShop(
-  dataBarberShop: cadasterBarberShopType
+  dataBarberShop: cadasterBarberShopType,
 ) {
   const supabase = await createClient();
 
@@ -27,7 +27,7 @@ export async function cadasterBarberShop(
 export async function RatingBarberShop(
   barberShopId: string | undefined,
   userId: string | undefined,
-  rating: number | undefined
+  rating: number | undefined,
 ) {
   const supabase = await createClient();
 
@@ -50,7 +50,7 @@ export async function RatingBarberShop(
 export async function UpdateRatingBarberShop(
   barberShopId: string | undefined,
   userId: string | undefined,
-  rating: number | undefined
+  rating: number | undefined,
 ) {
   const supabase = await createClient();
 
@@ -75,7 +75,7 @@ export async function UpdateRatingBarberShop(
 export async function UpdateBarberShopName(
   userId: string | undefined,
   barberShopId: string | undefined,
-  newName: string
+  newName: string,
 ) {
   const supabase = await createClient();
 

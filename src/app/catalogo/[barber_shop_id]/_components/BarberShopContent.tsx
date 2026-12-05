@@ -5,19 +5,13 @@ import { LiaStarSolid } from "react-icons/lia";
 import { FaEdit } from "react-icons/fa";
 import ScheduleCard from "../_components/ScheduleCard";
 import useBarberShopContext from "../_hooks/useBarberShopContext";
-import {
-  ChangeEvent,
-  use,
-  useEffect,
-  useState,
-  useRef,
-  RefObject,
-} from "react";
+import { ChangeEvent, use, useEffect, useState, useRef } from "react";
 import { createClient } from "@/lib/supabase/client";
 import barberShopType from "../_type/barberShopType";
 import { Suspense } from "react";
 import RatingBarberShopComponent from "./RatingBarberShopComponent";
 import { UpdateBarberShopName } from "@/lib/supabase/barberShop";
+import EditDescription from "./EditDescription";
 
 export default function BarberShopContent({
   params,
@@ -27,7 +21,12 @@ export default function BarberShopContent({
   barber: boolean;
 }) {
   const { barber_shop_id } = use(params);
-  const { setShowScheduleCard, showScheduleCard } = useBarberShopContext();
+  const {
+    setShowScheduleCard,
+    showScheduleCard,
+    showEditDescriptionCard,
+    setShowEditDescriptionCard,
+  } = useBarberShopContext();
   const [barberShop, setBarberShop] = useState<barberShopType | null>(null);
   const [ratingBarberShop, setRatingBarberShop] = useState<number>(0);
   const [newRating, setNewRating] = useState<number>(0);
@@ -84,11 +83,12 @@ export default function BarberShopContent({
   return (
     <>
       <ScheduleCard></ScheduleCard>
+      <EditDescription></EditDescription>
 
       <Suspense fallback={<p>Carregando...</p>}>
         <main
           className={`flex flex-col w-full h-full ${
-            showScheduleCard &&
+            (showScheduleCard || showEditDescriptionCard) &&
             "blur-md brightness-50 pointer-events-none select-none"
           }`}
         >
@@ -119,7 +119,7 @@ export default function BarberShopContent({
                       await UpdateBarberShopName(
                         data.user?.id,
                         barber_shop_id,
-                        nameBarber
+                        nameBarber,
                       );
                     }}
                   ></input>
@@ -146,6 +146,14 @@ export default function BarberShopContent({
               <article className="flex flex-col gap-2 w-[80%] mt-4">
                 <h2 className="text-2xl">Descrição:</h2>
                 <p>{barberShop?.description}</p>
+                {isBarber && (
+                  <button
+                    className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[50%]"
+                    onClick={() => setShowEditDescriptionCard(true)}
+                  >
+                    Editar Descrição
+                  </button>
+                )}
               </article>
               <div className="flex flex-row gap-2 mt-4">
                 <h2>CNPJ: {barberShop?.cnpj}</h2>

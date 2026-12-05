@@ -10,7 +10,17 @@ export default function useBarberShopContext() {
     );
   }
 
-  const { setShowScheduleCard, showScheduleCard } = response;
+  const {
+    setShowScheduleCard,
+    showScheduleCard,
+    setShowEditDescriptionCard,
+    showEditDescriptionCard,
+  } = response;
 
-  return { setShowScheduleCard, showScheduleCard };
+  return {
+    setShowScheduleCard,
+    showScheduleCard,
+    setShowEditDescriptionCard,
+    showEditDescriptionCard,
+  };
 }

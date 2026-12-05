@@ -38,7 +38,7 @@ export default function RatingBarberShopComponent({
           await UpdateRatingBarberShop(
             barberShopId,
             data.user?.id,
-            newValue ?? 0
+            newValue ?? 0,
           );
 
           return;
