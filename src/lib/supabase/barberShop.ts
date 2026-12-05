@@ -14,12 +14,10 @@ export async function cadasterBarberShop(
     barber_id: data.user?.id,
     barber_shop_name: dataBarberShop.barberShopName,
     cnpj: dataBarberShop.cnpj,
-    cep: Number(dataBarberShop.cep),
+    cep: dataBarberShop.cep,
     state: dataBarberShop.state.toLowerCase(),
     city: dataBarberShop.city,
     street_number: dataBarberShop.numberAddress,
     street_address: dataBarberShop.address,
   });
-
-  return;
 }

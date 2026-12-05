@@ -1,9 +1,3 @@
-/* COISAS A SE FAZER:
-
-  1 - PERMITIR O CADASTRO DE BARBEARIA
-
-*/
-
 import { useForm } from "react-hook-form";
 import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -15,13 +9,13 @@ const cadasterBarberShopSchema = yup.object({
   cnpj: yup
     .string()
     .required("*Este campo é obrigatório")
-    .min(14, "*O CNPJ deve conter 14 caracteres")
-    .max(14, "O CNPJ deve conter 14 caracteres"),
+    .min(18, "*O CNPJ deve conter 14 caracteres")
+    .max(18, "O CNPJ deve conter 14 caracteres"),
   cep: yup
     .string()
     .required("*Este campo é obrigatório")
-    .min(8, "*O CEP deve conter 8 dígitos")
-    .max(8, "*O CEP deve conter 8 dígitos"),
+    .min(9, "*O CEP deve conter 8 dígitos")
+    .max(9, "*O CEP deve conter 8 dígitos"),
   state: yup.string().required("*Este campo é obrigatório"),
   city: yup.string().required("*Este campo é obrigatório"),
   address: yup.string().required("*Este campo é obrigatório"),
@@ -52,8 +46,10 @@ export default function useCadasterBarberShop() {
   });
 
   const getCep = async (userCep: string) => {
-    if (userCep.length === 8) {
-      const response = await fetch(`https://viacep.com.br/ws/${userCep}/json/`);
+    if (userCep.length === 9) {
+      const response = await fetch(
+        `https://viacep.com.br/ws/${userCep.replace("-", "")}/json/`,
+      );
       const data: CepType = await response.json();
 
       setValues({

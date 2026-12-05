@@ -18,9 +18,10 @@ import {
   North,
 } from "../../../lib/states/states";
 import useCadasterBarberShop from "../_hooks/useCadasterBarberShop";
-import { ChangeEvent } from "react";
 import { cadasterBarberShop } from "@/lib/supabase/barberShop";
-import Input from "@/components/ui/InputCorteJa";
+import InputCorteJa from "@/components/ui/InputCorteJa";
+import { Input } from "the-mask-input";
+import { ChangeEvent } from "react";
 
 export default function CardsCadasterBarberShop() {
   const { Controller, control, errors, handleSubmit, getCep } =
@@ -50,14 +51,14 @@ export default function CardsCadasterBarberShop() {
                 name="barberShopName"
                 control={control}
                 render={({ field }) => (
-                  <Input
+                  <InputCorteJa
                     id={field.name}
                     name={field.name}
                     onChange={field.onChange}
                     onBlur={field.onBlur}
                     ref={field.ref}
                     value={field.value}
-                  ></Input>
+                  ></InputCorteJa>
                 )}
               ></Controller>
             </div>
@@ -83,7 +84,9 @@ export default function CardsCadasterBarberShop() {
                     onChange={field.onChange}
                     onBlur={field.onBlur}
                     ref={field.ref}
-                    value={field.value}
+                    value={field.value.toUpperCase()}
+                    className="h-10 bg-surface rounded-md border border-black p-2"
+                    mask="cnpj"
                   ></Input>
                 )}
               ></Controller>
@@ -97,16 +100,11 @@ export default function CardsCadasterBarberShop() {
                 CEP
               </label>
 
-              {errors.cep && (
-                <p className="text-red-500">{errors.cep.message}</p>
-              )}
-
               <Controller
                 name="cep"
                 control={control}
                 render={({ field }) => (
-                  <input
-                    className="h-10 bg-surface rounded-md border border-black p-2"
+                  <Input
                     id={field.name}
                     name={field.name}
                     onChange={(e: ChangeEvent<HTMLInputElement>) => {
@@ -115,10 +113,16 @@ export default function CardsCadasterBarberShop() {
                     }}
                     onBlur={field.onBlur}
                     ref={field.ref}
-                    value={field.value}
-                  ></input>
+                    value={field.value.toUpperCase()}
+                    className="h-10 bg-surface rounded-md border border-black p-2"
+                    mask="cep"
+                  ></Input>
                 )}
               ></Controller>
+
+              {errors.cep && (
+                <p className="text-red-500">{errors.cep.message}</p>
+              )}
             </div>
             <div className="flex flex-col gap-2 w-[70%]">
               <label
@@ -240,14 +244,14 @@ export default function CardsCadasterBarberShop() {
                 name="city"
                 control={control}
                 render={({ field }) => (
-                  <Input
+                  <InputCorteJa
                     id={field.name}
                     name={field.name}
                     onChange={field.onChange}
                     onBlur={field.onBlur}
                     ref={field.ref}
                     value={field.value}
-                  ></Input>
+                  ></InputCorteJa>
                 )}
               ></Controller>
             </div>
@@ -267,14 +271,14 @@ export default function CardsCadasterBarberShop() {
                 name="address"
                 control={control}
                 render={({ field }) => (
-                  <Input
+                  <InputCorteJa
                     id={field.name}
                     name={field.name}
                     onChange={field.onChange}
                     onBlur={field.onBlur}
                     ref={field.ref}
                     value={field.value}
-                  ></Input>
+                  ></InputCorteJa>
                 )}
               ></Controller>
             </div>
@@ -294,14 +298,14 @@ export default function CardsCadasterBarberShop() {
                 name="numberAddress"
                 control={control}
                 render={({ field }) => (
-                  <Input
+                  <InputCorteJa
                     id={field.name}
                     name={field.name}
                     onChange={field.onChange}
                     onBlur={field.onBlur}
                     ref={field.ref}
                     value={field.value}
-                  ></Input>
+                  ></InputCorteJa>
                 )}
               ></Controller>
             </div>

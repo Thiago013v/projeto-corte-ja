@@ -11,7 +11,7 @@ interface InputType {
   type?: "text" | "password";
 }
 
-export default function Input({
+export default function InputCorteJa({
   id,
   name,
   onChange,
