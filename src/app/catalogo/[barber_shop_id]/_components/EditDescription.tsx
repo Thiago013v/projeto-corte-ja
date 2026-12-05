@@ -4,20 +4,36 @@ import { motion } from "motion/react";
 import { AnimatePresence } from "motion/react";
 import useBarberShopContext from "../_hooks/useBarberShopContext";
 import { IoIosClose } from "react-icons/io";
-import { ChangeEvent, RefObject, useState } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 import { UpdateBarberShopDescription } from "@/lib/supabase/barberShop";
 import { createClient } from "@/lib/supabase/client";
 
 export default function EditDescription({
   barberShopId,
-  refBarberShopDescriptionCard,
 }: {
   barberShopId: string;
-  refBarberShopDescriptionCard: RefObject<HTMLDivElement | null>;
 }) {
   const { showEditDescriptionCard, setShowEditDescriptionCard } =
     useBarberShopContext();
   const [newDescription, setNewDescription] = useState<string>("");
+
+  useEffect(() => {
+    async function updateDescriptionState() {
+      const supabase = createClient();
+
+      const { data } = await supabase
+        .from("barber_shop")
+        .select("description")
+        .eq("barber_shop_id", barberShopId);
+
+      if (data && data.length > 0) {
+        setNewDescription(data[0].description);
+      }
+      return;
+    }
+
+    updateDescriptionState();
+  }, [barberShopId]);
 
   return (
     <AnimatePresence initial={false}>
@@ -27,7 +43,6 @@ export default function EditDescription({
           initial={{ opacity: 0 }}
           exit={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          ref={refBarberShopDescriptionCard}
         >
           <h2 className="text-2xl font-bold mb-6">
             Edite a descrição da sua barbearia

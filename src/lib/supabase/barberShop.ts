@@ -72,10 +72,9 @@ export async function UpdateRatingBarberShop(
     .eq("user_id", userId);
 }
 
-export async function UpdateBarberShopName(
-  userId: string | undefined,
+async function verifyIsBarber(
   barberShopId: string | undefined,
-  newName: string,
+  userId: string | undefined,
 ) {
   const supabase = await createClient();
 
@@ -99,6 +98,22 @@ export async function UpdateBarberShopName(
     userInfo.data.length <= 0 ||
     userInfo.data[0].role !== "barber"
   ) {
+    return false;
+  }
+
+  return true;
+}
+
+export async function UpdateBarberShopName(
+  userId: string | undefined,
+  barberShopId: string | undefined,
+  newName: string,
+) {
+  const supabase = await createClient();
+
+  const isBarber = verifyIsBarber(barberShopId, userId);
+
+  if (!isBarber) {
     return;
   }
 
@@ -116,26 +131,9 @@ export async function UpdateBarberShopDescription(
 ) {
   const supabase = await createClient();
 
-  const barberShopInfo = await supabase
-    .from("barber_shop")
-    .select("barber_shop_id, barber_id")
-    .eq("barber_shop_id", barberShopId)
-    .eq("barber_id", userId);
+  const isBarber = verifyIsBarber(barberShopId, userId);
 
-  const userInfo = await supabase
-    .from("users")
-    .select("role")
-    .eq("user_id", userId);
-
-  if (
-    !barberShopInfo.data ||
-    barberShopInfo.data.length <= 0 ||
-    !barberShopInfo.data[0].barber_id ||
-    !barberShopInfo.data[0].barber_shop_id ||
-    !userInfo.data ||
-    userInfo.data.length <= 0 ||
-    userInfo.data[0].role !== "barber"
-  ) {
+  if (!isBarber) {
     return;
   }
 
@@ -153,28 +151,12 @@ export async function UpdateBarberShopCnpj(
 ) {
   const supabase = await createClient();
 
-  const barberShopInfo = await supabase
-    .from("barber_shop")
-    .select("barber_shop_id, barber_id")
-    .eq("barber_shop_id", barberShopId)
-    .eq("barber_id", userId);
+  const isBarber = verifyIsBarber(barberShopId, userId);
 
-  const userInfo = await supabase
-    .from("users")
-    .select("role")
-    .eq("user_id", userId);
-
-  if (
-    !barberShopInfo.data ||
-    barberShopInfo.data.length <= 0 ||
-    !barberShopInfo.data[0].barber_id ||
-    !barberShopInfo.data[0].barber_shop_id ||
-    !userInfo.data ||
-    userInfo.data.length <= 0 ||
-    userInfo.data[0].role !== "barber"
-  ) {
+  if (!isBarber) {
     return;
   }
+
   await supabase
     .from("barber_shop")
     .update({ cnpj: newCnpj })

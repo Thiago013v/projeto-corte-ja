@@ -35,7 +35,6 @@ export default function BarberShopContent({
   const [isBarber, setIsBarber] = useState<boolean>(barber);
   const [nameBarber, setNameBarber] = useState<string>("");
   const refBarberShopName = useRef<HTMLInputElement | null>(null);
-  const refBarberShopDescriptionCard = useRef<HTMLDivElement | null>(null);
   const refBarberShopCnpj = useRef<HTMLInputElement | null>(null);
   const [barberShopCnpj, setBarberShopCnpj] = useState<string>("");
   const [isErrorBarberShopCnpj, setIsErrorBarberShopCnpj] =
@@ -91,10 +90,7 @@ export default function BarberShopContent({
   return (
     <>
       <ScheduleCard></ScheduleCard>
-      <EditDescription
-        barberShopId={barber_shop_id}
-        refBarberShopDescriptionCard={refBarberShopDescriptionCard}
-      ></EditDescription>
+      <EditDescription barberShopId={barber_shop_id}></EditDescription>
 
       <Suspense fallback={<p>Carregando...</p>}>
         <main
