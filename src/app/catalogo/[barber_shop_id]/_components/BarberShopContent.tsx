@@ -11,7 +11,9 @@ import barberShopType from "../_type/barberShopType";
 import { Suspense } from "react";
 import RatingBarberShopComponent from "./RatingBarberShopComponent";
 import { UpdateBarberShopName } from "@/lib/supabase/barberShop";
+import { UpdateBarberShopCnpj } from "@/lib/supabase/barberShop";
 import EditDescription from "./EditDescription";
+import { Input } from "the-mask-input";
 
 export default function BarberShopContent({
   params,
@@ -34,6 +36,10 @@ export default function BarberShopContent({
   const [nameBarber, setNameBarber] = useState<string>("");
   const refBarberShopName = useRef<HTMLInputElement | null>(null);
   const refBarberShopDescriptionCard = useRef<HTMLDivElement | null>(null);
+  const refBarberShopCnpj = useRef<HTMLInputElement | null>(null);
+  const [barberShopCnpj, setBarberShopCnpj] = useState<string>("");
+  const [isErrorBarberShopCnpj, setIsErrorBarberShopCnpj] =
+    useState<boolean>(false);
 
   useEffect(() => {
     async function getBarberShop() {
@@ -70,6 +76,7 @@ export default function BarberShopContent({
 
         if (barberShopInfo.data && barberShopInfo.data.length > 0) {
           setNameBarber(barberShopInfo?.data[0]?.barber_shop_name);
+          setBarberShopCnpj(barberShopInfo.data[0]?.cnpj);
         }
 
         setBarberShop(BarberShopObject);
@@ -127,10 +134,12 @@ export default function BarberShopContent({
                       );
                     }}
                   ></input>
-                  <FaEdit
-                    className="text-2xl cursor-pointer"
-                    onClick={() => refBarberShopName.current?.focus()}
-                  />
+                  <button className="cursor-pointer">
+                    <FaEdit
+                      className="text-2xl"
+                      onClick={() => refBarberShopName.current?.focus()}
+                    />
+                  </button>
                 </div>
               ) : (
                 <h1 className="text-3xl">{barberShop?.barber_shop_name}</h1>
@@ -152,7 +161,7 @@ export default function BarberShopContent({
                 <p>{barberShop?.description}</p>
                 {isBarber && (
                   <button
-                    className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[50%]"
+                    className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[174.667px]"
                     onClick={() => {
                       setShowEditDescriptionCard(true);
                     }}
@@ -162,7 +171,52 @@ export default function BarberShopContent({
                 )}
               </article>
               <div className="flex flex-row gap-2 mt-4">
-                <h2>CNPJ: {barberShop?.cnpj}</h2>
+                {isBarber ? (
+                  <div className="flex flex-row justify-center items-center">
+                    <h2 className="mr-2">CNPJ:</h2>
+                    <Input
+                      mask="cnpj"
+                      value={barberShopCnpj}
+                      onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                        setBarberShopCnpj(e.target.value.toUpperCase())
+                      }
+                      ref={refBarberShopCnpj}
+                      onBlur={async () => {
+                        if (barberShopCnpj.length < 18) {
+                          setIsErrorBarberShopCnpj(true);
+                          return;
+                        }
+
+                        const supabase = createClient();
+
+                        const { data } = await supabase.auth.getUser();
+
+                        await UpdateBarberShopCnpj(
+                          data.user?.id,
+                          barber_shop_id,
+                          barberShopCnpj,
+                        );
+                      }}
+                    />
+                    <button className="cursor-pointer">
+                      <FaEdit
+                        className="text-2xl"
+                        onClick={() => {
+                          refBarberShopCnpj.current?.focus();
+                          setIsErrorBarberShopCnpj(false);
+                        }}
+                      />
+                    </button>
+
+                    {isErrorBarberShopCnpj && (
+                      <span className="text-red-500 text-[0.8rem] ml-4">
+                        *O CNPJ deve conter 14 caracteres
+                      </span>
+                    )}
+                  </div>
+                ) : (
+                  <h2>CNPJ: {barberShop?.cnpj}</h2>
+                )}
               </div>
             </div>
             <aside className="flex flex-col items-end w-[60%] h-full">
