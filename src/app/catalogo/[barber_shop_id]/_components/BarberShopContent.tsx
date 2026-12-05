@@ -33,6 +33,7 @@ export default function BarberShopContent({
   const [isBarber, setIsBarber] = useState<boolean>(barber);
   const [nameBarber, setNameBarber] = useState<string>("");
   const refBarberShopName = useRef<HTMLInputElement | null>(null);
+  const refBarberShopDescriptionCard = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     async function getBarberShop() {
@@ -83,7 +84,10 @@ export default function BarberShopContent({
   return (
     <>
       <ScheduleCard></ScheduleCard>
-      <EditDescription barberShopId={barber_shop_id}></EditDescription>
+      <EditDescription
+        barberShopId={barber_shop_id}
+        refBarberShopDescriptionCard={refBarberShopDescriptionCard}
+      ></EditDescription>
 
       <Suspense fallback={<p>Carregando...</p>}>
         <main
@@ -92,7 +96,7 @@ export default function BarberShopContent({
             "blur-md brightness-50 pointer-events-none select-none"
           }`}
         >
-          <section className="bg-red-500 w-full h-[40%] flex flex-col justify-end items-end p-3">
+          <section className="bg-red-500 w-full h-80 flex flex-col justify-end items-end p-3">
             <Rating
               readOnly={true}
               value={ratingBarberShop}
@@ -149,7 +153,9 @@ export default function BarberShopContent({
                 {isBarber && (
                   <button
                     className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[50%]"
-                    onClick={() => setShowEditDescriptionCard(true)}
+                    onClick={() => {
+                      setShowEditDescriptionCard(true);
+                    }}
                   >
                     Editar Descrição
                   </button>

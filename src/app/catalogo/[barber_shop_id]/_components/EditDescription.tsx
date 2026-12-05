@@ -4,14 +4,16 @@ import { motion } from "motion/react";
 import { AnimatePresence } from "motion/react";
 import useBarberShopContext from "../_hooks/useBarberShopContext";
 import { IoIosClose } from "react-icons/io";
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, RefObject, useState } from "react";
 import { UpdateBarberShopDescription } from "@/lib/supabase/barberShop";
 import { createClient } from "@/lib/supabase/client";
 
 export default function EditDescription({
   barberShopId,
+  refBarberShopDescriptionCard,
 }: {
   barberShopId: string;
+  refBarberShopDescriptionCard: RefObject<HTMLDivElement | null>;
 }) {
   const { showEditDescriptionCard, setShowEditDescriptionCard } =
     useBarberShopContext();
@@ -21,10 +23,11 @@ export default function EditDescription({
     <AnimatePresence initial={false}>
       {showEditDescriptionCard ? (
         <motion.div
-          className="flex flex-col items-center  bg-surface rounded-lg w-[40%] shadow-lg p-4 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1000 h-[40%]"
+          className="flex flex-col items-center  bg-surface rounded-lg w-[40%] shadow-lg p-4 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1000 h-[40%]"
           initial={{ opacity: 0 }}
           exit={{ opacity: 0 }}
           animate={{ opacity: 1 }}
+          ref={refBarberShopDescriptionCard}
         >
           <h2 className="text-2xl font-bold mb-6">
             Edite a descrição da sua barbearia
