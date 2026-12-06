@@ -127,7 +127,7 @@ export default function BarberShopContent({
             ></Rating>
           </section>
           <section className="flex flex-row justify-between w-full pl-4 pr-4 mt-4">
-            <div className="flex flex-col">
+            <div className="flex flex-col w-full">
               {isBarber ? (
                 <div className="flex flex-row items-center">
                   <input
