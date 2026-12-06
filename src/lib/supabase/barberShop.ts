@@ -37,7 +37,7 @@ export async function RatingBarberShop(
     .select("role")
     .eq("user_id", userId);
 
-  if (!userInfo.data || userInfo.data[0].role !== "barber") {
+  if (!userInfo.data || userInfo.data[0].role === "barber") {
     return;
   }
 
@@ -60,7 +60,7 @@ export async function UpdateRatingBarberShop(
     .select("role")
     .eq("user_id", userId);
 
-  if (!userInfo.data || userInfo.data[0].role !== "barber") {
+  if (!userInfo.data || userInfo.data[0].role === "barber") {
     return;
   }
 
