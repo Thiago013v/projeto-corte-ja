@@ -234,109 +234,109 @@ export default function BarberShopContent({
                 )}
               </div>
             </div>
-            <aside className="flex flex-col items-end w-[60%] h-full">
-              <div>
+            <aside className="flex flex-col items-end w-full h-full">
+              <div className="flex flex-col gap-4 mt-4">
                 <button
                   className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[137.633px]"
                   onClick={() => setShowScheduleCard(true)}
                 >
                   Horários
                 </button>
-                <div className="flex flex-col gap-4 mt-4">
-                  <h2 className="text-2xl">Endereço:</h2>
-                  <div className="flex flex-row gap-2 mt-4">
-                    {isBarber ? (
-                      <div className="flex flex-col">
-                        {isErrorBarberShopCep && (
-                          <span className="text-red-500 text-[0.8rem] ml-4">
-                            *O CEP deve conter 8 caracteres
-                          </span>
-                        )}
-                        <div className="flex flex-row justify-center items-center">
-                          <h2 className="mr-2">CEP:</h2>
-                          <Input
-                            mask="cep"
-                            value={barberShopCep}
-                            onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                              setBarberShopCep(e.target.value)
-                            }
-                            onBlur={async () => {
-                              if (barberShopCep.length === 9) {
-                                const supabase = createClient();
-
-                                const { data } = await supabase
-                                  .from("barber_shop")
-                                  .select("cep")
-                                  .eq("barber_shop_id", barber_shop_id);
-
-                                if (data && data.length > 0) {
-                                  if (data[0].cep === barberShopCep) {
-                                    setShowEditAddressCard(false);
-                                    return;
-                                  } else {
-                                    setShowEditAddressCard(true);
-                                  }
-                                }
-
-                                return;
-                              } else {
-                                setShowEditAddressCard(false);
-                                return;
-                              }
-                            }}
-                            ref={refBarberShopCep}
-                          />
-                          <button className="cursor-pointer">
-                            <FaEdit
-                              className="text-2xl"
-                              onClick={() => {
-                                refBarberShopCep.current?.focus();
-                                setIsErrorBarberShopCep(false);
-                              }}
-                            />
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <h2>CNPJ: {barberShop?.cnpj}</h2>
-                    )}
-                  </div>
-                  <h3>Estado: {barberShop?.state.toUpperCase()}</h3>
-                  <h3>Cidade: {barberShop?.city}</h3>
-                  <h3>Rua: {barberShop?.street_address}</h3>
+                <h2 className="text-2xl">Endereço:</h2>
+                <div className="flex flex-row gap-2 mt-4">
                   {isBarber ? (
-                    <div className="flex flex-row justify-center items-center">
-                      <h3 className="mr-2">Número de Endereço:</h3>
-                      <input
-                        type="text"
-                        value={barberShopStreetNumber}
-                        onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                          setBarberShopStreetNumber(e.target.value)
-                        }
-                        onBlur={async () => {
-                          const supabase = createClient();
+                    <div className="flex flex-col">
+                      {isErrorBarberShopCep && (
+                        <span className="text-red-500 text-[0.8rem] ml-4">
+                          *O CEP deve conter 8 caracteres
+                        </span>
+                      )}
+                      <div className="flex flex-row justify-center items-center gap-4">
+                        <h3>CEP:</h3>
+                        <Input
+                          className="w-20"
+                          mask="cep"
+                          value={barberShopCep}
+                          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                            setBarberShopCep(e.target.value)
+                          }
+                          onBlur={async () => {
+                            if (barberShopCep.length === 9) {
+                              const supabase = createClient();
 
-                          const { data } = await supabase.auth.getUser();
+                              const { data } = await supabase
+                                .from("barber_shop")
+                                .select("cep")
+                                .eq("barber_shop_id", barber_shop_id);
 
-                          await UpdateBarberShopStreetNumber(
-                            data.user?.id,
-                            barber_shop_id,
-                            barberShopStreetNumber,
-                          );
-                        }}
-                        ref={refBarberShopStreetNumber}
-                      />
-                      <button className="cursor-pointer">
-                        <FaEdit
-                          className="text-2xl"
-                          onClick={() => {
-                            refBarberShopStreetNumber.current?.focus();
+                              if (data && data.length > 0) {
+                                if (data[0].cep === barberShopCep) {
+                                  setShowEditAddressCard(false);
+                                  return;
+                                } else {
+                                  setShowEditAddressCard(true);
+                                }
+                              }
+
+                              return;
+                            } else {
+                              setShowEditAddressCard(false);
+                              return;
+                            }
                           }}
+                          ref={refBarberShopCep}
                         />
-                      </button>
+                        <button className="cursor-pointer">
+                          <FaEdit
+                            className="text-2xl"
+                            onClick={() => {
+                              refBarberShopCep.current?.focus();
+                              setIsErrorBarberShopCep(false);
+                            }}
+                          />
+                        </button>
+                      </div>
                     </div>
-                  ) : null}
+                  ) : (
+                    <h2>CNPJ: {barberShop?.cnpj}</h2>
+                  )}
                 </div>
+                <h3>Estado: {barberShop?.state.toUpperCase()}</h3>
+                <h3>Cidade: {barberShop?.city}</h3>
+                <h3>Rua: {barberShop?.street_address}</h3>
+                {isBarber ? (
+                  <div className="flex flex-row justify-center items-center gap-4">
+                    <h3>Número de Endereço:</h3>
+                    <input
+                      className="w-10"
+                      type="text"
+                      value={barberShopStreetNumber}
+                      onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                        setBarberShopStreetNumber(e.target.value)
+                      }
+                      onBlur={async () => {
+                        const supabase = createClient();
+
+                        const { data } = await supabase.auth.getUser();
+
+                        await UpdateBarberShopStreetNumber(
+                          data.user?.id,
+                          barber_shop_id,
+                          barberShopStreetNumber,
+                        );
+                      }}
+                      ref={refBarberShopStreetNumber}
+                    />
+                    <button className="cursor-pointer">
+                      <FaEdit
+                        className="text-2xl"
+                        onClick={() => {
+                          refBarberShopStreetNumber.current?.focus();
+                        }}
+                      />
+                    </button>
+                  </div>
+                ) : null}
               </div>
             </aside>
           </section>
