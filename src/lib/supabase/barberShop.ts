@@ -189,3 +189,23 @@ export async function UpdateBarberShopAddress(
     .eq("barber_shop_id", barberShopId)
     .eq("barber_id", userId);
 }
+
+export async function UpdateBarberShopStreetNumber(
+  userId: string | undefined,
+  barberShopId: string | undefined,
+  newStreetNumber: string,
+) {
+  const supabase = await createClient();
+
+  const isBarber = verifyIsBarber(barberShopId, userId);
+
+  if (!isBarber) {
+    return;
+  }
+
+  await supabase
+    .from("barber_shop")
+    .update({ street_number: newStreetNumber ?? null })
+    .eq("barber_shop_id", barberShopId)
+    .eq("barber_id", userId);
+}

@@ -12,6 +12,7 @@ import { Suspense } from "react";
 import RatingBarberShopComponent from "./RatingBarberShopComponent";
 import { UpdateBarberShopName } from "@/lib/supabase/barberShop";
 import { UpdateBarberShopCnpj } from "@/lib/supabase/barberShop";
+import { UpdateBarberShopStreetNumber } from "@/lib/supabase/barberShop";
 import EditDescription from "./EditDescription";
 import EditAddressCard from "./EditAddressCard";
 import { Input } from "the-mask-input";
@@ -40,8 +41,11 @@ export default function BarberShopContent({
   const refBarberShopName = useRef<HTMLInputElement | null>(null);
   const refBarberShopCnpj = useRef<HTMLInputElement | null>(null);
   const refBarberShopCep = useRef<HTMLInputElement | null>(null);
+  const refBarberShopStreetNumber = useRef<HTMLInputElement | null>(null);
   const [barberShopCnpj, setBarberShopCnpj] = useState<string>("");
   const [barberShopCep, setBarberShopCep] = useState<string>("");
+  const [barberShopStreetNumber, setBarberShopStreetNumber] =
+    useState<string>("");
   const [isErrorBarberShopCnpj, setIsErrorBarberShopCnpj] =
     useState<boolean>(false);
   const [isErrorBarberShopCep, setIsErrorBarberShopCep] =
@@ -84,6 +88,7 @@ export default function BarberShopContent({
           setNameBarber(barberShopInfo?.data[0]?.barber_shop_name);
           setBarberShopCnpj(barberShopInfo.data[0]?.cnpj);
           setBarberShopCep(barberShopInfo.data[0]?.cep);
+          setBarberShopStreetNumber(barberShopInfo.data[0]?.street_number);
         }
 
         setBarberShop(BarberShopObject);
@@ -299,7 +304,38 @@ export default function BarberShopContent({
                   <h3>Estado: {barberShop?.state.toUpperCase()}</h3>
                   <h3>Cidade: {barberShop?.city}</h3>
                   <h3>Rua: {barberShop?.street_address}</h3>
-                  <h3>Número de Endereço: {barberShop?.street_number}</h3>
+                  {isBarber ? (
+                    <div className="flex flex-row justify-center items-center">
+                      <h3 className="mr-2">Número de Endereço:</h3>
+                      <input
+                        type="text"
+                        value={barberShopStreetNumber}
+                        onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                          setBarberShopStreetNumber(e.target.value)
+                        }
+                        onBlur={async () => {
+                          const supabase = createClient();
+
+                          const { data } = await supabase.auth.getUser();
+
+                          await UpdateBarberShopStreetNumber(
+                            data.user?.id,
+                            barber_shop_id,
+                            barberShopStreetNumber,
+                          );
+                        }}
+                        ref={refBarberShopStreetNumber}
+                      />
+                      <button className="cursor-pointer">
+                        <FaEdit
+                          className="text-2xl"
+                          onClick={() => {
+                            refBarberShopStreetNumber.current?.focus();
+                          }}
+                        />
+                      </button>
+                    </div>
+                  ) : null}
                 </div>
               </div>
             </aside>
