@@ -11,3 +11,13 @@ export default interface barberShopType {
   street_address: string;
   street_number: string;
 }
+
+export interface AddressType {
+  cep?: string;
+  oldState: string;
+  oldCity: string;
+  oldStreet_address: string;
+  newState: string;
+  newCity: string;
+  newStreet_address: string;
+}

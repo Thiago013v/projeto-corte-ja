@@ -13,6 +13,7 @@ import RatingBarberShopComponent from "./RatingBarberShopComponent";
 import { UpdateBarberShopName } from "@/lib/supabase/barberShop";
 import { UpdateBarberShopCnpj } from "@/lib/supabase/barberShop";
 import EditDescription from "./EditDescription";
+import EditAddressCard from "./EditAddressCard";
 import { Input } from "the-mask-input";
 
 export default function BarberShopContent({
@@ -28,6 +29,8 @@ export default function BarberShopContent({
     showScheduleCard,
     showEditDescriptionCard,
     setShowEditDescriptionCard,
+    setShowEditAddressCard,
+    showEditAddressCard,
   } = useBarberShopContext();
   const [barberShop, setBarberShop] = useState<barberShopType | null>(null);
   const [ratingBarberShop, setRatingBarberShop] = useState<number>(0);
@@ -36,8 +39,12 @@ export default function BarberShopContent({
   const [nameBarber, setNameBarber] = useState<string>("");
   const refBarberShopName = useRef<HTMLInputElement | null>(null);
   const refBarberShopCnpj = useRef<HTMLInputElement | null>(null);
+  const refBarberShopCep = useRef<HTMLInputElement | null>(null);
   const [barberShopCnpj, setBarberShopCnpj] = useState<string>("");
+  const [barberShopCep, setBarberShopCep] = useState<string>("");
   const [isErrorBarberShopCnpj, setIsErrorBarberShopCnpj] =
+    useState<boolean>(false);
+  const [isErrorBarberShopCep, setIsErrorBarberShopCep] =
     useState<boolean>(false);
 
   useEffect(() => {
@@ -76,6 +83,7 @@ export default function BarberShopContent({
         if (barberShopInfo.data && barberShopInfo.data.length > 0) {
           setNameBarber(barberShopInfo?.data[0]?.barber_shop_name);
           setBarberShopCnpj(barberShopInfo.data[0]?.cnpj);
+          setBarberShopCep(barberShopInfo.data[0]?.cep);
         }
 
         setBarberShop(BarberShopObject);
@@ -91,11 +99,17 @@ export default function BarberShopContent({
     <>
       <ScheduleCard></ScheduleCard>
       <EditDescription barberShopId={barber_shop_id}></EditDescription>
+      <EditAddressCard
+        barberShopId={barber_shop_id}
+        newCep={barberShopCep}
+      ></EditAddressCard>
 
       <Suspense fallback={<p>Carregando...</p>}>
         <main
           className={`flex flex-col w-full h-full ${
-            (showScheduleCard || showEditDescriptionCard) &&
+            (showScheduleCard ||
+              showEditDescriptionCard ||
+              showEditAddressCard) &&
             "blur-md brightness-50 pointer-events-none select-none"
           }`}
         >
@@ -225,7 +239,63 @@ export default function BarberShopContent({
                 </button>
                 <div className="flex flex-col gap-4 mt-4">
                   <h2 className="text-2xl">Endereço:</h2>
-                  <h3>CEP: {barberShop?.cep}</h3>
+                  <div className="flex flex-row gap-2 mt-4">
+                    {isBarber ? (
+                      <div className="flex flex-col">
+                        {isErrorBarberShopCep && (
+                          <span className="text-red-500 text-[0.8rem] ml-4">
+                            *O CEP deve conter 8 caracteres
+                          </span>
+                        )}
+                        <div className="flex flex-row justify-center items-center">
+                          <h2 className="mr-2">CEP:</h2>
+                          <Input
+                            mask="cep"
+                            value={barberShopCep}
+                            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                              setBarberShopCep(e.target.value)
+                            }
+                            onBlur={async () => {
+                              if (barberShopCep.length === 9) {
+                                const supabase = createClient();
+
+                                const { data } = await supabase
+                                  .from("barber_shop")
+                                  .select("cep")
+                                  .eq("barber_shop_id", barber_shop_id);
+
+                                if (data && data.length > 0) {
+                                  if (data[0].cep === barberShopCep) {
+                                    setShowEditAddressCard(false);
+                                    return;
+                                  } else {
+                                    setShowEditAddressCard(true);
+                                  }
+                                }
+
+                                return;
+                              } else {
+                                setShowEditAddressCard(false);
+                                return;
+                              }
+                            }}
+                            ref={refBarberShopCep}
+                          />
+                          <button className="cursor-pointer">
+                            <FaEdit
+                              className="text-2xl"
+                              onClick={() => {
+                                refBarberShopCep.current?.focus();
+                                setIsErrorBarberShopCep(false);
+                              }}
+                            />
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <h2>CNPJ: {barberShop?.cnpj}</h2>
+                    )}
+                  </div>
                   <h3>Estado: {barberShop?.state.toUpperCase()}</h3>
                   <h3>Cidade: {barberShop?.city}</h3>
                   <h3>Rua: {barberShop?.street_address}</h3>

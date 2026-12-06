@@ -2,6 +2,7 @@
 
 import { createClient } from "./server";
 import type { cadasterBarberShopType } from "@/app/cadastro-barbearia/_hooks/useCadasterBarberShop";
+import { AddressType } from "@/app/catalogo/[barber_shop_id]/_type/barberShopType";
 
 export async function cadasterBarberShop(
   dataBarberShop: cadasterBarberShopType,
@@ -160,6 +161,31 @@ export async function UpdateBarberShopCnpj(
   await supabase
     .from("barber_shop")
     .update({ cnpj: newCnpj })
+    .eq("barber_shop_id", barberShopId)
+    .eq("barber_id", userId);
+}
+
+export async function UpdateBarberShopAddress(
+  userId: string | undefined,
+  barberShopId: string | undefined,
+  Address: AddressType | null,
+) {
+  const supabase = await createClient();
+
+  const isBarber = verifyIsBarber(barberShopId, userId);
+
+  if (!isBarber || !Address) {
+    return;
+  }
+
+  await supabase
+    .from("barber_shop")
+    .update({
+      cep: Address.cep,
+      state: Address.newState.toLowerCase(),
+      city: Address.newCity,
+      street_address: Address.newStreet_address,
+    })
     .eq("barber_shop_id", barberShopId)
     .eq("barber_id", userId);
 }
