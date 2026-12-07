@@ -5,11 +5,17 @@ import { AnimatePresence } from "motion/react";
 import useBarberShopContext from "../_hooks/useBarberShopContext";
 import { useState } from "react";
 import WeekDaysCard from "./WeekDaysCard";
+import DayTimeSlotsCard from "./DayTimeSlotsCard";
 
-export default function EditScheduleCard() {
-  const { showEditScheduleCard, setShowEditScheduleCard } =
-    useBarberShopContext();
+export default function EditScheduleCard({
+  barberShopId,
+}: {
+  barberShopId: string;
+}) {
+  const { showEditScheduleCard } = useBarberShopContext();
   const [showWeekDaysCard, setShowWeekDaysCard] = useState<boolean>(true);
+  const [showDayTimesSlotsCard, setShowDayTimeSlotsCard] =
+    useState<boolean>(false);
   const [chosenDay, setChosenDay] = useState<{
     nameDayEN: string;
     nameDayPT: string;
@@ -28,7 +34,18 @@ export default function EditScheduleCard() {
             <WeekDaysCard
               setChosenDay={setChosenDay}
               setShowWeekDaysCard={setShowWeekDaysCard}
+              setDayTimeSlotsCard={setShowDayTimeSlotsCard}
             ></WeekDaysCard>
+          )}
+
+          {showDayTimesSlotsCard && (
+            <DayTimeSlotsCard
+              barberShopId={barberShopId}
+              nameDayEn={chosenDay?.nameDayEN}
+              nameDayPt={chosenDay?.nameDayPT}
+              setShowDayTimeSlotsCard={setShowDayTimeSlotsCard}
+              setShowWeekDaysCard={setShowWeekDaysCard}
+            ></DayTimeSlotsCard>
           )}
         </motion.div>
       ) : null}

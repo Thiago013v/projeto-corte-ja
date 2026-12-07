@@ -6,9 +6,11 @@ import { IoIosClose } from "react-icons/io";
 export default function WeekDaysCard({
   setChosenDay,
   setShowWeekDaysCard,
+  setDayTimeSlotsCard,
 }: {
   setChosenDay: (chosenDay: { nameDayEN: string; nameDayPT: string }) => void;
   setShowWeekDaysCard: (boolean: boolean) => void;
+  setDayTimeSlotsCard: (boolean: boolean) => void;
 }) {
   const { setShowEditScheduleCard } = useBarberShopContext();
 
@@ -27,8 +29,9 @@ export default function WeekDaysCard({
         <button
           className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface"
           onClick={() => {
-            setChosenDay({ nameDayEN: "tuesday", nameDayPT: "Terça-Feira" });
+            setChosenDay({ nameDayEN: "monday", nameDayPT: "Segunda-Feira" });
             setShowWeekDaysCard(false);
+            setDayTimeSlotsCard(true);
           }}
         >
           Segunda-Feira
@@ -38,6 +41,7 @@ export default function WeekDaysCard({
           onClick={() => {
             setChosenDay({ nameDayEN: "tuesday", nameDayPT: "Terça-Feira" });
             setShowWeekDaysCard(false);
+            setDayTimeSlotsCard(true);
           }}
         >
           Terça-Feira
@@ -45,8 +49,9 @@ export default function WeekDaysCard({
         <button
           className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface"
           onClick={() => {
-            setChosenDay({ nameDayEN: "tuesday", nameDayPT: "Terça-Feira" });
+            setChosenDay({ nameDayEN: "wednesday", nameDayPT: "Quarta-Feira" });
             setShowWeekDaysCard(false);
+            setDayTimeSlotsCard(true);
           }}
         >
           Quarta-Feira
@@ -54,8 +59,9 @@ export default function WeekDaysCard({
         <button
           className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface"
           onClick={() => {
-            setChosenDay({ nameDayEN: "tuesday", nameDayPT: "Terça-Feira" });
+            setChosenDay({ nameDayEN: "thursday", nameDayPT: "Quinta-Feira" });
             setShowWeekDaysCard(false);
+            setDayTimeSlotsCard(true);
           }}
         >
           Quinta-Feira
@@ -63,8 +69,9 @@ export default function WeekDaysCard({
         <button
           className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface"
           onClick={() => {
-            setChosenDay({ nameDayEN: "tuesday", nameDayPT: "Terça-Feira" });
+            setChosenDay({ nameDayEN: "friday", nameDayPT: "Sexta-Feira" });
             setShowWeekDaysCard(false);
+            setDayTimeSlotsCard(true);
           }}
         >
           Sexta-Feira
@@ -72,8 +79,9 @@ export default function WeekDaysCard({
         <button
           className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface"
           onClick={() => {
-            setChosenDay({ nameDayEN: "tuesday", nameDayPT: "Terça-Feira" });
+            setChosenDay({ nameDayEN: "saturday", nameDayPT: "Sábado" });
             setShowWeekDaysCard(false);
+            setDayTimeSlotsCard(true);
           }}
         >
           Sábado
@@ -81,8 +89,9 @@ export default function WeekDaysCard({
         <button
           className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface"
           onClick={() => {
-            setChosenDay({ nameDayEN: "tuesday", nameDayPT: "Terça-Feira" });
+            setChosenDay({ nameDayEN: "monday", nameDayPT: "Domingo" });
             setShowWeekDaysCard(false);
+            setDayTimeSlotsCard(true);
           }}
         >
           Domingo
