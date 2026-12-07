@@ -209,3 +209,37 @@ export async function UpdateBarberShopStreetNumber(
     .eq("barber_shop_id", barberShopId)
     .eq("barber_id", userId);
 }
+
+export async function AddNewTime(
+  barberShopId: string,
+  userId: string | undefined,
+  newTime: string | undefined,
+  monday: boolean,
+  tuesday: boolean,
+  wednesday: boolean,
+  thursday: boolean,
+  friday: boolean,
+  saturday: boolean,
+  sunday: boolean,
+) {
+  const supabase = await createClient();
+
+  const isBarber = verifyIsBarber(barberShopId, userId);
+
+  if (!isBarber) {
+    return;
+  }
+  await supabase.from("times").insert({
+    barber_shop_id: barberShopId,
+    time: newTime,
+    availability: "available",
+    barber_id: userId,
+    monday: monday,
+    tuesday: tuesday,
+    wednesday: wednesday,
+    thursday: thursday,
+    friday: friday,
+    saturday: saturday,
+    sunday: sunday,
+  });
+}

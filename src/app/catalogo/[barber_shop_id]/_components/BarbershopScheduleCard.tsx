@@ -9,8 +9,14 @@ import { TimeClock } from "@mui/x-date-pickers/TimeClock";
 import { Dayjs } from "dayjs";
 import { useState } from "react";
 import { IoIosClose } from "react-icons/io";
+import { AddNewTime } from "@/lib/supabase/barberShop";
+import { createClient } from "@/lib/supabase/client";
 
-export default function BarberShopScheduleCard() {
+export default function BarberShopScheduleCard({
+  barberShopId,
+}: {
+  barberShopId: string;
+}) {
   const { showBarberShopScheduleCard, setShowBarberShopScheduleCard } =
     useBarberShopContext();
   const [newTime, setNewTime] = useState<Dayjs | null>(null);
@@ -99,7 +105,29 @@ export default function BarberShopScheduleCard() {
             </button>
           </div>
 
-          <button className="p-2 bg-secondary hover:bg-hover-secondary rounded-lg text-surface mt-4 w-[50%] font-bold cursor-pointer">
+          <button
+            className="p-2 bg-secondary hover:bg-hover-secondary rounded-lg text-surface mt-4 w-[50%] font-bold cursor-pointer"
+            onClick={async () => {
+              const supabase = createClient();
+
+              const { data } = await supabase.auth.getUser();
+
+              await AddNewTime(
+                barberShopId,
+                data.user?.id,
+                newTime?.format("HH:mm"),
+                monday,
+                tuesday,
+                wednesday,
+                thursday,
+                friday,
+                saturday,
+                sunday,
+              );
+
+              setShowBarberShopScheduleCard(false);
+            }}
+          >
             Adicionar novo horário
           </button>
         </motion.div>

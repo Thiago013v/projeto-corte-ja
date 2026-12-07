@@ -111,7 +111,9 @@ export default function BarberShopContent({
         barberShopId={barber_shop_id}
         newCep={barberShopCep}
       ></EditAddressCard>
-      <BarberShopScheduleCard></BarberShopScheduleCard>
+      <BarberShopScheduleCard
+        barberShopId={barber_shop_id}
+      ></BarberShopScheduleCard>
 
       <Suspense fallback={<p>Carregando...</p>}>
         <main
