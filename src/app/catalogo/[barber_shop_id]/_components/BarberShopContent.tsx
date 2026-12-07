@@ -16,6 +16,7 @@ import { UpdateBarberShopStreetNumber } from "@/lib/supabase/barberShop";
 import EditDescription from "./EditDescription";
 import EditAddressCard from "./EditAddressCard";
 import BarberShopScheduleCard from "./BarbershopScheduleCard";
+import EditScheduleCard from "./EditScheduleCard";
 import { Input } from "the-mask-input";
 
 export default function BarberShopContent({
@@ -35,6 +36,7 @@ export default function BarberShopContent({
     showEditAddressCard,
     showBarberShopScheduleCard,
     setShowBarberShopScheduleCard,
+    showEditScheduleCard,
   } = useBarberShopContext();
   const [barberShop, setBarberShop] = useState<barberShopType | null>(null);
   const [ratingBarberShop, setRatingBarberShop] = useState<number>(0);
@@ -114,6 +116,7 @@ export default function BarberShopContent({
       <BarberShopScheduleCard
         barberShopId={barber_shop_id}
       ></BarberShopScheduleCard>
+      <EditScheduleCard></EditScheduleCard>
 
       <Suspense fallback={<p>Carregando...</p>}>
         <main
@@ -121,7 +124,8 @@ export default function BarberShopContent({
             (showScheduleCard ||
               showEditDescriptionCard ||
               showEditAddressCard ||
-              showBarberShopScheduleCard) &&
+              showBarberShopScheduleCard ||
+              showEditScheduleCard) &&
             "blur-md brightness-50 pointer-events-none select-none"
           }`}
         >
