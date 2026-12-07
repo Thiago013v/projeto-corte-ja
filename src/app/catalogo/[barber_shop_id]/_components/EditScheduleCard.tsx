@@ -10,6 +10,10 @@ export default function EditScheduleCard() {
   const { showEditScheduleCard, setShowEditScheduleCard } =
     useBarberShopContext();
   const [showWeekDaysCard, setShowWeekDaysCard] = useState<boolean>(true);
+  const [chosenDay, setChosenDay] = useState<{
+    nameDayEN: string;
+    nameDayPT: string;
+  }>();
 
   return (
     <AnimatePresence initial={true}>
@@ -20,7 +24,12 @@ export default function EditScheduleCard() {
           exit={{ opacity: 0 }}
           animate={{ opacity: 1 }}
         >
-          {showWeekDaysCard && <WeekDaysCard></WeekDaysCard>}
+          {showWeekDaysCard && (
+            <WeekDaysCard
+              setChosenDay={setChosenDay}
+              setShowWeekDaysCard={setShowWeekDaysCard}
+            ></WeekDaysCard>
+          )}
         </motion.div>
       ) : null}
     </AnimatePresence>
