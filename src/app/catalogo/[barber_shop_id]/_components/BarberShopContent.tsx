@@ -15,6 +15,7 @@ import { UpdateBarberShopCnpj } from "@/lib/supabase/barberShop";
 import { UpdateBarberShopStreetNumber } from "@/lib/supabase/barberShop";
 import EditDescription from "./EditDescription";
 import EditAddressCard from "./EditAddressCard";
+import BarberShopScheduleCard from "./BarbershopScheduleCard";
 import { Input } from "the-mask-input";
 
 export default function BarberShopContent({
@@ -32,6 +33,8 @@ export default function BarberShopContent({
     setShowEditDescriptionCard,
     setShowEditAddressCard,
     showEditAddressCard,
+    showBarberShopScheduleCard,
+    setShowBarberShopScheduleCard,
   } = useBarberShopContext();
   const [barberShop, setBarberShop] = useState<barberShopType | null>(null);
   const [ratingBarberShop, setRatingBarberShop] = useState<number>(0);
@@ -108,13 +111,15 @@ export default function BarberShopContent({
         barberShopId={barber_shop_id}
         newCep={barberShopCep}
       ></EditAddressCard>
+      <BarberShopScheduleCard></BarberShopScheduleCard>
 
       <Suspense fallback={<p>Carregando...</p>}>
         <main
           className={`flex flex-col w-full h-full ${
             (showScheduleCard ||
               showEditDescriptionCard ||
-              showEditAddressCard) &&
+              showEditAddressCard ||
+              showBarberShopScheduleCard) &&
             "blur-md brightness-50 pointer-events-none select-none"
           }`}
         >
@@ -236,12 +241,20 @@ export default function BarberShopContent({
             </div>
             <aside className="flex flex-col items-end w-full h-full">
               <div className="flex flex-col gap-4 mt-4">
-                <button
-                  className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[137.633px]"
-                  onClick={() => setShowScheduleCard(true)}
-                >
-                  Horários
-                </button>
+                <div className="flex flex-row justify-center items-center gap-4">
+                  <button
+                    className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[137.633px]"
+                    onClick={() => setShowScheduleCard(true)}
+                  >
+                    Horários
+                  </button>
+                  <button
+                    className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer"
+                    onClick={() => setShowBarberShopScheduleCard(true)}
+                  >
+                    Adicionar novo horário
+                  </button>
+                </div>
                 <h2 className="text-2xl">Endereço:</h2>
                 <div className="flex flex-row gap-2 mt-4">
                   {isBarber ? (

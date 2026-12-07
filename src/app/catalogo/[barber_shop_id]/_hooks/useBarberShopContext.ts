@@ -16,7 +16,9 @@ export default function useBarberShopContext() {
     setShowEditDescriptionCard,
     showEditDescriptionCard,
     setShowEditAddressCard,
+    setShowBarberShopScheduleCard,
     showEditAddressCard,
+    showBarberShopScheduleCard,
   } = response;
 
   return {
@@ -26,5 +28,7 @@ export default function useBarberShopContext() {
     showEditDescriptionCard,
     setShowEditAddressCard,
     showEditAddressCard,
+    showBarberShopScheduleCard,
+    setShowBarberShopScheduleCard,
   };
 }
