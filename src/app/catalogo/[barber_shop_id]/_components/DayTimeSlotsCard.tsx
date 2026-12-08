@@ -28,7 +28,8 @@ export default function DayTimeSlotsCard({
   setShowDayTimeSlotsCard: (boolean: boolean) => void;
 }) {
   const [listTimes, setListTimes] = useState<ListTimesType[]>();
-  const { setShowEditScheduleCard } = useBarberShopContext();
+  const { setShowEditScheduleCard, showConfirmDeleteTime } =
+    useBarberShopContext();
   const [editOrDelete, setEditOrDelete] = useState<"edit" | "delete">();
 
   useEffect(() => {
@@ -68,50 +69,58 @@ export default function DayTimeSlotsCard({
 
   return (
     <>
-      <div className="flex flex-row justify-between items-center w-full mb-4">
-        <button
-          onClick={() => {
-            setShowWeekDaysCard(true);
-            setShowDayTimeSlotsCard(false);
-          }}
-          className="cursor-pointer"
-        >
-          <IoMdArrowRoundBack className="text-3xl" />
-        </button>
-        <h2 className="text-2xl font-bold">{nameDayPt}</h2>
-        <button
-          onClick={() => setShowEditScheduleCard(false)}
-          className="cursor-pointer"
-        >
-          <IoIosClose className="text-4xl"></IoIosClose>
-        </button>
+      <div
+        className={`${showConfirmDeleteTime?.showConfirmDeleteTime && "blur-md brightness-50 pointer-events-none select-none"} w-full h-full`}
+      >
+        <div className="flex flex-row justify-between items-center w-full mb-4">
+          <button
+            onClick={() => {
+              setShowWeekDaysCard(true);
+              setShowDayTimeSlotsCard(false);
+            }}
+            className="cursor-pointer"
+          >
+            <IoMdArrowRoundBack className="text-3xl" />
+          </button>
+          <h2 className="text-2xl font-bold">{nameDayPt}</h2>
+          <button
+            onClick={() => setShowEditScheduleCard(false)}
+            className="cursor-pointer"
+          >
+            <IoIosClose className="text-4xl"></IoIosClose>
+          </button>
+        </div>
+        <div className="flex flex-row justify-center items-center gap-3 mb-4">
+          <Button
+            className={`p-2 text-[1.1rem] ${editOrDelete === "edit" ? "bg-hover-secondary hover:bg-secondary" : "bg-secondary hover:bg-hover-secondary"} cursor-pointer rounded-lg text-surface`}
+            onClick={() => setEditOrDelete("edit")}
+          >
+            Editar
+          </Button>
+          <Button
+            className={`p-2 text-[1.1rem] ${editOrDelete === "delete" ? "bg-red-700 hover:bg-red-500" : "bg-red-500 hover:bg-red-700"} cursor-pointer rounded-lg text-surface`}
+            onClick={() => setEditOrDelete("delete")}
+          >
+            Excluir
+          </Button>
+        </div>
+        <ul className="flex flex-row justify-center items-center flex-wrap gap-4">
+          {listTimes && listTimes?.length > 0 ? (
+            listTimes?.map((currentTime: ListTimesType) => (
+              <MiniScheduleCard
+                key={currentTime.time_id}
+                status={currentTime.availability}
+                time={currentTime.time}
+                editOrDelete={editOrDelete}
+                barberShopId={barberShopId}
+                timeId={currentTime.time_id}
+              ></MiniScheduleCard>
+            ))
+          ) : (
+            <li className="text-2xl">Nenhum Horário cadastrado nesse dia</li>
+          )}
+        </ul>
       </div>
-
-      <div className="flex flex-row justify-center items-center gap-3 mb-4">
-        <Button
-          className={`p-2 text-[1.1rem] ${editOrDelete === "edit" ? "bg-hover-secondary hover:bg-secondary" : "bg-secondary hover:bg-hover-secondary"} cursor-pointer rounded-lg text-surface`}
-          onClick={() => setEditOrDelete("edit")}
-        >
-          Editar
-        </Button>
-        <Button
-          className={`p-2 text-[1.1rem] ${editOrDelete === "delete" ? "bg-red-700 hover:bg-red-500" : "bg-red-500 hover:bg-red-700"} cursor-pointer rounded-lg text-surface`}
-          onClick={() => setEditOrDelete("delete")}
-        >
-          Excluir
-        </Button>
-      </div>
-
-      <ul className="flex flex-row justify-center items-center flex-wrap gap-4">
-        {listTimes?.map((currentTime: ListTimesType) => (
-          <MiniScheduleCard
-            key={currentTime.time_id}
-            status={currentTime.availability}
-            time={currentTime.time}
-            editOrDelete={editOrDelete}
-          ></MiniScheduleCard>
-        ))}
-      </ul>
     </>
   );
 }

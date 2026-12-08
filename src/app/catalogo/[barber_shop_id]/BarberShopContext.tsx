@@ -3,6 +3,14 @@
 import { createContext } from "react";
 import { useState } from "react";
 
+interface InfoConfirmDeleteTimeType {
+  showConfirmDeleteTime: boolean;
+  timeId?: string;
+  barberShopId?: string;
+  userId?: string | undefined;
+  editOrDelete?: "edit" | "delete";
+}
+
 interface BarberShopContextType {
   showScheduleCard: boolean;
   setShowScheduleCard: (boolean: boolean) => void;
@@ -14,6 +22,8 @@ interface BarberShopContextType {
   setShowBarberShopScheduleCard: (boolean: boolean) => void;
   showEditScheduleCard: boolean;
   setShowEditScheduleCard: (boolean: boolean) => void;
+  showConfirmDeleteTime: InfoConfirmDeleteTimeType | undefined;
+  setShowConfirmDeleteTime: (infoDeleteTime: InfoConfirmDeleteTimeType) => void;
 }
 
 export const BarberShopContext = createContext<BarberShopContextType | null>(
@@ -33,7 +43,10 @@ export default function BarberShopContextProvider({
   const [showBarberShopScheduleCard, setShowBarberShopScheduleCard] =
     useState<boolean>(false);
   const [showEditScheduleCard, setShowEditScheduleCard] =
-    useState<boolean>(true);
+    useState<boolean>(false);
+  const [showConfirmDeleteTime, setShowConfirmDeleteTime] = useState<
+    InfoConfirmDeleteTimeType | undefined
+  >({ showConfirmDeleteTime: false });
 
   return (
     <BarberShopContext.Provider
@@ -48,6 +61,8 @@ export default function BarberShopContextProvider({
         setShowBarberShopScheduleCard,
         showEditScheduleCard,
         setShowEditScheduleCard,
+        showConfirmDeleteTime,
+        setShowConfirmDeleteTime,
       }}
     >
       {children}

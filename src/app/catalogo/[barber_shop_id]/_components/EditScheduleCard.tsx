@@ -6,6 +6,7 @@ import useBarberShopContext from "../_hooks/useBarberShopContext";
 import { useState } from "react";
 import WeekDaysCard from "./WeekDaysCard";
 import DayTimeSlotsCard from "./DayTimeSlotsCard";
+import ConfirmDeleteTime from "./ConfirmDeleteTime";
 
 export default function EditScheduleCard({
   barberShopId,
@@ -25,7 +26,7 @@ export default function EditScheduleCard({
     <AnimatePresence initial={true}>
       {showEditScheduleCard ? (
         <motion.div
-          className="flex flex-col justify-between items-center  bg-surface rounded-lg shadow-lg p-4 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1000 gap-4  w-[60%]"
+          className="flex flex-col justify-between items-center  bg-surface rounded-lg shadow-lg p-4 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1000 gap-4 w-[60%]"
           initial={{ opacity: 0 }}
           exit={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -47,6 +48,8 @@ export default function EditScheduleCard({
               setShowWeekDaysCard={setShowWeekDaysCard}
             ></DayTimeSlotsCard>
           )}
+
+          <ConfirmDeleteTime></ConfirmDeleteTime>
         </motion.div>
       ) : null}
     </AnimatePresence>

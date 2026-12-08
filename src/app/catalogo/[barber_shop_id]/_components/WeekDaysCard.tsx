@@ -89,7 +89,7 @@ export default function WeekDaysCard({
         <button
           className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface"
           onClick={() => {
-            setChosenDay({ nameDayEN: "monday", nameDayPT: "Domingo" });
+            setChosenDay({ nameDayEN: "sunday", nameDayPT: "Domingo" });
             setShowWeekDaysCard(false);
             setDayTimeSlotsCard(true);
           }}

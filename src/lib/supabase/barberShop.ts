@@ -243,3 +243,23 @@ export async function AddNewTime(
     sunday: sunday,
   });
 }
+
+export async function DeleteTime(
+  barberShopId: string | undefined,
+  timeId: string | undefined,
+  userId: string | undefined,
+) {
+  const supabase = await createClient();
+
+  const isBarber = verifyIsBarber(barberShopId, userId);
+
+  if (!isBarber || !barberShopId || !userId || !timeId) {
+    return;
+  }
+
+  await supabase
+    .from("times")
+    .delete()
+    .eq("time_id", timeId)
+    .eq("barber_shop_id", barberShopId);
+}

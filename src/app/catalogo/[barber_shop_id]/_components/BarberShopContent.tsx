@@ -37,6 +37,7 @@ export default function BarberShopContent({
     showBarberShopScheduleCard,
     setShowBarberShopScheduleCard,
     showEditScheduleCard,
+    setShowEditScheduleCard,
   } = useBarberShopContext();
   const [barberShop, setBarberShop] = useState<barberShopType | null>(null);
   const [ratingBarberShop, setRatingBarberShop] = useState<number>(0);
@@ -253,6 +254,12 @@ export default function BarberShopContent({
                     onClick={() => setShowScheduleCard(true)}
                   >
                     Horários
+                  </button>
+                  <button
+                    className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer"
+                    onClick={() => setShowEditScheduleCard(true)}
+                  >
+                    Editar Horários
                   </button>
                   <button
                     className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer"

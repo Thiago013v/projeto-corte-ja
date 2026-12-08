@@ -21,6 +21,8 @@ export default function useBarberShopContext() {
     showBarberShopScheduleCard,
     setShowEditScheduleCard,
     showEditScheduleCard,
+    setShowConfirmDeleteTime,
+    showConfirmDeleteTime,
   } = response;
 
   return {
@@ -34,5 +36,7 @@ export default function useBarberShopContext() {
     setShowBarberShopScheduleCard,
     setShowEditScheduleCard,
     showEditScheduleCard,
+    showConfirmDeleteTime,
+    setShowConfirmDeleteTime,
   };
 }

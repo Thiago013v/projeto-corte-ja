@@ -1,4 +1,11 @@
+"use client";
+
+import useBarberShopContext from "../_hooks/useBarberShopContext";
+import { createClient } from "@/lib/supabase/client";
+
 export default function MiniScheduleCard({
+  timeId,
+  barberShopId,
   time,
   status,
   editOrDelete,
@@ -6,7 +13,11 @@ export default function MiniScheduleCard({
   time: string;
   status: "available" | "scheduled" | "unavailable";
   editOrDelete: "edit" | "delete" | undefined;
+  timeId: string;
+  barberShopId: string;
 }) {
+  const { setShowConfirmDeleteTime } = useBarberShopContext();
+
   const statusSchedule =
     status === "available"
       ? "Disponível"
@@ -17,6 +28,23 @@ export default function MiniScheduleCard({
   return (
     <button
       className={`flex flex-col justify-center items-center ${editOrDelete === "delete" ? "hover:bg-red-300 hover:brightness-50" : "hover:bg-secondary"} bg-zinc-300 w-30 rounded-lg cursor-pointer`}
+      onClick={async () => {
+        if (editOrDelete === "delete") {
+          const supabase = createClient();
+
+          const { data } = await supabase.auth.getUser();
+
+          setShowConfirmDeleteTime({
+            timeId: timeId,
+            barberShopId: barberShopId,
+            userId: data?.user?.id,
+            showConfirmDeleteTime: true,
+            editOrDelete: "delete",
+          });
+
+          return;
+        }
+      }}
     >
       <div className="p-1 text-[1.1rem]">{time.slice(0, 5)}</div>
       <div
