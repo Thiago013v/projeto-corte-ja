@@ -12,9 +12,9 @@ export default function MiniScheduleCard({
 }: {
   time: string;
   status: "available" | "scheduled" | "unavailable";
-  editOrDelete: "edit" | "delete" | undefined;
-  timeId: string;
-  barberShopId: string;
+  editOrDelete?: "edit" | "delete" | undefined;
+  timeId?: string;
+  barberShopId?: string;
 }) {
   const { setShowConfirmDeleteTime } = useBarberShopContext();
 
