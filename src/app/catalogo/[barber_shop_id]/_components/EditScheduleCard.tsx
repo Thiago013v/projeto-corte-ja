@@ -6,7 +6,7 @@ import useBarberShopContext from "../_hooks/useBarberShopContext";
 import { useState } from "react";
 import WeekDaysCard from "./WeekDaysCard";
 import DayTimeSlotsCard from "./DayTimeSlotsCard";
-import ConfirmDeleteTime from "./ConfirmDeleteTime";
+import EditOrDeleteTimeCard from "./EditOrDeleteTimeCard";
 
 export default function EditScheduleCard({
   barberShopId,
@@ -16,6 +16,8 @@ export default function EditScheduleCard({
   const { showEditScheduleCard } = useBarberShopContext();
   const [showWeekDaysCard, setShowWeekDaysCard] = useState<boolean>(true);
   const [showDayTimesSlotsCard, setShowDayTimeSlotsCard] =
+    useState<boolean>(false);
+  const [showEditOrDeleteTimeCard, setShowEditOrDeleteTimeCard] =
     useState<boolean>(false);
   const [chosenDay, setChosenDay] = useState<{
     nameDayEN: string;
@@ -38,7 +40,6 @@ export default function EditScheduleCard({
               setDayTimeSlotsCard={setShowDayTimeSlotsCard}
             ></WeekDaysCard>
           )}
-
           {showDayTimesSlotsCard && (
             <DayTimeSlotsCard
               barberShopId={barberShopId}
@@ -46,10 +47,16 @@ export default function EditScheduleCard({
               nameDayPt={chosenDay?.nameDayPT}
               setShowDayTimeSlotsCard={setShowDayTimeSlotsCard}
               setShowWeekDaysCard={setShowWeekDaysCard}
+              showEditOrDeleteTimeCard={showEditOrDeleteTimeCard}
+              setShowEditOrDeleteTimeCard={setShowEditOrDeleteTimeCard}
             ></DayTimeSlotsCard>
           )}
 
-          <ConfirmDeleteTime></ConfirmDeleteTime>
+          {showEditOrDeleteTimeCard && (
+            <EditOrDeleteTimeCard
+              setShowEditOrDeleteTimeCard={setShowEditOrDeleteTimeCard}
+            ></EditOrDeleteTimeCard>
+          )}
         </motion.div>
       ) : null}
     </AnimatePresence>

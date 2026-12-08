@@ -77,6 +77,10 @@ async function verifyIsBarber(
   barberShopId: string | undefined,
   userId: string | undefined,
 ) {
+  if (!barberShopId || !userId) {
+    return;
+  }
+
   const supabase = await createClient();
 
   const barberShopInfo = await supabase
@@ -226,7 +230,7 @@ export async function AddNewTime(
 
   const isBarber = verifyIsBarber(barberShopId, userId);
 
-  if (!isBarber) {
+  if (!isBarber || !userId) {
     return;
   }
   await supabase.from("times").insert({
@@ -253,7 +257,7 @@ export async function DeleteTime(
 
   const isBarber = verifyIsBarber(barberShopId, userId);
 
-  if (!isBarber || !barberShopId || !userId || !timeId) {
+  if (!isBarber || !barberShopId || !timeId) {
     return;
   }
 
@@ -262,4 +266,43 @@ export async function DeleteTime(
     .delete()
     .eq("time_id", timeId)
     .eq("barber_shop_id", barberShopId);
+}
+
+export async function EditTime(
+  barberShopId: string | undefined,
+  userId: string | undefined,
+  timeId: string | undefined,
+  newTime: string | undefined,
+  monday: boolean,
+  tuesday: boolean,
+  wednesday: boolean,
+  thursday: boolean,
+  friday: boolean,
+  saturday: boolean,
+  sunday: boolean,
+) {
+  const supabase = await createClient();
+
+  const isBarber = verifyIsBarber(barberShopId, userId);
+
+  if (!isBarber || !timeId) {
+    return;
+  }
+
+  await supabase
+    .from("times")
+    .update({
+      time: newTime,
+      availability: "available",
+      monday: monday,
+      tuesday: tuesday,
+      wednesday: wednesday,
+      thursday: thursday,
+      friday: friday,
+      saturday: saturday,
+      sunday: sunday,
+    })
+    .eq("barber_shop_id", barberShopId)
+    .eq("barber_id", userId)
+    .eq("time_id", timeId);
 }

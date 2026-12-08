@@ -20,16 +20,19 @@ export default function DayTimeSlotsCard({
   barberShopId,
   setShowWeekDaysCard,
   setShowDayTimeSlotsCard,
+  showEditOrDeleteTimeCard,
+  setShowEditOrDeleteTimeCard,
 }: {
   nameDayEn: string | undefined;
   nameDayPt: string | undefined;
   barberShopId: string;
   setShowWeekDaysCard: (boolean: boolean) => void;
   setShowDayTimeSlotsCard: (boolean: boolean) => void;
+  showEditOrDeleteTimeCard: boolean;
+  setShowEditOrDeleteTimeCard: (boolean: boolean) => void;
 }) {
   const [listTimes, setListTimes] = useState<ListTimesType[]>();
-  const { setShowEditScheduleCard, showConfirmDeleteTime } =
-    useBarberShopContext();
+  const { setShowEditScheduleCard } = useBarberShopContext();
   const [editOrDelete, setEditOrDelete] = useState<"edit" | "delete">();
 
   useEffect(() => {
@@ -70,7 +73,7 @@ export default function DayTimeSlotsCard({
   return (
     <>
       <div
-        className={`${showConfirmDeleteTime?.showConfirmDeleteTime && "blur-md brightness-50 pointer-events-none select-none"} w-full h-full`}
+        className={`${showEditOrDeleteTimeCard && "blur-md brightness-50 pointer-events-none select-none"} w-full h-full`}
       >
         <div className="flex flex-row justify-between items-center w-full mb-4">
           <button
@@ -114,6 +117,7 @@ export default function DayTimeSlotsCard({
                 editOrDelete={editOrDelete}
                 barberShopId={barberShopId}
                 timeId={currentTime.time_id}
+                setShowEditOrDeleteTimeCard={setShowEditOrDeleteTimeCard}
               ></MiniScheduleCard>
             ))
           ) : (

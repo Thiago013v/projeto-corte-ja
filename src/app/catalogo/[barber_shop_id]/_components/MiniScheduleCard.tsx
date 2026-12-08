@@ -9,14 +9,16 @@ export default function MiniScheduleCard({
   time,
   status,
   editOrDelete,
+  setShowEditOrDeleteTimeCard,
 }: {
   time: string;
   status: "available" | "scheduled" | "unavailable";
   editOrDelete?: "edit" | "delete" | undefined;
   timeId?: string;
   barberShopId?: string;
+  setShowEditOrDeleteTimeCard: (boolean: boolean) => void;
 }) {
-  const { setShowConfirmDeleteTime } = useBarberShopContext();
+  const { setInfoConfirmEditOrDeleteTimeCard } = useBarberShopContext();
 
   const statusSchedule =
     status === "available"
@@ -29,18 +31,30 @@ export default function MiniScheduleCard({
     <button
       className={`flex flex-col justify-center items-center ${editOrDelete === "delete" ? "hover:bg-red-300 hover:brightness-50" : "hover:bg-secondary"} bg-zinc-300 w-30 rounded-lg cursor-pointer`}
       onClick={async () => {
+        const supabase = createClient();
+
+        const { data } = await supabase.auth.getUser();
+
         if (editOrDelete === "delete") {
-          const supabase = createClient();
-
-          const { data } = await supabase.auth.getUser();
-
-          setShowConfirmDeleteTime({
+          setInfoConfirmEditOrDeleteTimeCard({
             timeId: timeId,
             barberShopId: barberShopId,
             userId: data?.user?.id,
-            showConfirmDeleteTime: true,
             editOrDelete: "delete",
           });
+
+          setShowEditOrDeleteTimeCard(true);
+
+          return;
+        } else {
+          setInfoConfirmEditOrDeleteTimeCard({
+            timeId: timeId,
+            barberShopId: barberShopId,
+            userId: data.user?.id,
+            editOrDelete: "edit",
+          });
+
+          setShowEditOrDeleteTimeCard(true);
 
           return;
         }
