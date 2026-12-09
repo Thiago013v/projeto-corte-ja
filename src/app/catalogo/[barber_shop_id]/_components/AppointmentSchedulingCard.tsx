@@ -3,7 +3,8 @@
 import { motion } from "motion/react";
 import { AnimatePresence } from "motion/react";
 import useBarberShopContext from "../_hooks/useBarberShopContext";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import AvailableTimeSlotsCard from "./AvailableTimeSlotsCard";
 import CalendarCard from "./CalendarCard";
 
 export default function AppointmentSchedulingCard({
@@ -13,6 +14,16 @@ export default function AppointmentSchedulingCard({
 }) {
   const { showAppointmentSchedulingCard } = useBarberShopContext();
   const [showCalendarCard, setShowCalendarCard] = useState<boolean>(true);
+  const [showAvailableTimeSlotsCard, setShowAvailableTimeSlotsCard] =
+    useState<boolean>(false);
+  const [chosenDay, setChosenDay] = useState<{
+    nameDayEN: string;
+    nameDayPT: string;
+  }>();
+
+  useEffect(() => {
+    console.log(chosenDay);
+  }, [chosenDay]);
 
   return (
     <AnimatePresence initial={true}>
@@ -23,7 +34,23 @@ export default function AppointmentSchedulingCard({
           exit={{ opacity: 0 }}
           animate={{ opacity: 1 }}
         >
-          {showCalendarCard && <CalendarCard></CalendarCard>}
+          {showCalendarCard && (
+            <CalendarCard
+              setShowCalendarCard={setShowCalendarCard}
+              setShowAvailableTimeSlotsCard={setShowAvailableTimeSlotsCard}
+              setChosenDay={setChosenDay}
+            ></CalendarCard>
+          )}
+
+          {showAvailableTimeSlotsCard && (
+            <AvailableTimeSlotsCard
+              barberShopId={barberShopId}
+              nameDayEn={chosenDay?.nameDayEN}
+              nameDayPt={chosenDay?.nameDayPT}
+              setShowAvailableTimeSlotsCard={setShowAvailableTimeSlotsCard}
+              setShowCalendarCard={setShowCalendarCard}
+            ></AvailableTimeSlotsCard>
+          )}
         </motion.div>
       ) : null}
     </AnimatePresence>

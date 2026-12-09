@@ -21,13 +21,6 @@ export default function EditOrDeleteTimeCard({
 }) {
   const { InfoConfirmEditOrDeleteTimeCard } = useBarberShopContext();
   const [currentTime, setCurrentTime] = useState<Dayjs | null>(null);
-  const [monday, setMonday] = useState<boolean>(false);
-  const [tuesday, setTuesday] = useState<boolean>(false);
-  const [wednesday, setWednesday] = useState<boolean>(false);
-  const [thursday, setThursday] = useState<boolean>(false);
-  const [friday, setFriday] = useState<boolean>(false);
-  const [saturday, setSaturday] = useState<boolean>(false);
-  const [sunday, setSunday] = useState<boolean>(false);
 
   useEffect(() => {
     if (InfoConfirmEditOrDeleteTimeCard?.editOrDelete === "edit") {

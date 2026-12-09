@@ -16,7 +16,7 @@ export default function MiniScheduleCard({
   editOrDelete?: "edit" | "delete" | undefined;
   timeId?: string;
   barberShopId?: string;
-  setShowEditOrDeleteTimeCard: (boolean: boolean) => void;
+  setShowEditOrDeleteTimeCard?: (boolean: boolean) => void;
 }) {
   const { setInfoConfirmEditOrDeleteTimeCard } = useBarberShopContext();
 
@@ -24,12 +24,16 @@ export default function MiniScheduleCard({
     status === "available"
       ? "Disponível"
       : status === "scheduled"
-        ? "Agendado"
-        : "Indisponível";
+      ? "Agendado"
+      : "Indisponível";
 
   return (
     <button
-      className={`flex flex-col justify-center items-center ${editOrDelete === "delete" ? "hover:bg-red-300 hover:brightness-50" : "hover:bg-secondary"} bg-zinc-300 w-30 rounded-lg cursor-pointer`}
+      className={`flex flex-col justify-center items-center ${
+        editOrDelete === "delete"
+          ? "hover:bg-red-300 hover:brightness-50"
+          : "hover:bg-secondary"
+      } bg-zinc-300 w-30 rounded-lg cursor-pointer`}
       onClick={async () => {
         const supabase = createClient();
 
@@ -43,7 +47,9 @@ export default function MiniScheduleCard({
             editOrDelete: "delete",
           });
 
-          setShowEditOrDeleteTimeCard(true);
+          if (setShowEditOrDeleteTimeCard) {
+            setShowEditOrDeleteTimeCard(true);
+          }
 
           return;
         } else {
@@ -54,7 +60,9 @@ export default function MiniScheduleCard({
             editOrDelete: "edit",
           });
 
-          setShowEditOrDeleteTimeCard(true);
+          if (setShowEditOrDeleteTimeCard) {
+            setShowEditOrDeleteTimeCard(true);
+          }
 
           return;
         }
@@ -62,7 +70,13 @@ export default function MiniScheduleCard({
     >
       <div className="p-1 text-[1.1rem]">{time.slice(0, 5)}</div>
       <div
-        className={`text-[0.8rem] font-bold w-full text-center rounded-bl-md rounded-br-md ${status === "available" ? "bg-green-500" : status === "unavailable" ? "bg-red-500" : "bg-zinc-400"}`}
+        className={`text-[0.8rem] font-bold w-full text-center rounded-bl-md rounded-br-md ${
+          status === "available"
+            ? "bg-green-500"
+            : status === "unavailable"
+            ? "bg-red-500"
+            : "bg-zinc-400"
+        }`}
       >
         {statusSchedule}
       </div>

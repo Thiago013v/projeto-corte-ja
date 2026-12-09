@@ -29,7 +29,6 @@ export default function BarberShopContent({
 }) {
   const { barber_shop_id } = use(params);
   const {
-    setShowScheduleCard,
     showScheduleCard,
     showEditDescriptionCard,
     setShowEditDescriptionCard,
@@ -40,6 +39,7 @@ export default function BarberShopContent({
     showEditScheduleCard,
     setShowEditScheduleCard,
     setShowAppointmentSchedulingCard,
+    showAppointmentSchedulingCard,
   } = useBarberShopContext();
   const [barberShop, setBarberShop] = useState<barberShopType | null>(null);
   const [ratingBarberShop, setRatingBarberShop] = useState<number>(0);
@@ -131,7 +131,8 @@ export default function BarberShopContent({
               showEditDescriptionCard ||
               showEditAddressCard ||
               showBarberShopScheduleCard ||
-              showEditScheduleCard) &&
+              showEditScheduleCard ||
+              showAppointmentSchedulingCard) &&
             "blur-md brightness-50 pointer-events-none select-none"
           }`}
         >
