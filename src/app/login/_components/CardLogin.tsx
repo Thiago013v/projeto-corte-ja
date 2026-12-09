@@ -53,6 +53,7 @@ export default function CardLogin() {
                 onChange={field.onChange}
                 onBlur={field.onBlur}
                 ref={field.ref}
+                type="password"
               ></Input>
             )}
           ></Controller>

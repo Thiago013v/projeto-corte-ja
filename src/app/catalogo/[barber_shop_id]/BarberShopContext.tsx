@@ -25,12 +25,14 @@ interface BarberShopContextType {
     | InfoConfirmEditOrDeleteTimeCardType
     | undefined;
   setInfoConfirmEditOrDeleteTimeCard: (
-    infoDeleteTime: InfoConfirmEditOrDeleteTimeCardType,
+    infoDeleteTime: InfoConfirmEditOrDeleteTimeCardType
   ) => void;
+  showAppointmentSchedulingCard: boolean;
+  setShowAppointmentSchedulingCard: (boolean: boolean) => void;
 }
 
 export const BarberShopContext = createContext<BarberShopContextType | null>(
-  null,
+  null
 );
 
 export default function BarberShopContextProvider({
@@ -49,6 +51,8 @@ export default function BarberShopContextProvider({
     useState<boolean>(false);
   const [InfoConfirmEditOrDeleteTimeCard, setInfoConfirmEditOrDeleteTimeCard] =
     useState<InfoConfirmEditOrDeleteTimeCardType | undefined>({});
+  const [showAppointmentSchedulingCard, setShowAppointmentSchedulingCard] =
+    useState<boolean>(false);
 
   return (
     <BarberShopContext.Provider
@@ -65,6 +69,8 @@ export default function BarberShopContextProvider({
         setShowEditScheduleCard,
         InfoConfirmEditOrDeleteTimeCard,
         setInfoConfirmEditOrDeleteTimeCard,
+        showAppointmentSchedulingCard,
+        setShowAppointmentSchedulingCard,
       }}
     >
       {children}

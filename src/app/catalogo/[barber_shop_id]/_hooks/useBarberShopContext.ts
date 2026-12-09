@@ -6,7 +6,7 @@ export default function useBarberShopContext() {
 
   if (!response) {
     throw new Error(
-      "ERRO: Não pode utilizar dados do Provedor fora do Provedor",
+      "ERRO: Não pode utilizar dados do Provedor fora do Provedor"
     );
   }
 
@@ -23,6 +23,8 @@ export default function useBarberShopContext() {
     showEditScheduleCard,
     setInfoConfirmEditOrDeleteTimeCard,
     InfoConfirmEditOrDeleteTimeCard,
+    setShowAppointmentSchedulingCard,
+    showAppointmentSchedulingCard,
   } = response;
 
   return {
@@ -38,5 +40,7 @@ export default function useBarberShopContext() {
     showEditScheduleCard,
     InfoConfirmEditOrDeleteTimeCard,
     setInfoConfirmEditOrDeleteTimeCard,
+    showAppointmentSchedulingCard,
+    setShowAppointmentSchedulingCard,
   };
 }

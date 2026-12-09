@@ -17,6 +17,7 @@ import EditDescription from "./EditDescription";
 import EditAddressCard from "./EditAddressCard";
 import BarberShopScheduleCard from "./BarbershopScheduleCard";
 import EditScheduleCard from "./EditScheduleCard";
+import AppointmentSchedulingCard from "./AppointmentSchedulingCard";
 import { Input } from "the-mask-input";
 
 export default function BarberShopContent({
@@ -38,6 +39,7 @@ export default function BarberShopContent({
     setShowBarberShopScheduleCard,
     showEditScheduleCard,
     setShowEditScheduleCard,
+    setShowAppointmentSchedulingCard,
   } = useBarberShopContext();
   const [barberShop, setBarberShop] = useState<barberShopType | null>(null);
   const [ratingBarberShop, setRatingBarberShop] = useState<number>(0);
@@ -118,6 +120,9 @@ export default function BarberShopContent({
         barberShopId={barber_shop_id}
       ></BarberShopScheduleCard>
       <EditScheduleCard barberShopId={barber_shop_id}></EditScheduleCard>
+      <AppointmentSchedulingCard
+        barberShopId={barber_shop_id}
+      ></AppointmentSchedulingCard>
 
       <Suspense fallback={<p>Carregando...</p>}>
         <main
@@ -157,7 +162,7 @@ export default function BarberShopContent({
                       await UpdateBarberShopName(
                         data.user?.id,
                         barber_shop_id,
-                        nameBarber,
+                        nameBarber
                       );
                     }}
                   ></input>
@@ -221,7 +226,7 @@ export default function BarberShopContent({
                         await UpdateBarberShopCnpj(
                           data.user?.id,
                           barber_shop_id,
-                          barberShopCnpj,
+                          barberShopCnpj
                         );
                       }}
                     />
@@ -251,22 +256,26 @@ export default function BarberShopContent({
                 <div className="flex flex-row justify-center items-center gap-4">
                   <button
                     className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[137.633px]"
-                    onClick={() => setShowScheduleCard(true)}
+                    onClick={() => setShowAppointmentSchedulingCard(true)}
                   >
                     Horários
                   </button>
-                  <button
-                    className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer"
-                    onClick={() => setShowEditScheduleCard(true)}
-                  >
-                    Editar Horários
-                  </button>
-                  <button
-                    className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer"
-                    onClick={() => setShowBarberShopScheduleCard(true)}
-                  >
-                    Adicionar novo horário
-                  </button>
+                  {isBarber && (
+                    <div className="flex flex-row justify-center items-center gap-4">
+                      <button
+                        className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer"
+                        onClick={() => setShowEditScheduleCard(true)}
+                      >
+                        Editar Horários
+                      </button>
+                      <button
+                        className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer"
+                        onClick={() => setShowBarberShopScheduleCard(true)}
+                      >
+                        Adicionar novo horário
+                      </button>
+                    </div>
+                  )}
                 </div>
                 <h2 className="text-2xl">Endereço:</h2>
                 <div className="flex flex-row gap-2 mt-4">
@@ -348,7 +357,7 @@ export default function BarberShopContent({
                         await UpdateBarberShopStreetNumber(
                           data.user?.id,
                           barber_shop_id,
-                          barberShopStreetNumber,
+                          barberShopStreetNumber
                         );
                       }}
                       ref={refBarberShopStreetNumber}
