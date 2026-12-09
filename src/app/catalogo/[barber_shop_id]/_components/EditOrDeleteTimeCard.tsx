@@ -36,9 +36,7 @@ export default function EditOrDeleteTimeCard({
 
         const { data } = await supabase
           .from("times")
-          .select(
-            "time, monday, tuesday, wednesday, thursday, friday, saturday, sunday",
-          )
+          .select("time")
           .eq("barber_shop_id", InfoConfirmEditOrDeleteTimeCard?.barberShopId)
           .eq("barber_id", InfoConfirmEditOrDeleteTimeCard?.userId)
           .eq("time_id", InfoConfirmEditOrDeleteTimeCard?.timeId);
@@ -51,26 +49,8 @@ export default function EditOrDeleteTimeCard({
           const day = date.getUTCDay();
 
           setCurrentTime(
-            dayjs(`${year}-${month}-${day}T${data[0].time.slice(0, 5)}`),
+            dayjs(`${year}-${month}-${day}T${data[0].time.slice(0, 5)}`)
           );
-
-          for (const [month, isTrue] of Object.entries(data[0])) {
-            if (month === "monday" && isTrue) {
-              setMonday(true);
-            } else if (month === "tuesday" && isTrue) {
-              setTuesday(true);
-            } else if (month === "wednesday" && isTrue) {
-              setWednesday(true);
-            } else if (month === "thursday" && isTrue) {
-              setThursday(true);
-            } else if (month === "friday" && isTrue) {
-              setFriday(true);
-            } else if (month === "saturday" && isTrue) {
-              setSaturday(true);
-            } else if (month === "sunday" && isTrue) {
-              setSunday(true);
-            }
-          }
         }
       }
 
@@ -88,8 +68,7 @@ export default function EditOrDeleteTimeCard({
           animate={{ opacity: 1 }}
         >
           <h2 className="font-bold">
-            Atenção: excluir este horário afetará{" "}
-            <span className="font-extrabold">TODOS</span> os dias da semana.
+            Atenção: Confirmar a exclusão desse horário
           </h2>
 
           <div className="flex flex-row justify-center items-center gap-2">
@@ -105,7 +84,7 @@ export default function EditOrDeleteTimeCard({
                 await DeleteTime(
                   InfoConfirmEditOrDeleteTimeCard.barberShopId,
                   InfoConfirmEditOrDeleteTimeCard.timeId,
-                  InfoConfirmEditOrDeleteTimeCard.userId,
+                  InfoConfirmEditOrDeleteTimeCard.userId
                 );
 
                 setShowEditOrDeleteTimeCard(false);
@@ -144,53 +123,6 @@ export default function EditOrDeleteTimeCard({
             <h2 className="text-2xl">{currentTime?.format("HH:mm")}</h2>
           </div>
 
-          <p>Decida, abaixo, quais dias atenderão nesse horário</p>
-
-          <div className="flex flex-row justify-center items-center gap-2">
-            <button
-              className={`p-2 ${monday ? "bg-secondary" : "bg-zinc-400"} hover:bg-hover-secondary cursor-pointer rounded-lg text-surface`}
-              onClick={() => setMonday(!monday)}
-            >
-              Segunda-Feira
-            </button>
-            <button
-              className={`p-2 ${tuesday ? "bg-secondary" : "bg-zinc-400"} hover:bg-hover-secondary cursor-pointer rounded-lg text-surface`}
-              onClick={() => setTuesday(!tuesday)}
-            >
-              Terça-Feira
-            </button>
-            <button
-              className={`p-2 ${wednesday ? "bg-secondary" : "bg-zinc-400"} hover:bg-hover-secondary cursor-pointer rounded-lg text-surface`}
-              onClick={() => setWednesday(!wednesday)}
-            >
-              Quarta-Feira
-            </button>
-            <button
-              className={`p-2 ${thursday ? "bg-secondary" : "bg-zinc-400"} hover:bg-hover-secondary cursor-pointer rounded-lg text-surface`}
-              onClick={() => setThursday(!thursday)}
-            >
-              Quinta-Feira
-            </button>
-            <button
-              className={`p-2 ${friday ? "bg-secondary" : "bg-zinc-400"} hover:bg-hover-secondary cursor-pointer rounded-lg text-surface`}
-              onClick={() => setFriday(!friday)}
-            >
-              Sexta-Feira
-            </button>
-            <button
-              className={`p-2 ${saturday ? "bg-secondary" : "bg-zinc-400"} hover:bg-hover-secondary cursor-pointer rounded-lg text-surface`}
-              onClick={() => setSaturday(!saturday)}
-            >
-              Sábado
-            </button>
-            <button
-              className={`p-2 ${sunday ? "bg-secondary" : "bg-zinc-400"} hover:bg-hover-secondary cursor-pointer rounded-lg text-surface`}
-              onClick={() => setSunday(!sunday)}
-            >
-              Domingo
-            </button>
-          </div>
-
           <button
             className="p-2 bg-secondary hover:bg-hover-secondary rounded-lg text-surface mt-4 w-[50%] font-bold cursor-pointer"
             onClick={async () => {
@@ -198,14 +130,7 @@ export default function EditOrDeleteTimeCard({
                 InfoConfirmEditOrDeleteTimeCard.barberShopId,
                 InfoConfirmEditOrDeleteTimeCard.userId,
                 InfoConfirmEditOrDeleteTimeCard.timeId,
-                currentTime?.format("HH:mm"),
-                monday,
-                tuesday,
-                wednesday,
-                thursday,
-                friday,
-                saturday,
-                sunday,
+                currentTime?.format("HH:mm")
               );
 
               setShowEditOrDeleteTimeCard(false);

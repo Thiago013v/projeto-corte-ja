@@ -60,7 +60,7 @@ export default function DayTimeSlotsCard({
         .select("time_id, time, availability")
         .eq("barber_shop_id", barberShopId)
         .eq("barber_id", data.user?.id)
-        .eq(nameDayEn, true);
+        .eq("availability_day", nameDayEn);
 
       if (dataTimes.data && dataTimes.data.length > 0) {
         setListTimes(dataTimes.data);
@@ -73,7 +73,10 @@ export default function DayTimeSlotsCard({
   return (
     <>
       <div
-        className={`${showEditOrDeleteTimeCard && "blur-md brightness-50 pointer-events-none select-none"} w-full h-full`}
+        className={`${
+          showEditOrDeleteTimeCard &&
+          "blur-md brightness-50 pointer-events-none select-none"
+        } w-full h-full`}
       >
         <div className="flex flex-row justify-between items-center w-full mb-4">
           <button
@@ -95,13 +98,21 @@ export default function DayTimeSlotsCard({
         </div>
         <div className="flex flex-row justify-center items-center gap-3 mb-4">
           <Button
-            className={`p-2 text-[1.1rem] ${editOrDelete === "edit" ? "bg-hover-secondary hover:bg-secondary" : "bg-secondary hover:bg-hover-secondary"} cursor-pointer rounded-lg text-surface`}
+            className={`p-2 text-[1.1rem] ${
+              editOrDelete === "edit"
+                ? "bg-hover-secondary hover:bg-secondary"
+                : "bg-secondary hover:bg-hover-secondary"
+            } cursor-pointer rounded-lg text-surface`}
             onClick={() => setEditOrDelete("edit")}
           >
             Editar
           </Button>
           <Button
-            className={`p-2 text-[1.1rem] ${editOrDelete === "delete" ? "bg-red-700 hover:bg-red-500" : "bg-red-500 hover:bg-red-700"} cursor-pointer rounded-lg text-surface`}
+            className={`p-2 text-[1.1rem] ${
+              editOrDelete === "delete"
+                ? "bg-red-700 hover:bg-red-500"
+                : "bg-red-500 hover:bg-red-700"
+            } cursor-pointer rounded-lg text-surface`}
             onClick={() => setEditOrDelete("delete")}
           >
             Excluir
