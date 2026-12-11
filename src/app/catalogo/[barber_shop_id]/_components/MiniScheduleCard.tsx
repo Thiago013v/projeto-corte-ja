@@ -1,17 +1,3 @@
-/* RESOLVER PROBLEMA NO BANCO DE DADOS À RESPEITO SOBRE A DISPONIBILIDADE DOS HORÁRIOS */
-
-/*
-
-EXEMPLO DO PROBLEMA: 
-
-USUÁRIO A MARCA CORTE NA SEGUNDA - 17:00. HORÁRIO 17:00 FICA INDISPONÍVEL NESSE DIA.
-USUÁRIO B MARCA CORTE NA SEGUNDA SEGUINTE - 17:00. ERRO. USUÁRIO B NÃO CONSEGUE MARCAR CORTE PQ O HORÁRIO 17:00 ESTÁ INDISPONÍVEL.
-
-PRECISO FAZER COM QUE SOMENTE O HORÁRIO DE UM DIA ESPECÍFICO SEJA UNAVAILABLE
-
-
-*/
-
 "use client";
 
 import useBarberShopContext from "../_hooks/useBarberShopContext";
@@ -41,11 +27,11 @@ export default function MiniScheduleCard({
   shouldScheduleCut?: boolean;
   setShowEditOrDeleteTimeCard?: (boolean: boolean) => void;
   setShowConfirmCutCard?: (boolean: boolean) => void;
-  setDateSchedule: (dateSchedule: DateScheduleType) => void;
-  day: number | undefined;
-  month: number | undefined;
-  year: number | undefined;
-  hour: string;
+  setDateSchedule?: (dateSchedule: DateScheduleType) => void;
+  day?: number | undefined;
+  month?: number | undefined;
+  year?: number | undefined;
+  hour?: string;
 }) {
   const { setInfoConfirmEditOrDeleteTimeCard } = useBarberShopContext();
 
@@ -78,7 +64,7 @@ export default function MiniScheduleCard({
           year &&
           hour
         ) {
-          if (status === "available") {
+          if (status === "available" && setDateSchedule) {
             setDateSchedule({
               day: day,
               month: month,

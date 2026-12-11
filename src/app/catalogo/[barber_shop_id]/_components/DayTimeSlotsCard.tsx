@@ -11,7 +11,6 @@ import { Button } from "@/components/ui/button";
 interface ListTimesType {
   time_id: string;
   time: string;
-  availability: "available" | "scheduled" | "unavailable";
 }
 
 export default function DayTimeSlotsCard({
@@ -31,7 +30,7 @@ export default function DayTimeSlotsCard({
   showEditOrDeleteTimeCard: boolean;
   setShowEditOrDeleteTimeCard: (boolean: boolean) => void;
 }) {
-  const [listTimes, setListTimes] = useState<ListTimesType[]>();
+  const [listTimes, setListTimes] = useState<ListTimesType[] | undefined>();
   const { setShowEditScheduleCard } = useBarberShopContext();
   const [editOrDelete, setEditOrDelete] = useState<"edit" | "delete">();
 
@@ -57,13 +56,13 @@ export default function DayTimeSlotsCard({
 
       const dataTimes = await supabase
         .from("times")
-        .select("time_id, time, availability")
+        .select("time_id, time")
         .eq("barber_shop_id", barberShopId)
         .eq("barber_id", data.user?.id)
         .eq("availability_day", nameDayEn);
 
       if (dataTimes.data && dataTimes.data.length > 0) {
-        setListTimes(dataTimes.data);
+        setListTimes(dataTimes?.data);
       }
     }
 
@@ -123,7 +122,7 @@ export default function DayTimeSlotsCard({
             listTimes?.map((currentTime: ListTimesType) => (
               <MiniScheduleCard
                 key={currentTime.time_id}
-                status={currentTime.availability}
+                status={"available"}
                 time={currentTime.time}
                 editOrDelete={editOrDelete}
                 barberShopId={barberShopId}

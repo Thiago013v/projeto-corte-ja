@@ -323,12 +323,10 @@ export async function ScheduleAppointment(
 
   const appointment: string = `${year}-${month}-${day} ${time}`;
 
-  const { error } = await supabase.from("scheduling").insert({
+  await supabase.from("scheduling").insert({
     user_id: userId,
     barber_shop_id: barberShopId,
     time_id: timeId,
     scheduled_time: appointment,
   });
-
-  console.log(error);
 }

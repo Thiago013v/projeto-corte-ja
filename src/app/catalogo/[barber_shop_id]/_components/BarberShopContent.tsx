@@ -253,12 +253,15 @@ export default function BarberShopContent({
             <aside className="flex flex-col items-end w-full h-full">
               <div className="flex flex-col gap-4 mt-4">
                 <div className="flex flex-row justify-center items-center gap-4">
-                  <button
-                    className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[137.633px]"
-                    onClick={() => setShowAppointmentSchedulingCard(true)}
-                  >
-                    Horários
-                  </button>
+                  {!isBarber && (
+                    <button
+                      className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[137.633px]"
+                      onClick={() => setShowAppointmentSchedulingCard(true)}
+                    >
+                      Horários
+                    </button>
+                  )}
+
                   {isBarber && (
                     <div className="flex flex-row justify-center items-center gap-4">
                       <button

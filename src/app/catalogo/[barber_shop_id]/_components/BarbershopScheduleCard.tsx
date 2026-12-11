@@ -38,7 +38,17 @@ export default function BarberShopScheduleCard({
           animate={{ opacity: 1 }}
         >
           <button
-            onClick={() => setShowBarberShopScheduleCard(false)}
+            onClick={() => {
+              setShowBarberShopScheduleCard(false);
+              setMonday(false);
+              setTuesday(false);
+              setWednesday(false);
+              setThursday(false);
+              setFriday(false);
+              setSaturday(false);
+              setSunday(false);
+              setNewTime(null);
+            }}
             className="cursor-pointer"
           >
             <IoIosClose className="text-4xl top-1 absolute right-1"></IoIosClose>
@@ -126,6 +136,14 @@ export default function BarberShopScheduleCard({
               );
 
               setShowBarberShopScheduleCard(false);
+              setMonday(false);
+              setTuesday(false);
+              setWednesday(false);
+              setThursday(false);
+              setFriday(false);
+              setSaturday(false);
+              setSunday(false);
+              setNewTime(null);
             }}
           >
             Adicionar novo horário

@@ -42,7 +42,7 @@ export default function EditOrDeleteTimeCard({
           const day = date.getUTCDay();
 
           setCurrentTime(
-            dayjs(`${year}-${month}-${day}T${data[0].time.slice(0, 5)}`)
+            dayjs(`${year}-${month}-${day}T${data[0].time.slice(0, 5)}`),
           );
         }
       }
@@ -60,9 +60,13 @@ export default function EditOrDeleteTimeCard({
           exit={{ opacity: 0 }}
           animate={{ opacity: 1 }}
         >
-          <h2 className="font-bold">
-            Atenção: Confirmar a exclusão desse horário
+          <h2 className="font-bold text-2xl">
+            Confirmar a exclusão desse horário?
           </h2>
+
+          <p className="text-zinc-500 font-bold">
+            Obs: A exclusão desse horário não desmarca os horários já agendados
+          </p>
 
           <div className="flex flex-row justify-center items-center gap-2">
             <button
@@ -77,7 +81,7 @@ export default function EditOrDeleteTimeCard({
                 await DeleteTime(
                   InfoConfirmEditOrDeleteTimeCard.barberShopId,
                   InfoConfirmEditOrDeleteTimeCard.timeId,
-                  InfoConfirmEditOrDeleteTimeCard.userId
+                  InfoConfirmEditOrDeleteTimeCard.userId,
                 );
 
                 setShowEditOrDeleteTimeCard(false);
@@ -116,6 +120,10 @@ export default function EditOrDeleteTimeCard({
             <h2 className="text-2xl">{currentTime?.format("HH:mm")}</h2>
           </div>
 
+          <p className="text-zinc-500 font-bold">
+            Obs: A edição desse horário não desmarca os horários já agendados
+          </p>
+
           <button
             className="p-2 bg-secondary hover:bg-hover-secondary rounded-lg text-surface mt-4 w-[50%] font-bold cursor-pointer"
             onClick={async () => {
@@ -123,7 +131,7 @@ export default function EditOrDeleteTimeCard({
                 InfoConfirmEditOrDeleteTimeCard.barberShopId,
                 InfoConfirmEditOrDeleteTimeCard.userId,
                 InfoConfirmEditOrDeleteTimeCard.timeId,
-                currentTime?.format("HH:mm")
+                currentTime?.format("HH:mm"),
               );
 
               setShowEditOrDeleteTimeCard(false);
