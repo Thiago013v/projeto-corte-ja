@@ -5,7 +5,7 @@ import type { cadasterBarberShopType } from "@/app/cadastro-barbearia/_hooks/use
 import { AddressType } from "@/app/catalogo/[barber_shop_id]/_type/barberShopType";
 
 export async function cadasterBarberShop(
-  dataBarberShop: cadasterBarberShopType
+  dataBarberShop: cadasterBarberShopType,
 ) {
   const supabase = await createClient();
 
@@ -28,7 +28,7 @@ export async function cadasterBarberShop(
 export async function RatingBarberShop(
   barberShopId: string | undefined,
   userId: string | undefined,
-  rating: number | undefined
+  rating: number | undefined,
 ) {
   const supabase = await createClient();
 
@@ -51,7 +51,7 @@ export async function RatingBarberShop(
 export async function UpdateRatingBarberShop(
   barberShopId: string | undefined,
   userId: string | undefined,
-  rating: number | undefined
+  rating: number | undefined,
 ) {
   const supabase = await createClient();
 
@@ -75,7 +75,7 @@ export async function UpdateRatingBarberShop(
 
 async function verifyIsBarber(
   barberShopId: string | undefined,
-  userId: string | undefined
+  userId: string | undefined,
 ) {
   if (!barberShopId || !userId) {
     return;
@@ -112,7 +112,7 @@ async function verifyIsBarber(
 export async function UpdateBarberShopName(
   userId: string | undefined,
   barberShopId: string | undefined,
-  newName: string
+  newName: string,
 ) {
   const supabase = await createClient();
 
@@ -132,7 +132,7 @@ export async function UpdateBarberShopName(
 export async function UpdateBarberShopDescription(
   userId: string | undefined,
   barberShopId: string | undefined,
-  newDescription: string
+  newDescription: string,
 ) {
   const supabase = await createClient();
 
@@ -152,7 +152,7 @@ export async function UpdateBarberShopDescription(
 export async function UpdateBarberShopCnpj(
   userId: string | undefined,
   barberShopId: string | undefined,
-  newCnpj: string
+  newCnpj: string,
 ) {
   const supabase = await createClient();
 
@@ -172,7 +172,7 @@ export async function UpdateBarberShopCnpj(
 export async function UpdateBarberShopAddress(
   userId: string | undefined,
   barberShopId: string | undefined,
-  Address: AddressType | null
+  Address: AddressType | null,
 ) {
   const supabase = await createClient();
 
@@ -197,7 +197,7 @@ export async function UpdateBarberShopAddress(
 export async function UpdateBarberShopStreetNumber(
   userId: string | undefined,
   barberShopId: string | undefined,
-  newStreetNumber: string
+  newStreetNumber: string,
 ) {
   const supabase = await createClient();
 
@@ -224,7 +224,7 @@ export async function AddNewTime(
   thursday: boolean,
   friday: boolean,
   saturday: boolean,
-  sunday: boolean
+  sunday: boolean,
 ) {
   const supabase = await createClient();
 
@@ -250,7 +250,6 @@ export async function AddNewTime(
         barber_shop_id: barberShopId,
         barber_id: userId,
         time: newTime,
-        availability: "available",
         availability_day: weekDay,
       });
     }
@@ -260,7 +259,7 @@ export async function AddNewTime(
 export async function DeleteTime(
   barberShopId: string | undefined,
   timeId: string | undefined,
-  userId: string | undefined
+  userId: string | undefined,
 ) {
   const supabase = await createClient();
 
@@ -281,7 +280,7 @@ export async function EditTime(
   barberShopId: string | undefined,
   userId: string | undefined,
   timeId: string | undefined,
-  newTime: string | undefined
+  newTime: string | undefined,
 ) {
   const supabase = await createClient();
 
@@ -294,9 +293,42 @@ export async function EditTime(
     .from("times")
     .update({
       time: newTime,
-      availability: "available",
     })
     .eq("barber_shop_id", barberShopId)
     .eq("barber_id", userId)
     .eq("time_id", timeId);
+}
+
+export async function ScheduleAppointment(
+  barberShopId: string,
+  day: number | undefined,
+  month: number | undefined,
+  year: number | undefined,
+  time: string | undefined,
+  timeId: string | undefined,
+  userId: string | undefined,
+) {
+  const supabase = await createClient();
+
+  if (
+    !barberShopId ||
+    !day ||
+    !month ||
+    !year ||
+    !time ||
+    (!userId && !timeId)
+  ) {
+    return;
+  }
+
+  const appointment: string = `${year}/${month}/${day} ${time}:00`;
+
+  const { error } = await supabase.from("scheduling").insert({
+    user_id: userId,
+    barber_shop_id: barberShopId,
+    time_id: timeId,
+    scheduled_time: appointment,
+  });
+
+  console.log(error);
 }

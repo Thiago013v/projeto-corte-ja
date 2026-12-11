@@ -6,12 +6,12 @@ import { useEffect, useState } from "react";
 import useBarberShopContext from "../_hooks/useBarberShopContext";
 import { IoIosClose } from "react-icons/io";
 import { IoMdArrowRoundBack } from "react-icons/io";
-import { Button } from "@/components/ui/button";
+import { DateScheduleType } from "./AppointmentSchedulingCard";
 
 interface ListTimesType {
   time_id: string;
   time: string;
-  availability: "available" | "scheduled" | "unavailable";
+  availability: "available" | "scheduled";
 }
 
 export default function AvailableTimeSlotsCard({
@@ -20,90 +20,151 @@ export default function AvailableTimeSlotsCard({
   barberShopId,
   setShowCalendarCard,
   setShowAvailableTimeSlotsCard,
+  setShowConfirmCutCard,
+  showConfirmCutCard,
+  setDateSchedule,
+  dateSchedule,
 }: {
   nameDayEn: string | undefined;
   nameDayPt: string | undefined;
   barberShopId: string;
   setShowCalendarCard: (boolean: boolean) => void;
   setShowAvailableTimeSlotsCard: (boolean: boolean) => void;
+  setShowConfirmCutCard: (boolean: boolean) => void;
+  showConfirmCutCard: boolean;
+  setDateSchedule: (newDate: DateScheduleType) => void;
+  dateSchedule: DateScheduleType | undefined;
 }) {
-  const [listTimes, setListTimes] = useState<ListTimesType[]>();
   const { setShowAppointmentSchedulingCard } = useBarberShopContext();
+  const [listTimes, setListTimes] = useState<ListTimesType[]>();
 
   useEffect(() => {
     async function getNewListTimes() {
-      const supabase = createClient();
-
-      const { data } = await supabase.auth.getUser();
-
-      const isBarber = await supabase
-        .from("users")
-        .select("role")
-        .eq("user_id", data.user?.id);
-
-      if (
-        !data.user?.id ||
-        !isBarber.data ||
-        isBarber?.data[0].role !== "barber" ||
-        !nameDayEn
-      ) {
+      if (!nameDayEn || dateSchedule?.hour) {
         return;
       }
 
-      const dataTimes = await supabase
+      const supabase = createClient();
+
+      const time = await supabase
         .from("times")
-        .select("time_id, time, availability")
+        .select("time_id, time")
         .eq("barber_shop_id", barberShopId)
-        .eq("barber_id", data.user?.id)
         .eq("availability_day", nameDayEn);
 
-      if (dataTimes.data && dataTimes.data.length > 0) {
-        setListTimes(dataTimes.data);
+      if (time.data && time.data.length > 0) {
+        const AppointmentScheduled = await supabase
+          .from("scheduling")
+          .select("scheduled_time")
+          .eq("barber_shop_id", barberShopId);
+
+        if (AppointmentScheduled.data && AppointmentScheduled.data.length > 0) {
+          const appointmentTimeSlots: ListTimesType[] = [];
+
+          time.data.forEach(
+            (currentTime: { time: string; time_id: string }) => {
+              let isSameDateAndAppointment = false;
+
+              AppointmentScheduled.data.forEach(
+                (currentScheduled: { scheduled_time: string }) => {
+                  const DateToCompare = new Date(
+                    currentScheduled.scheduled_time,
+                  ).toLocaleDateString("pt-BR", {
+                    day: "numeric",
+                    month: "numeric",
+                    year: "numeric",
+                  });
+
+                  if (
+                    DateToCompare === dateSchedule?.date &&
+                    currentScheduled.scheduled_time.slice(11) ===
+                      currentTime.time
+                  ) {
+                    isSameDateAndAppointment = true;
+                  }
+                },
+              );
+
+              if (isSameDateAndAppointment) {
+                appointmentTimeSlots.push({
+                  time: currentTime.time,
+                  time_id: currentTime.time_id,
+                  availability: "scheduled",
+                });
+              } else {
+                appointmentTimeSlots.push({
+                  time: currentTime.time,
+                  time_id: currentTime.time_id,
+                  availability: "available",
+                });
+              }
+            },
+          );
+
+          setListTimes(appointmentTimeSlots);
+        }
+
+        const day = dateSchedule?.day;
+        const month = dateSchedule?.month;
+        const year = dateSchedule?.year;
+
+        setDateSchedule({
+          day: day,
+          month: month,
+          year: year,
+          hour: time.data[0].time.slice(0, 5),
+        });
       }
     }
 
     getNewListTimes();
-  }, [nameDayEn, barberShopId]);
+  }, [nameDayEn, barberShopId, setDateSchedule, dateSchedule]);
 
   return (
     <>
-      <div className="w-full h-full p-4">
-        <div className="flex flex-row justify-between items-center w-full mb-4">
+      <div
+        className={`w-full h-full ${showConfirmCutCard && "blur-md brightness-50 pointer-events-none select-none"}`}
+      >
+        <div className="w-full h-full p-4">
           <button
             onClick={() => {
               setShowCalendarCard(true);
               setShowAvailableTimeSlotsCard(false);
             }}
-            className="cursor-pointer"
+            className="cursor-pointer top-2 absolute left-2"
           >
             <IoMdArrowRoundBack className="text-3xl" />
           </button>
-          <h2 className="text-2xl font-bold">
-            Horários Disponíveis no(a){nameDayPt}
-          </h2>
           <button
             onClick={() => setShowAppointmentSchedulingCard(false)}
             className="cursor-pointer"
           >
-            <IoIosClose className="text-4xl"></IoIosClose>
+            <IoIosClose className="text-4xl top-1 absolute right-1"></IoIosClose>
           </button>
+          <h2 className="text-center text-2xl mb-4">
+            {nameDayPt} - Horários disponíveis
+          </h2>
+          <div className="flex flex-row justify-center items-center gap-3 mb-4"></div>
+          <ul className="flex flex-row justify-center items-center flex-wrap gap-4">
+            {listTimes && listTimes?.length > 0 ? (
+              listTimes?.map((currentTime: ListTimesType) => (
+                <MiniScheduleCard
+                  key={currentTime.time_id}
+                  time={currentTime.time}
+                  status={currentTime.availability}
+                  barberShopId={barberShopId}
+                  timeId={currentTime.time_id}
+                  shouldScheduleCut={true}
+                  setShowConfirmCutCard={setShowConfirmCutCard}
+                  setDateSchedule={setDateSchedule}
+                  dateSchedule={dateSchedule}
+                ></MiniScheduleCard>
+              ))
+            ) : (
+              <li className="text-2xl">Nenhum Horário cadastrado nesse dia</li>
+            )}
+          </ul>
         </div>
-        <div className="flex flex-row justify-center items-center gap-3 mb-4"></div>
-        <ul className="flex flex-row justify-center items-center flex-wrap gap-4">
-          {listTimes && listTimes?.length > 0 ? (
-            listTimes?.map((currentTime: ListTimesType) => (
-              <MiniScheduleCard
-                key={currentTime.time_id}
-                status={currentTime.availability}
-                time={currentTime.time}
-                barberShopId={barberShopId}
-                timeId={currentTime.time_id}
-              ></MiniScheduleCard>
-            ))
-          ) : (
-            <li className="text-2xl">Nenhum Horário cadastrado nesse dia</li>
-          )}
-        </ul>
       </div>
     </>
   );

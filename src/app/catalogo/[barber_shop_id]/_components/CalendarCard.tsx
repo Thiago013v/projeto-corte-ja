@@ -6,15 +6,18 @@ import { useEffect, useState } from "react";
 import { IoIosClose } from "react-icons/io";
 import useBarberShopContext from "../_hooks/useBarberShopContext";
 import { Dayjs } from "dayjs";
+import { DateScheduleType } from "./AppointmentSchedulingCard";
 
 export default function CalendarCard({
   setShowCalendarCard,
   setShowAvailableTimeSlotsCard,
   setChosenDay,
+  setDateSchedule,
 }: {
   setShowCalendarCard: (boolean: boolean) => void;
   setShowAvailableTimeSlotsCard: (boolean: boolean) => void;
   setChosenDay: (chosenDay: { nameDayEN: string; nameDayPT: string }) => void;
+  setDateSchedule: (newDate: DateScheduleType) => void;
 }) {
   const [newDate, setNewDate] = useState<Dayjs | null>(null);
   const { setShowAppointmentSchedulingCard } = useBarberShopContext();
@@ -48,8 +51,28 @@ export default function CalendarCard({
           value={newDate}
           onChange={(newValue) => {
             setNewDate(newValue);
+          }}
+        ></DateCalendar>
+      </LocalizationProvider>
 
+      <button
+        className="p-2 bg-secondary hover:bg-hover-secondary rounded-lg text-surface mt-4 w-full font-bold cursor-pointer"
+        onClick={() => {
+          setShowCalendarCard(false);
+          setShowAvailableTimeSlotsCard(true);
+
+          if (newDate) {
             const dayWeek = newDate?.day();
+            const day = newDate?.date();
+            const month = newDate?.month() + 1;
+            const year = newDate?.year();
+            const date = newDate.toDate().toLocaleDateString("pt-BR", {
+              day: "numeric",
+              month: "numeric",
+              year: "numeric",
+            });
+
+            setDateSchedule({ day: day, month: month, year: year, date: date });
 
             if (dayWeek === 0) {
               setChosenDay({
@@ -81,15 +104,7 @@ export default function CalendarCard({
             } else if (dayWeek === 6) {
               setChosenDay({ nameDayEN: "saturday", nameDayPT: "Sábado" });
             }
-          }}
-        ></DateCalendar>
-      </LocalizationProvider>
-
-      <button
-        className="p-2 bg-secondary hover:bg-hover-secondary rounded-lg text-surface mt-4 w-full font-bold cursor-pointer"
-        onClick={() => {
-          setShowCalendarCard(false);
-          setShowAvailableTimeSlotsCard(true);
+          }
         }}
       >
         Confirmar

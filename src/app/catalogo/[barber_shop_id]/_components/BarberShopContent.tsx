@@ -3,7 +3,6 @@
 import Rating from "@mui/material/Rating";
 import { LiaStarSolid } from "react-icons/lia";
 import { FaEdit } from "react-icons/fa";
-import ScheduleCard from "../_components/ScheduleCard";
 import useBarberShopContext from "../_hooks/useBarberShopContext";
 import { ChangeEvent, use, useEffect, useState, useRef } from "react";
 import { createClient } from "@/lib/supabase/client";
@@ -110,7 +109,6 @@ export default function BarberShopContent({
 
   return (
     <>
-      <ScheduleCard></ScheduleCard>
       <EditDescription barberShopId={barber_shop_id}></EditDescription>
       <EditAddressCard
         barberShopId={barber_shop_id}
@@ -163,7 +161,7 @@ export default function BarberShopContent({
                       await UpdateBarberShopName(
                         data.user?.id,
                         barber_shop_id,
-                        nameBarber
+                        nameBarber,
                       );
                     }}
                   ></input>
@@ -227,7 +225,7 @@ export default function BarberShopContent({
                         await UpdateBarberShopCnpj(
                           data.user?.id,
                           barber_shop_id,
-                          barberShopCnpj
+                          barberShopCnpj,
                         );
                       }}
                     />
@@ -358,7 +356,7 @@ export default function BarberShopContent({
                         await UpdateBarberShopStreetNumber(
                           data.user?.id,
                           barber_shop_id,
-                          barberShopStreetNumber
+                          barberShopStreetNumber,
                         );
                       }}
                       ref={refBarberShopStreetNumber}
