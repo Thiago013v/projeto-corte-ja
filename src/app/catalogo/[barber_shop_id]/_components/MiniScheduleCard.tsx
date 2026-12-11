@@ -70,8 +70,6 @@ export default function MiniScheduleCard({
 
         const { data } = await supabase.auth.getUser();
 
-        console.log(day, month, year, hour);
-
         if (
           shouldScheduleCut &&
           setShowConfirmCutCard &&
