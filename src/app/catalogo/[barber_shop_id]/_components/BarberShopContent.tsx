@@ -342,7 +342,7 @@ export default function BarberShopContent({
                 <h3>Cidade: {barberShop?.city}</h3>
                 <h3>Rua: {barberShop?.street_address}</h3>
                 {isBarber ? (
-                  <div className="flex flex-row justify-center items-center gap-4">
+                  <div className="flex flex-row items-center gap-4">
                     <h3>Número de Endereço:</h3>
                     <input
                       className="w-10"
