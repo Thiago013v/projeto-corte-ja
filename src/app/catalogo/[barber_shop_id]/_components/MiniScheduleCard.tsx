@@ -28,7 +28,10 @@ export default function MiniScheduleCard({
   shouldScheduleCut,
   setShowConfirmCutCard,
   setDateSchedule,
-  dateSchedule,
+  day,
+  month,
+  year,
+  hour,
 }: {
   time: string;
   status: "available" | "scheduled";
@@ -39,7 +42,10 @@ export default function MiniScheduleCard({
   setShowEditOrDeleteTimeCard?: (boolean: boolean) => void;
   setShowConfirmCutCard?: (boolean: boolean) => void;
   setDateSchedule: (dateSchedule: DateScheduleType) => void;
-  dateSchedule: DateScheduleType | undefined;
+  day: number | undefined;
+  month: number | undefined;
+  year: number | undefined;
+  hour: string;
 }) {
   const { setInfoConfirmEditOrDeleteTimeCard } = useBarberShopContext();
 
@@ -64,9 +70,24 @@ export default function MiniScheduleCard({
 
         const { data } = await supabase.auth.getUser();
 
-        if (shouldScheduleCut && setShowConfirmCutCard && dateSchedule) {
+        console.log(day, month, year, hour);
+
+        if (
+          shouldScheduleCut &&
+          setShowConfirmCutCard &&
+          day &&
+          month &&
+          year &&
+          hour
+        ) {
           if (status === "available") {
-            setDateSchedule({ ...dateSchedule, timeId: timeId });
+            setDateSchedule({
+              day: day,
+              month: month,
+              year: year,
+              hour: hour,
+              timeId: timeId,
+            });
             setShowConfirmCutCard(true);
           }
           return;

@@ -12,6 +12,9 @@ interface ListTimesType {
   time_id: string;
   time: string;
   availability: "available" | "scheduled";
+  day: number | undefined;
+  month: number | undefined;
+  year: number | undefined;
 }
 
 export default function AvailableTimeSlotsCard({
@@ -90,12 +93,18 @@ export default function AvailableTimeSlotsCard({
                   time: currentTime.time,
                   time_id: currentTime.time_id,
                   availability: "scheduled",
+                  day: dateSchedule?.day,
+                  month: dateSchedule?.month,
+                  year: dateSchedule?.year,
                 });
               } else {
                 appointmentTimeSlots.push({
                   time: currentTime.time,
                   time_id: currentTime.time_id,
                   availability: "available",
+                  day: dateSchedule?.day,
+                  month: dateSchedule?.month,
+                  year: dateSchedule?.year,
                 });
               }
             },
@@ -157,7 +166,10 @@ export default function AvailableTimeSlotsCard({
                   shouldScheduleCut={true}
                   setShowConfirmCutCard={setShowConfirmCutCard}
                   setDateSchedule={setDateSchedule}
-                  dateSchedule={dateSchedule}
+                  day={currentTime?.day}
+                  hour={currentTime?.time}
+                  month={currentTime?.month}
+                  year={currentTime?.year}
                 ></MiniScheduleCard>
               ))
             ) : (

@@ -34,7 +34,7 @@ export default function AppointmentSchedulingCard({
   const [dateSchedule, setDateSchedule] = useState<DateScheduleType>();
 
   return (
-    <AnimatePresence initial={true}>
+    <AnimatePresence initial={false}>
       {showAppointmentSchedulingCard ? (
         <motion.div
           className="flex flex-col justify-between items-center  bg-surface rounded-lg shadow-lg p-4 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1000 gap-4 w-[40%]"
@@ -70,6 +70,8 @@ export default function AppointmentSchedulingCard({
             setShowConfirmCutCard={setShowConfirmCutCard}
             dateSchedule={dateSchedule}
             barberShopId={barberShopId}
+            setShowAvailableSlotsCard={setShowAvailableTimeSlotsCard}
+            setShowCalendarCard={setShowCalendarCard}
           ></ConfirmCutCard>
         </motion.div>
       ) : null}

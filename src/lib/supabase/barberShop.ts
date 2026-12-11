@@ -321,7 +321,11 @@ export async function ScheduleAppointment(
     return;
   }
 
-  const appointment: string = `${year}/${month}/${day} ${time}:00`;
+  console.log(time);
+
+  const appointment: string = `${year}-${month}-${day} ${time}`;
+
+  console.log(appointment);
 
   const { error } = await supabase.from("scheduling").insert({
     user_id: userId,

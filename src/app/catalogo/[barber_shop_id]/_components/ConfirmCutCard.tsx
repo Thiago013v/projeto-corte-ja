@@ -5,18 +5,25 @@ import { AnimatePresence } from "motion/react";
 import { DateScheduleType } from "./AppointmentSchedulingCard";
 import { ScheduleAppointment } from "@/lib/supabase/barberShop";
 import { createClient } from "@/lib/supabase/client";
+import useBarberShopContext from "../_hooks/useBarberShopContext";
 
 export default function ConfirmCutCard({
   showConfirmCutCard,
   setShowConfirmCutCard,
   dateSchedule,
   barberShopId,
+  setShowAvailableSlotsCard,
+  setShowCalendarCard,
 }: {
   showConfirmCutCard: boolean;
   setShowConfirmCutCard: (boolean: boolean) => void;
   dateSchedule: DateScheduleType | undefined;
   barberShopId: string;
+  setShowAvailableSlotsCard: (boolean: boolean) => void;
+  setShowCalendarCard: (boolean: boolean) => void;
 }) {
+  const { setShowAppointmentSchedulingCard } = useBarberShopContext();
+
   const month = dateSchedule?.month;
 
   const day = dateSchedule?.day;
@@ -86,6 +93,9 @@ export default function ConfirmCutCard({
                 );
 
                 setShowConfirmCutCard(false);
+                setShowAvailableSlotsCard(false);
+                setShowAppointmentSchedulingCard(false);
+                setShowCalendarCard(true);
               }}
             >
               Confirmar
