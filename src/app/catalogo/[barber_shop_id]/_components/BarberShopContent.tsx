@@ -151,12 +151,11 @@ export default function BarberShopContent({
           }`}
         >
           <section
-            className={`w-full h-90 flex flex-col justify-between items-end p-3 ${bannerBarberShop ? "bg-size-[100%_100%] bg-no-repeat bg-cente" : "bg-zinc-400"}`}
+            className={`w-full h-90 flex flex-col ${isBarber ? "justify-between" : "justify-end"}  items-end p-3 ${bannerBarberShop ? "bg-size-[100%_100%] bg-no-repeat bg-cente" : "bg-zinc-400"}`}
             style={{
               backgroundImage: `${bannerBarberShop && `url('${bannerBarberShop}')`}`,
             }}
           >
-            $
             {isBarber && (
               <button
                 className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer"
@@ -282,7 +281,7 @@ export default function BarberShopContent({
             </div>
             <aside className="flex flex-col items-end w-full h-full">
               <div className="flex flex-col gap-4 mt-4">
-                <div className="flex flex-row justify-center items-center gap-4">
+                <div className="flex flex-row justify-start items-center gap-4">
                   {!isBarber && (
                     <button
                       className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[137.633px]"
@@ -365,7 +364,7 @@ export default function BarberShopContent({
                       </div>
                     </div>
                   ) : (
-                    <h2>CNPJ: {barberShop?.cnpj}</h2>
+                    <h2>CEP: {barberShop?.cep}</h2>
                   )}
                 </div>
                 <h3>Estado: {barberShop?.state.toUpperCase()}</h3>
