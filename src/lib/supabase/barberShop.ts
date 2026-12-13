@@ -330,3 +330,16 @@ export async function ScheduleAppointment(
     scheduled_time: appointment,
   });
 }
+
+export async function AddBannerBarberShop(
+  bannerImage: File,
+  barberShopId: string,
+) {
+  const supabase = await createClient();
+
+  const { error } = await supabase.storage
+    .from("banners-barbershop")
+    .upload(`${barberShopId}/banner-barbershop.png`, bannerImage);
+
+  console.log(error);
+}

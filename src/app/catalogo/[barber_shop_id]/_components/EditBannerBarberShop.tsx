@@ -1,10 +1,18 @@
+"use client";
+
 import { motion } from "motion/react";
 import { AnimatePresence } from "motion/react";
 import useBarberShopContext from "../_hooks/useBarberShopContext";
 import { IoIosClose } from "react-icons/io";
 import { MdOutlineFileUpload } from "react-icons/md";
+import { ChangeEvent } from "react";
+import { AddBannerBarberShop } from "@/lib/supabase/barberShop";
 
-export default function EditBannerBarberShop() {
+export default function EditBannerBarberShop({
+  barberShopId,
+}: {
+  barberShopId: string;
+}) {
   const { setShowEditBannerBarberShop, showEditBannerBarberShop } =
     useBarberShopContext();
 
@@ -12,7 +20,7 @@ export default function EditBannerBarberShop() {
     <AnimatePresence initial={false}>
       {showEditBannerBarberShop ? (
         <motion.div
-          className="flex flex-col items-center  bg-surface rounded-lg w-[40%] shadow-lg p-4 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1000 h-[40%]"
+          className="flex flex-col items-center bg-surface rounded-lg w-[40%] shadow-lg p-4 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1000 h-[40%]"
           initial={{ opacity: 0 }}
           exit={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -27,13 +35,26 @@ export default function EditBannerBarberShop() {
             Adicione um Banner para a sua barbearia
           </h2>
 
-          <button className="w-40 bg-secondary hover:bg-hover-secondary h-40 rounded-full flex flex-row justify-center items-center m-auto cursor-pointer">
-            <MdOutlineFileUpload className="text-6xl" />
-          </button>
+          <label
+            htmlFor="upload_image"
+            className="w-40 bg-secondary hover:bg-hover-secondary h-40 rounded-full flex flex-rpw justify-center items-center m-auto cursor-pointer"
+          >
+            <MdOutlineFileUpload className="text-6xl text-center" />
+          </label>
+          <input
+            id="upload_image"
+            type="file"
+            className="absolute top-10000"
+            onChange={async (e: ChangeEvent<HTMLInputElement>) => {
+              if (e.target.files && e.target.files.length > 0) {
+                await AddBannerBarberShop(e.target.files[0], barberShopId);
+              }
+            }}
+          />
 
-          <button className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer">
-            Selecionar Imagem
-          </button>
+          <p className="font-extrabold text-zinc-500 mb-4">
+            Clique para escolher o banner
+          </p>
         </motion.div>
       ) : null}
     </AnimatePresence>
