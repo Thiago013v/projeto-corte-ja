@@ -17,6 +17,7 @@ import EditAddressCard from "./EditAddressCard";
 import BarberShopScheduleCard from "./BarbershopScheduleCard";
 import EditScheduleCard from "./EditScheduleCard";
 import AppointmentSchedulingCard from "./AppointmentSchedulingCard";
+import EditBannerBarberShop from "./EditBannerBarberShop";
 import { Input } from "the-mask-input";
 
 export default function BarberShopContent({
@@ -39,6 +40,8 @@ export default function BarberShopContent({
     setShowEditScheduleCard,
     setShowAppointmentSchedulingCard,
     showAppointmentSchedulingCard,
+    showEditBannerBarberShop,
+    setShowEditBannerBarberShop,
   } = useBarberShopContext();
   const [barberShop, setBarberShop] = useState<barberShopType | null>(null);
   const [ratingBarberShop, setRatingBarberShop] = useState<number>(0);
@@ -121,6 +124,7 @@ export default function BarberShopContent({
       <AppointmentSchedulingCard
         barberShopId={barber_shop_id}
       ></AppointmentSchedulingCard>
+      <EditBannerBarberShop></EditBannerBarberShop>
 
       <Suspense fallback={<p>Carregando...</p>}>
         <main
@@ -130,11 +134,19 @@ export default function BarberShopContent({
               showEditAddressCard ||
               showBarberShopScheduleCard ||
               showEditScheduleCard ||
-              showAppointmentSchedulingCard) &&
+              showAppointmentSchedulingCard ||
+              showEditBannerBarberShop) &&
             "blur-md brightness-50 pointer-events-none select-none"
           }`}
         >
-          <section className="bg-red-500 w-full h-80 flex flex-col justify-end items-end p-3">
+          <section className="bg-red-500 w-full h-80 flex flex-col justify-between items-end p-3">
+            <button
+              className="cursor-pointer"
+              onClick={() => setShowEditBannerBarberShop(true)}
+            >
+              <FaEdit className="text-4xl" />
+            </button>
+
             <Rating
               readOnly={true}
               value={ratingBarberShop}
