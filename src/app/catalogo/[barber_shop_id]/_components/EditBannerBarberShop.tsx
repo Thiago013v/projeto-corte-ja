@@ -54,19 +54,26 @@ export default function EditBannerBarberShop({
             onChange={async (e: ChangeEvent<HTMLInputElement>) => {
               const supabase = createClient();
 
-              const { data } = await supabase.storage
+              const { data } = await supabase.auth.getUser();
+
+              const BannerExists = await supabase.storage
                 .from("banners-barbershop")
                 .exists(`${barberShopId}/banner-barbershop.png`);
 
               if (e.target.files && e.target.files.length > 0) {
-                if (data) {
+                if (BannerExists.data) {
                   await UpdatetBannerBarberShop(
                     e.target.files[0],
                     barberShopId,
+                    data.user?.id,
                   );
                   return;
                 } else {
-                  await AddBannerBarberShop(e.target.files[0], barberShopId);
+                  await AddBannerBarberShop(
+                    e.target.files[0],
+                    barberShopId,
+                    data.user?.id,
+                  );
                   return;
                 }
               }

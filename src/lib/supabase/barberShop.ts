@@ -334,25 +334,35 @@ export async function ScheduleAppointment(
 export async function AddBannerBarberShop(
   bannerImage: File,
   barberShopId: string,
+  userId: string | undefined,
 ) {
   const supabase = await createClient();
 
-  const { error } = await supabase.storage
+  const isBarber = verifyIsBarber(barberShopId, userId);
+
+  if (!isBarber) {
+    return;
+  }
+
+  await supabase.storage
     .from("banners-barbershop")
     .upload(`${barberShopId}/banner-barbershop.png`, bannerImage);
-
-  console.log(error);
 }
 
 export async function UpdatetBannerBarberShop(
   bannerImage: File,
   barberShopId: string,
+  userId: string | undefined,
 ) {
   const supabase = await createClient();
 
-  const { error } = await supabase.storage
+  const isBarber = verifyIsBarber(barberShopId, userId);
+
+  if (!isBarber) {
+    return;
+  }
+
+  await supabase.storage
     .from("banners-barbershop")
     .update(`${barberShopId}/banner-barbershop.png`, bannerImage);
-
-  console.log(error);
 }

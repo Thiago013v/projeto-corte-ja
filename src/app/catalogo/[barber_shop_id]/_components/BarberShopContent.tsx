@@ -156,13 +156,15 @@ export default function BarberShopContent({
               backgroundImage: `${bannerBarberShop && `url('${bannerBarberShop}')`}`,
             }}
           >
-            <button
-              className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer"
-              onClick={() => setShowEditBannerBarberShop(true)}
-            >
-              Editar Banner
-            </button>
-
+            $
+            {isBarber && (
+              <button
+                className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer"
+                onClick={() => setShowEditBannerBarberShop(true)}
+              >
+                Editar Banner
+              </button>
+            )}
             <Rating
               readOnly={true}
               value={ratingBarberShop}
