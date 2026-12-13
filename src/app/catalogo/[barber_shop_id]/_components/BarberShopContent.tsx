@@ -56,6 +56,7 @@ export default function BarberShopContent({
   const [barberShopCep, setBarberShopCep] = useState<string>("");
   const [barberShopStreetNumber, setBarberShopStreetNumber] =
     useState<string>("");
+  const [bannerBarberShop, setBannerBarberShop] = useState<string>("");
   const [isErrorBarberShopCnpj, setIsErrorBarberShopCnpj] =
     useState<boolean>(false);
   const [isErrorBarberShopCep, setIsErrorBarberShopCep] =
@@ -82,6 +83,10 @@ export default function BarberShopContent({
         .from("barber_shop")
         .select("*")
         .eq("barber_shop_id", barber_shop_id);
+
+      const bannerBarberShopInfo = await supabase.storage
+        .from("banners-barbershop")
+        .info(`${barber_shop_id}/banner-barbershop.png`);
 
       if (data) {
         const BarberShopObject: barberShopType = data[0];
