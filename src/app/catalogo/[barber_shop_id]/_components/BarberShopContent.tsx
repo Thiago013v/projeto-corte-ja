@@ -22,10 +22,10 @@ import { Input } from "the-mask-input";
 
 export default function BarberShopContent({
   params,
-  barber,
+  isBarber,
 }: {
   params: Promise<{ barber_shop_id: string }>;
-  barber: boolean;
+  isBarber: boolean;
 }) {
   const { barber_shop_id } = use(params);
   const {
@@ -46,7 +46,6 @@ export default function BarberShopContent({
   const [barberShop, setBarberShop] = useState<barberShopType | null>(null);
   const [ratingBarberShop, setRatingBarberShop] = useState<number>(0);
   const [newRating, setNewRating] = useState<number>(0);
-  const [isBarber, setIsBarber] = useState<boolean>(barber);
   const [nameBarber, setNameBarber] = useState<string>("");
   const refBarberShopName = useRef<HTMLInputElement | null>(null);
   const refBarberShopCnpj = useRef<HTMLInputElement | null>(null);
