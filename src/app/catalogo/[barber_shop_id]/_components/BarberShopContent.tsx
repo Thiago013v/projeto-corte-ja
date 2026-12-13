@@ -54,9 +54,9 @@ export default function BarberShopContent({
   const refBarberShopStreetNumber = useRef<HTMLInputElement | null>(null);
   const [barberShopCnpj, setBarberShopCnpj] = useState<string>("");
   const [barberShopCep, setBarberShopCep] = useState<string>("");
+  const [bannerBarberShop, setBannerBarberShop] = useState<string>("");
   const [barberShopStreetNumber, setBarberShopStreetNumber] =
     useState<string>("");
-  const [bannerBarberShop, setBannerBarberShop] = useState<string>("");
   const [isErrorBarberShopCnpj, setIsErrorBarberShopCnpj] =
     useState<boolean>(false);
   const [isErrorBarberShopCep, setIsErrorBarberShopCep] =
@@ -84,9 +84,9 @@ export default function BarberShopContent({
         .select("*")
         .eq("barber_shop_id", barber_shop_id);
 
-      const bannerBarberShopInfo = await supabase.storage
+      const bannerBarberShopInfo = supabase.storage
         .from("banners-barbershop")
-        .info(`${barber_shop_id}/banner-barbershop.png`);
+        .getPublicUrl(`${barber_shop_id}/banner-barbershop.png`);
 
       if (data) {
         const BarberShopObject: barberShopType = data[0];
@@ -104,6 +104,10 @@ export default function BarberShopContent({
           setBarberShopCnpj(barberShopInfo.data[0]?.cnpj);
           setBarberShopCep(barberShopInfo.data[0]?.cep);
           setBarberShopStreetNumber(barberShopInfo.data[0]?.street_number);
+        }
+
+        if (bannerBarberShopInfo && bannerBarberShopInfo.data) {
+          setBannerBarberShop(bannerBarberShopInfo.data.publicUrl);
         }
 
         setBarberShop(BarberShopObject);
@@ -146,12 +150,17 @@ export default function BarberShopContent({
             "blur-md brightness-50 pointer-events-none select-none"
           }`}
         >
-          <section className="bg-red-500 w-full h-80 flex flex-col justify-between items-end p-3">
+          <section
+            className={`w-full h-90 flex flex-col justify-between items-end p-3 ${bannerBarberShop ? "bg-size-[100%_100%] bg-no-repeat bg-cente" : "bg-zinc-400"}`}
+            style={{
+              backgroundImage: `${bannerBarberShop && `url('${bannerBarberShop}')`}`,
+            }}
+          >
             <button
-              className="cursor-pointer"
+              className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer"
               onClick={() => setShowEditBannerBarberShop(true)}
             >
-              <FaEdit className="text-4xl" />
+              Editar Banner
             </button>
 
             <Rating

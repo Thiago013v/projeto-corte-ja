@@ -7,6 +7,8 @@ import { IoIosClose } from "react-icons/io";
 import { MdOutlineFileUpload } from "react-icons/md";
 import { ChangeEvent } from "react";
 import { AddBannerBarberShop } from "@/lib/supabase/barberShop";
+import { UpdatetBannerBarberShop } from "@/lib/supabase/barberShop";
+import { createClient } from "@/lib/supabase/client";
 
 export default function EditBannerBarberShop({
   barberShopId,
@@ -35,6 +37,10 @@ export default function EditBannerBarberShop({
             Adicione um Banner para a sua barbearia
           </h2>
 
+          <p className="font-extrabold text-zinc-500">
+            A imagem deve conter um tamanho de 832x360
+          </p>
+
           <label
             htmlFor="upload_image"
             className="w-40 bg-secondary hover:bg-hover-secondary h-40 rounded-full flex flex-rpw justify-center items-center m-auto cursor-pointer"
@@ -46,8 +52,23 @@ export default function EditBannerBarberShop({
             type="file"
             className="absolute top-10000"
             onChange={async (e: ChangeEvent<HTMLInputElement>) => {
+              const supabase = createClient();
+
+              const { data } = await supabase.storage
+                .from("banners-barbershop")
+                .exists(`${barberShopId}/banner-barbershop.png`);
+
               if (e.target.files && e.target.files.length > 0) {
-                await AddBannerBarberShop(e.target.files[0], barberShopId);
+                if (data) {
+                  await UpdatetBannerBarberShop(
+                    e.target.files[0],
+                    barberShopId,
+                  );
+                  return;
+                } else {
+                  await AddBannerBarberShop(e.target.files[0], barberShopId);
+                  return;
+                }
               }
             }}
           />

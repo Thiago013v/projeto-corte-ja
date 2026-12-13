@@ -343,3 +343,16 @@ export async function AddBannerBarberShop(
 
   console.log(error);
 }
+
+export async function UpdatetBannerBarberShop(
+  bannerImage: File,
+  barberShopId: string,
+) {
+  const supabase = await createClient();
+
+  const { error } = await supabase.storage
+    .from("banners-barbershop")
+    .update(`${barberShopId}/banner-barbershop.png`, bannerImage);
+
+  console.log(error);
+}

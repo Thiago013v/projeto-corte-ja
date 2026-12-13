@@ -10,6 +10,7 @@ export default interface barberShopType {
   state: string;
   street_address: string;
   street_number: string;
+  bannerBarberShop: string;
 }
 
 export interface AddressType {
