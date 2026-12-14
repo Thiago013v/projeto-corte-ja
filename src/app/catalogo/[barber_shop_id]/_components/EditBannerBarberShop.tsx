@@ -1,0 +1,90 @@
+"use client";
+
+import { motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import useBarberShopContext from "../_hooks/useBarberShopContext";
+import { IoIosClose } from "react-icons/io";
+import { MdOutlineFileUpload } from "react-icons/md";
+import { ChangeEvent } from "react";
+import { AddBannerBarberShop } from "@/lib/supabase/barberShop";
+import { UpdatetBannerBarberShop } from "@/lib/supabase/barberShop";
+import { createClient } from "@/lib/supabase/client";
+
+export default function EditBannerBarberShop({
+  barberShopId,
+}: {
+  barberShopId: string;
+}) {
+  const { setShowEditBannerBarberShop, showEditBannerBarberShop } =
+    useBarberShopContext();
+
+  return (
+    <AnimatePresence initial={false}>
+      {showEditBannerBarberShop ? (
+        <motion.div
+          className="flex flex-col items-center bg-surface rounded-lg max-sm:w-full w-[40%] shadow-lg p-4 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1000"
+          initial={{ opacity: 0 }}
+          exit={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+        >
+          <button
+            onClick={() => setShowEditBannerBarberShop(false)}
+            className="cursor-pointer absolute top-1 right-1"
+          >
+            <IoIosClose className="text-4xl"></IoIosClose>
+          </button>
+          <h2 className="text-2xl font-bold mt-4">
+            Adicione um Banner para a sua barbearia
+          </h2>
+
+          <p className="font-extrabold text-zinc-500">
+            A imagem deve conter um tamanho de 832x360
+          </p>
+
+          <label
+            htmlFor="upload_image"
+            className="w-40 bg-secondary hover:bg-hover-secondary h-40 rounded-full flex flex-rpw justify-center items-center m-auto cursor-pointer"
+          >
+            <MdOutlineFileUpload className="text-6xl text-center" />
+          </label>
+          <input
+            id="upload_image"
+            type="file"
+            className="absolute top-10000"
+            onChange={async (e: ChangeEvent<HTMLInputElement>) => {
+              const supabase = createClient();
+
+              const { data } = await supabase.auth.getUser();
+
+              const BannerExists = await supabase.storage
+                .from("banners-barbershop")
+                .exists(`${barberShopId}/banner-barbershop.png`);
+
+              if (e.target.files && e.target.files.length > 0) {
+                if (BannerExists.data) {
+                  await UpdatetBannerBarberShop(
+                    e.target.files[0],
+                    barberShopId,
+                    data.user?.id,
+                  );
+                  return;
+                } else {
+                  await AddBannerBarberShop(
+                    e.target.files[0],
+                    barberShopId,
+                    data.user?.id,
+                  );
+                  return;
+                }
+              }
+            }}
+          />
+
+          <p className="font-extrabold text-zinc-500 mb-4">
+            Clique para escolher o banner
+          </p>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
+  );
+}
