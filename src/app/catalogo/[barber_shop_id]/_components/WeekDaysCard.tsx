@@ -23,11 +23,11 @@ export default function WeekDaysCard({
         <IoIosClose className="text-4xl top-1 absolute right-1"></IoIosClose>
       </button>
 
-      <h2 className="text-2xl">Escolha o dia da semana</h2>
+      <h2 className="text-2xl max-sm:text-center">Escolha o dia da semana</h2>
 
-      <div className="flex flex-row justify-center items-center gap-2">
+      <div className="flex max-md:flex-col flex-row justify-center items-center gap-2">
         <button
-          className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface"
+          className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface w-40"
           onClick={() => {
             setChosenDay({ nameDayEN: "monday", nameDayPT: "Segunda-Feira" });
             setShowWeekDaysCard(false);
@@ -37,7 +37,7 @@ export default function WeekDaysCard({
           Segunda-Feira
         </button>
         <button
-          className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface"
+          className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface w-40"
           onClick={() => {
             setChosenDay({ nameDayEN: "tuesday", nameDayPT: "Terça-Feira" });
             setShowWeekDaysCard(false);
@@ -47,7 +47,7 @@ export default function WeekDaysCard({
           Terça-Feira
         </button>
         <button
-          className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface"
+          className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface w-40"
           onClick={() => {
             setChosenDay({ nameDayEN: "wednesday", nameDayPT: "Quarta-Feira" });
             setShowWeekDaysCard(false);
@@ -57,7 +57,7 @@ export default function WeekDaysCard({
           Quarta-Feira
         </button>
         <button
-          className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface"
+          className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface w-40"
           onClick={() => {
             setChosenDay({ nameDayEN: "thursday", nameDayPT: "Quinta-Feira" });
             setShowWeekDaysCard(false);
@@ -67,7 +67,7 @@ export default function WeekDaysCard({
           Quinta-Feira
         </button>
         <button
-          className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface"
+          className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface w-40"
           onClick={() => {
             setChosenDay({ nameDayEN: "friday", nameDayPT: "Sexta-Feira" });
             setShowWeekDaysCard(false);
@@ -77,7 +77,7 @@ export default function WeekDaysCard({
           Sexta-Feira
         </button>
         <button
-          className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface"
+          className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface w-40"
           onClick={() => {
             setChosenDay({ nameDayEN: "saturday", nameDayPT: "Sábado" });
             setShowWeekDaysCard(false);
@@ -87,7 +87,7 @@ export default function WeekDaysCard({
           Sábado
         </button>
         <button
-          className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface"
+          className="p-2 bg-secondary hover:bg-hover-secondary cursor-pointer rounded-lg text-surface w-40"
           onClick={() => {
             setChosenDay({ nameDayEN: "sunday", nameDayPT: "Domingo" });
             setShowWeekDaysCard(false);
