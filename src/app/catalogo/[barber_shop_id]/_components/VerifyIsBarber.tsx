@@ -23,5 +23,5 @@ export default async function VerifyIsBarber({
       ? true
       : false;
 
-  return <BarberShopContent params={params} barber={isBarber} />;
+  return <BarberShopContent params={params} isBarber={isBarber} />;
 }

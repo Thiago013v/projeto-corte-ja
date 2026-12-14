@@ -170,12 +170,12 @@ export default function BarberShopContent({
               emptyIcon={<LiaStarSolid className="text-zinc-300" />}
             ></Rating>
           </section>
-          <section className="flex flex-row justify-between w-full pl-4 pr-4 mt-4">
+          <section className="flex max-sm:flex-col flex-row justify-between w-full pl-4 pr-4 mt-4">
             <div className="flex flex-col w-full">
               {isBarber ? (
                 <div className="flex flex-row items-center">
                   <input
-                    className="text-3xl"
+                    className="text-3xl max-md:w-full w-80"
                     value={nameBarber}
                     onChange={(e: ChangeEvent<HTMLInputElement>) =>
                       setNameBarber(e.target.value)
@@ -201,12 +201,12 @@ export default function BarberShopContent({
                   </button>
                 </div>
               ) : (
-                <h1 className="text-3xl">{barberShop?.barber_shop_name}</h1>
+                <h1 className="text-3xl max-sm:text-center">
+                  {barberShop?.barber_shop_name}
+                </h1>
               )}
               <div className="flex flex-row items-center mt-4 gap-2">
-                <h2 className="flex flex-row text-2xl">
-                  Avalie essa barbearia:
-                </h2>
+                <h2 className="flex flex-row">Avalie essa barbearia:</h2>
 
                 <RatingBarberShopComponent
                   barberShopId={barber_shop_id}
@@ -278,8 +278,8 @@ export default function BarberShopContent({
                 )}
               </div>
             </div>
-            <aside className="flex flex-col items-end w-full h-full">
-              <div className="flex flex-col gap-4 mt-4">
+            <aside className="flex flex-col items-center md:items-end w-full h-full max-sm:mt-8">
+              <div className="flex flex-col max-sm:justify-center max-sm:items-center gap-4 max-sm:mt-4">
                 <div className="flex flex-row justify-start items-center gap-4">
                   {!isBarber && (
                     <button
@@ -293,13 +293,13 @@ export default function BarberShopContent({
                   {isBarber && (
                     <div className="flex flex-row justify-center items-center gap-4">
                       <button
-                        className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer"
+                        className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px]  cursor-pointer w-full"
                         onClick={() => setShowEditScheduleCard(true)}
                       >
                         Editar Horários
                       </button>
                       <button
-                        className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer"
+                        className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] cursor-pointer w-full"
                         onClick={() => setShowBarberShopScheduleCard(true)}
                       >
                         Adicionar novo horário
@@ -401,7 +401,9 @@ export default function BarberShopContent({
                       />
                     </button>
                   </div>
-                ) : null}
+                ) : (
+                  <h3>Número de Endereço: {barberShop?.street_number}</h3>
+                )}
               </div>
             </aside>
           </section>
