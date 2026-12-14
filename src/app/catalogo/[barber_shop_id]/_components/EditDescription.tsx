@@ -26,7 +26,7 @@ export default function EditDescription({
         .select("description")
         .eq("barber_shop_id", barberShopId);
 
-      if (data && data.length > 0) {
+      if (data && data.length > 0 && data[0].description) {
         setNewDescription(data[0].description);
       }
       return;
