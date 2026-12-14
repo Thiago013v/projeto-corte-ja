@@ -15,14 +15,22 @@ export default function EditAddressCard({
   newCep,
 }: {
   barberShopId: string;
-  newCep: string;
+  newCep: string | undefined;
 }) {
   const [address, setAddress] = useState<AddressType | null>(null);
   const { showEditAddressCard, setShowEditAddressCard } =
     useBarberShopContext();
 
   useEffect(() => {
+    if (!newCep) {
+      return;
+    }
+
     async function getCurrentAddress() {
+      if (!newCep) {
+        return;
+      }
+
       const supabase = createClient();
 
       const response = await fetch(

@@ -4,7 +4,7 @@ import Rating from "@mui/material/Rating";
 import { LiaStarSolid } from "react-icons/lia";
 import { FaEdit } from "react-icons/fa";
 import useBarberShopContext from "../_hooks/useBarberShopContext";
-import { ChangeEvent, use, useEffect, useState, useRef } from "react";
+import { ChangeEvent, useState, useRef } from "react";
 import { createClient } from "@/lib/supabase/client";
 import barberShopType from "../_type/barberShopType";
 import { Suspense } from "react";
@@ -21,13 +21,16 @@ import EditBannerBarberShop from "./EditBannerBarberShop";
 import { Input } from "the-mask-input";
 
 export default function BarberShopContent({
-  params,
   isBarber,
+  barberShop,
+  userRating,
+  barberShopId,
 }: {
-  params: Promise<{ barber_shop_id: string }>;
   isBarber: boolean;
+  barberShop: barberShopType | null;
+  userRating: number;
+  barberShopId: string;
 }) {
-  const { barber_shop_id } = use(params);
   const {
     showScheduleCard,
     showEditDescriptionCard,
@@ -43,98 +46,44 @@ export default function BarberShopContent({
     showEditBannerBarberShop,
     setShowEditBannerBarberShop,
   } = useBarberShopContext();
-  const [barberShop, setBarberShop] = useState<barberShopType | null>(null);
-  const [ratingBarberShop, setRatingBarberShop] = useState<number>(0);
-  const [newRating, setNewRating] = useState<number>(0);
-  const [nameBarber, setNameBarber] = useState<string>("");
+
+  const [newRating, setNewRating] = useState<number>(userRating);
+  const [nameBarber, setNameBarber] = useState<string | undefined>(
+    barberShop?.barber_shop_name,
+  );
   const refBarberShopName = useRef<HTMLInputElement | null>(null);
   const refBarberShopCnpj = useRef<HTMLInputElement | null>(null);
   const refBarberShopCep = useRef<HTMLInputElement | null>(null);
   const refBarberShopStreetNumber = useRef<HTMLInputElement | null>(null);
-  const [barberShopCnpj, setBarberShopCnpj] = useState<string>("");
-  const [barberShopCep, setBarberShopCep] = useState<string>("");
-  const [bannerBarberShop, setBannerBarberShop] = useState<string>("");
-  const [barberShopStreetNumber, setBarberShopStreetNumber] =
-    useState<string>("");
+  const [barberShopCnpj, setBarberShopCnpj] = useState<string | undefined>(
+    barberShop?.cnpj,
+  );
+  const [barberShopCep, setBarberShopCep] = useState<string | undefined>(
+    barberShop?.cep,
+  );
+  const [barberShopStreetNumber, setBarberShopStreetNumber] = useState<
+    string | undefined
+  >(barberShop?.street_number);
   const [isErrorBarberShopCnpj, setIsErrorBarberShopCnpj] =
     useState<boolean>(false);
   const [isErrorBarberShopCep, setIsErrorBarberShopCep] =
     useState<boolean>(false);
 
-  useEffect(() => {
-    async function getBarberShop() {
-      const supabase = createClient();
-
-      const { data } = await supabase
-        .from("barber_shop")
-        .select("*")
-        .eq("barber_shop_id", barber_shop_id);
-
-      const user = await supabase.auth.getUser();
-
-      const ratingUser = await supabase
-        .from("rating_barber_shop")
-        .select("*")
-        .eq("barber_shop_id", barber_shop_id)
-        .eq("user_id", user.data.user?.id);
-
-      const barberShopInfo = await supabase
-        .from("barber_shop")
-        .select("*")
-        .eq("barber_shop_id", barber_shop_id);
-
-      const bannerBarberShopInfo = supabase.storage
-        .from("banners-barbershop")
-        .getPublicUrl(`${barber_shop_id}/banner-barbershop.png`);
-
-      if (data) {
-        const BarberShopObject: barberShopType = data[0];
-
-        if (barberShop?.rating) {
-          setRatingBarberShop(barberShop.rating);
-        }
-
-        if (ratingUser.data) {
-          setNewRating(ratingUser?.data[0]?.rating ?? 0);
-        }
-
-        if (barberShopInfo.data && barberShopInfo.data.length > 0) {
-          setNameBarber(barberShopInfo?.data[0]?.barber_shop_name);
-          setBarberShopCnpj(barberShopInfo.data[0]?.cnpj);
-          setBarberShopCep(barberShopInfo.data[0]?.cep);
-          setBarberShopStreetNumber(barberShopInfo.data[0]?.street_number);
-        }
-
-        if (bannerBarberShopInfo && bannerBarberShopInfo.data) {
-          setBannerBarberShop(bannerBarberShopInfo.data.publicUrl);
-        }
-
-        setBarberShop(BarberShopObject);
-      }
-
-      return;
-    }
-
-    getBarberShop();
-  }, [barber_shop_id, barberShop?.rating]);
-
   return (
     <>
-      <EditDescription barberShopId={barber_shop_id}></EditDescription>
+      <EditDescription barberShopId={barberShopId}></EditDescription>
       <EditAddressCard
-        barberShopId={barber_shop_id}
+        barberShopId={barberShopId}
         newCep={barberShopCep}
       ></EditAddressCard>
       <BarberShopScheduleCard
-        barberShopId={barber_shop_id}
+        barberShopId={barberShopId}
       ></BarberShopScheduleCard>
-      <EditScheduleCard barberShopId={barber_shop_id}></EditScheduleCard>
+      <EditScheduleCard barberShopId={barberShopId}></EditScheduleCard>
       <AppointmentSchedulingCard
-        barberShopId={barber_shop_id}
+        barberShopId={barberShopId}
       ></AppointmentSchedulingCard>
-      <EditBannerBarberShop
-        barberShopId={barber_shop_id}
-      ></EditBannerBarberShop>
+      <EditBannerBarberShop barberShopId={barberShopId}></EditBannerBarberShop>
 
       <Suspense fallback={<p>Carregando...</p>}>
         <main
@@ -150,9 +99,9 @@ export default function BarberShopContent({
           }`}
         >
           <section
-            className={`w-full h-90 flex flex-col ${isBarber ? "justify-between" : "justify-end"}  items-end p-3 ${bannerBarberShop ? "bg-size-[100%_100%] bg-no-repeat bg-cente" : "bg-zinc-400"}`}
+            className={`w-full h-90 flex flex-col ${isBarber ? "justify-between" : "justify-end"}  items-end p-3 ${barberShop?.banner_url ? "bg-size-[100%_100%] bg-no-repeat bg-center" : "bg-zinc-400"}`}
             style={{
-              backgroundImage: `${bannerBarberShop && `url('${bannerBarberShop}')`}`,
+              backgroundImage: `${barberShop?.banner_url && `url('${barberShop.banner_url}')`}`,
             }}
           >
             {isBarber && (
@@ -165,7 +114,7 @@ export default function BarberShopContent({
             )}
             <Rating
               readOnly={true}
-              value={ratingBarberShop}
+              value={barberShop?.rating}
               icon={<LiaStarSolid />}
               emptyIcon={<LiaStarSolid className="text-zinc-300" />}
             ></Rating>
@@ -188,7 +137,7 @@ export default function BarberShopContent({
 
                       await UpdateBarberShopName(
                         data.user?.id,
-                        barber_shop_id,
+                        barberShopId,
                         nameBarber,
                       );
                     }}
@@ -209,7 +158,7 @@ export default function BarberShopContent({
                 <h2 className="flex flex-row">Avalie essa barbearia:</h2>
 
                 <RatingBarberShopComponent
-                  barberShopId={barber_shop_id}
+                  barberShopId={barberShopId}
                   newRating={newRating}
                   setNewRating={setNewRating}
                   isBarber={isBarber}
@@ -241,7 +190,7 @@ export default function BarberShopContent({
                       }
                       ref={refBarberShopCnpj}
                       onBlur={async () => {
-                        if (barberShopCnpj.length < 18) {
+                        if (barberShopCnpj && barberShopCnpj.length < 18) {
                           setIsErrorBarberShopCnpj(true);
                           return;
                         }
@@ -252,7 +201,7 @@ export default function BarberShopContent({
 
                         await UpdateBarberShopCnpj(
                           data.user?.id,
-                          barber_shop_id,
+                          barberShopId,
                           barberShopCnpj,
                         );
                       }}
@@ -326,13 +275,13 @@ export default function BarberShopContent({
                             setBarberShopCep(e.target.value)
                           }
                           onBlur={async () => {
-                            if (barberShopCep.length === 9) {
+                            if (barberShopCep && barberShopCep.length === 9) {
                               const supabase = createClient();
 
                               const { data } = await supabase
                                 .from("barber_shop")
                                 .select("cep")
-                                .eq("barber_shop_id", barber_shop_id);
+                                .eq("barber_shop_id", barberShopId);
 
                               if (data && data.length > 0) {
                                 if (data[0].cep === barberShopCep) {
@@ -386,7 +335,7 @@ export default function BarberShopContent({
 
                         await UpdateBarberShopStreetNumber(
                           data.user?.id,
-                          barber_shop_id,
+                          barberShopId,
                           barberShopStreetNumber,
                         );
                       }}

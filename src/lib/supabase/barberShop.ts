@@ -11,7 +11,7 @@ export async function cadasterBarberShop(
 
   const { data } = await supabase.auth.getUser();
 
-  await supabase.from("barber_shop").insert({
+  const { error } = await supabase.from("barber_shop").insert({
     barber_id: data.user?.id,
     barber_shop_name: dataBarberShop.barberShopName,
     cnpj: dataBarberShop.cnpj,
@@ -21,6 +21,8 @@ export async function cadasterBarberShop(
     street_number: dataBarberShop.numberAddress,
     street_address: dataBarberShop.address,
   });
+
+  console.log(error);
 
   return;
 }
@@ -112,13 +114,13 @@ async function verifyIsBarber(
 export async function UpdateBarberShopName(
   userId: string | undefined,
   barberShopId: string | undefined,
-  newName: string,
+  newName: string | undefined,
 ) {
   const supabase = await createClient();
 
   const isBarber = verifyIsBarber(barberShopId, userId);
 
-  if (!isBarber) {
+  if (!isBarber || !newName) {
     return;
   }
 
@@ -152,13 +154,13 @@ export async function UpdateBarberShopDescription(
 export async function UpdateBarberShopCnpj(
   userId: string | undefined,
   barberShopId: string | undefined,
-  newCnpj: string,
+  newCnpj: string | undefined,
 ) {
   const supabase = await createClient();
 
   const isBarber = verifyIsBarber(barberShopId, userId);
 
-  if (!isBarber) {
+  if (!isBarber || !newCnpj) {
     return;
   }
 
@@ -197,13 +199,13 @@ export async function UpdateBarberShopAddress(
 export async function UpdateBarberShopStreetNumber(
   userId: string | undefined,
   barberShopId: string | undefined,
-  newStreetNumber: string,
+  newStreetNumber: string | undefined,
 ) {
   const supabase = await createClient();
 
   const isBarber = verifyIsBarber(barberShopId, userId);
 
-  if (!isBarber) {
+  if (!isBarber || !newStreetNumber) {
     return;
   }
 
