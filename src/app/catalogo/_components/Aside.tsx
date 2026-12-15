@@ -28,12 +28,16 @@ export default function Aside({
   pathname,
   router,
   params,
+  filterCityBarberShop,
+  setFilterCityBarberShop,
 }: {
   filterNameBarberShop: string;
   setFilterNameBarberShop: (newName: string) => void;
   pathname: string;
   router: AppRouterInstance;
   params: URLSearchParams;
+  filterCityBarberShop: string;
+  setFilterCityBarberShop: (city: string) => void;
 }) {
   return (
     <aside className="flex flex-col gap-6 justify-center items-center col-start-1 col-end-2 row-start-1 row-end-2 max-lg:mt-10 max-lg:mb-10">
@@ -184,6 +188,22 @@ export default function Aside({
             className="h-10 bg-surface"
             id="city"
             name="city"
+            value={filterCityBarberShop}
+            onChange={(e: ChangeEvent<HTMLInputElement>) => {
+              setFilterCityBarberShop(e.target.value);
+
+              if (e.target.value.length === 0) {
+                params.delete("filterCityBarberShop");
+                router.push(pathname + "?" + params.toString());
+                return;
+              }
+
+              params.delete("from");
+              params.delete("to");
+              params.set("filterCityBarberShop", e.target.value);
+
+              router.push(pathname + "?" + params.toString());
+            }}
           ></Input>
         </div>
       </div>

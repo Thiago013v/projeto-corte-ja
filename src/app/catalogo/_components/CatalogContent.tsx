@@ -27,6 +27,7 @@ export default function CatalogContent() {
     ListBarbersShopType[] | null
   >(null);
   const [filterNameBarberShop, setFilterNameBarberShop] = useState<string>("");
+  const [filterCityBarberShop, setFilterCityBarberShop] = useState<string>("");
 
   const router = useRouter();
   const pathname = usePathname();
@@ -37,13 +38,15 @@ export default function CatalogContent() {
   const toParam = searchParams.get("to");
   const nameBarberShop = searchParams.get("filterNameBarberShop");
   const stateBarberShop = searchParams.get("filterStateBarberShop");
+  const cityBarberShop = searchParams.get("filterCityBarberShop");
 
   useEffect(() => {
     async function getBarbersShopList() {
       if (
         (!fromParam || !toParam) &&
         !filterNameBarberShop &&
-        !stateBarberShop
+        !stateBarberShop &&
+        !cityBarberShop
       ) {
         const barbersShop = await GetBarbersShop(0, 5);
 
@@ -56,6 +59,7 @@ export default function CatalogContent() {
           Number(toParam) === 0 ? 5 : Number(toParam),
           nameBarberShop,
           stateBarberShop,
+          cityBarberShop,
         );
 
         setListBarbersShop(barbersShop);
@@ -74,6 +78,7 @@ export default function CatalogContent() {
     filterNameBarberShop,
     nameBarberShop,
     stateBarberShop,
+    cityBarberShop,
   ]);
 
   return (
@@ -84,6 +89,8 @@ export default function CatalogContent() {
         pathname={pathname}
         router={router}
         params={params}
+        filterCityBarberShop={filterCityBarberShop}
+        setFilterCityBarberShop={setFilterCityBarberShop}
       ></Aside>
       <section className="flex flex-col gap-4 justify-center items-center col-start-2 col-end-3 row-start-1 row-end-2">
         <ul className="flex flex-row justify-center items-center flex-wrap gap-4">
