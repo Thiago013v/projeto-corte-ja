@@ -20,6 +20,7 @@ import {
 } from "../../../lib/states/states";
 import { ChangeEvent } from "react";
 import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
+import { Key } from "react";
 
 export default function Aside({
   filterNameBarberShop,
@@ -77,7 +78,23 @@ export default function Aside({
           >
             Estado
           </label>
-          <Select placeholder="Selecione o estado" className="bg-surface">
+          <Select
+            placeholder="Selecione o estado"
+            className="bg-surface"
+            onChange={(value: Key | null) => {
+              if (value) {
+                params.delete("from");
+                params.delete("to");
+                params.set(
+                  "filterStateBarberShop",
+                  value.toString().toLowerCase(),
+                );
+                router.push(pathname + "?" + params.toString());
+
+                return;
+              }
+            }}
+          >
             <SelectTrigger>
               <SelectValue></SelectValue>
             </SelectTrigger>

@@ -6,17 +6,38 @@ export default async function GetBarbersShop(
   from: number,
   to: number,
   filterNameBarberShop?: string | undefined | null,
+  filterStateBarberShop?: string | undefined | null,
 ) {
-  const supabase = await createClient();
+  if (!filterStateBarberShop) {
+    const supabase = await createClient();
 
-  const { data } = await supabase
-    .from("barber_shop")
-    .select("barber_shop_id, barber_shop_name, state, city, rating, banner_url")
-    .ilike(
-      "barber_shop_name",
-      `${filterNameBarberShop ? `%${filterNameBarberShop}%` : "*"}`,
-    )
-    .range(from, to);
+    const { data } = await supabase
+      .from("barber_shop")
+      .select(
+        "barber_shop_id, barber_shop_name, state, city, rating, banner_url",
+      )
+      .ilike(
+        "barber_shop_name",
+        `${filterNameBarberShop ? `%${filterNameBarberShop}%` : "*"}`,
+      )
+      .range(from, to);
 
-  return data;
+    return data;
+  } else {
+    const supabase = await createClient();
+
+    const { data } = await supabase
+      .from("barber_shop")
+      .select(
+        "barber_shop_id, barber_shop_name, state, city, rating, banner_url",
+      )
+      .ilike(
+        "barber_shop_name",
+        `${filterNameBarberShop ? `%${filterNameBarberShop}%` : "*"}`,
+      )
+      .eq("state", filterStateBarberShop)
+      .range(from, to);
+
+    return data;
+  }
 }

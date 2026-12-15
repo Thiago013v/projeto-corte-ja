@@ -36,10 +36,15 @@ export default function CatalogContent() {
   const fromParam = searchParams.get("from");
   const toParam = searchParams.get("to");
   const nameBarberShop = searchParams.get("filterNameBarberShop");
+  const stateBarberShop = searchParams.get("filterStateBarberShop");
 
   useEffect(() => {
     async function getBarbersShopList() {
-      if ((!fromParam || !toParam) && !filterNameBarberShop) {
+      if (
+        (!fromParam || !toParam) &&
+        !filterNameBarberShop &&
+        !stateBarberShop
+      ) {
         const barbersShop = await GetBarbersShop(0, 5);
 
         setListBarbersShop(barbersShop);
@@ -50,6 +55,7 @@ export default function CatalogContent() {
           Number(fromParam),
           Number(toParam) === 0 ? 5 : Number(toParam),
           nameBarberShop,
+          stateBarberShop,
         );
 
         setListBarbersShop(barbersShop);
@@ -67,6 +73,7 @@ export default function CatalogContent() {
     toParam,
     filterNameBarberShop,
     nameBarberShop,
+    stateBarberShop,
   ]);
 
   return (
