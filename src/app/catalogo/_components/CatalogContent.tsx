@@ -9,8 +9,11 @@ import { FaArrowLeft } from "react-icons/fa";
 import { useState, useEffect } from "react";
 import GetBarbersShop from "@/lib/supabase/catalog";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 
-export interface ListBarbersShopType {
+interface ListBarbersShopType {
   barber_shop_id: string;
   barber_shop_name: string;
   state: string;
@@ -24,15 +27,32 @@ export default function CatalogContent() {
     ListBarbersShopType[] | null
   >(null);
 
-  useEffect(() => {
-    async function updateInitialListBarbersShop() {
-      const barbersShop = await GetBarbersShop(0, 5);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
 
-      setListBarbersShop(barbersShop);
+  const fromParam = searchParams.get("from");
+  const toParam = searchParams.get("to");
+
+  useEffect(() => {
+    async function getBarbersShopList() {
+      if (!fromParam || !toParam) {
+        const barbersShop = await GetBarbersShop(0, 5);
+
+        setListBarbersShop(barbersShop);
+        return;
+      } else {
+        const barbersShop = await GetBarbersShop(
+          Number(fromParam),
+          Number(toParam),
+        );
+
+        setListBarbersShop(barbersShop);
+      }
     }
 
-    updateInitialListBarbersShop();
-  }, []);
+    getBarbersShopList();
+  }, [searchParams, router, pathname, fromParam, toParam]);
 
   return (
     <main className="flex flex-col lg:grid lg:grid-cols-[0.5fr_1fr] lg:grid-rows-[1fr]">
@@ -59,7 +79,15 @@ export default function CatalogContent() {
           <Button className="bg-surface cursor-pointer shadow-md p-5 hover:text-surface hover:bg-hover-secondary">
             <FaArrowLeft />
           </Button>
-          <Button className="bg-surface cursor-pointer shadow-md p-5 hover:text-surface hover:bg-hover-secondary">
+          <Button
+            className="bg-surface cursor-pointer shadow-md p-5 hover:text-surface hover:bg-hover-secondary"
+            onClick={() => {
+              const newFromParam = !fromParam ? 6 : Number(fromParam) + 6;
+              const newToParam = !toParam ? 11 : Number(toParam) + 6;
+
+              router.push(pathname + `?from=${newFromParam}&to=${newToParam}`);
+            }}
+          >
             <FaArrowRight />
           </Button>
         </ButtonGroup>
