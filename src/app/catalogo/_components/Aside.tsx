@@ -1,3 +1,5 @@
+"use client";
+
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -16,8 +18,22 @@ import {
   NorthEast,
   North,
 } from "../../../lib/states/states";
+import { ChangeEvent } from "react";
+import { AppRouterInstance } from "next/dist/shared/lib/app-router-context.shared-runtime";
 
-export default function Aside() {
+export default function Aside({
+  filterNameBarberShop,
+  setFilterNameBarberShop,
+  pathname,
+  router,
+  params,
+}: {
+  filterNameBarberShop: string;
+  setFilterNameBarberShop: (newName: string) => void;
+  pathname: string;
+  router: AppRouterInstance;
+  params: URLSearchParams;
+}) {
   return (
     <aside className="flex flex-col gap-6 justify-center items-center col-start-1 col-end-2 row-start-1 row-end-2 max-lg:mt-10 max-lg:mb-10">
       <h1 className="text-2xl md:text-3xl text-center text-secondary font-semibold">
@@ -36,6 +52,20 @@ export default function Aside() {
             className="h-10 bg-surface"
             id="name"
             name="name"
+            value={filterNameBarberShop}
+            onChange={(e: ChangeEvent<HTMLInputElement>) => {
+              setFilterNameBarberShop(e.target.value);
+
+              if (e.target.value.length === 0) {
+                params.delete("filterNameBarberShop");
+                router.push(pathname + "?" + params.toString());
+                return;
+              }
+
+              params.set("filterNameBarberShop", e.target.value);
+
+              router.push(pathname + "?" + params.toString());
+            }}
           ></Input>
         </div>
         <div className="flex flex-col gap-2">

@@ -26,37 +26,58 @@ export default function CatalogContent() {
   const [listBarbersShop, setListBarbersShop] = useState<
     ListBarbersShopType[] | null
   >(null);
+  const [filterNameBarberShop, setFilterNameBarberShop] = useState<string>("");
 
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const params = new URLSearchParams(searchParams.toString());
 
   const fromParam = searchParams.get("from");
   const toParam = searchParams.get("to");
+  const nameBarberShop = searchParams.get("filterNameBarberShop");
 
   useEffect(() => {
     async function getBarbersShopList() {
-      if (!fromParam || !toParam) {
+      if ((!fromParam || !toParam) && !filterNameBarberShop) {
         const barbersShop = await GetBarbersShop(0, 5);
 
         setListBarbersShop(barbersShop);
+
         return;
       } else {
         const barbersShop = await GetBarbersShop(
           Number(fromParam),
-          Number(toParam),
+          Number(toParam) === 0 ? 5 : Number(toParam),
+          nameBarberShop,
         );
 
         setListBarbersShop(barbersShop);
+
+        return;
       }
     }
 
     getBarbersShopList();
-  }, [searchParams, router, pathname, fromParam, toParam]);
+  }, [
+    searchParams,
+    router,
+    pathname,
+    fromParam,
+    toParam,
+    filterNameBarberShop,
+    nameBarberShop,
+  ]);
 
   return (
     <main className="flex flex-col lg:grid lg:grid-cols-[0.5fr_1fr] lg:grid-rows-[1fr]">
-      <Aside></Aside>
+      <Aside
+        filterNameBarberShop={filterNameBarberShop}
+        setFilterNameBarberShop={setFilterNameBarberShop}
+        pathname={pathname}
+        router={router}
+        params={params}
+      ></Aside>
       <section className="flex flex-col gap-4 justify-center items-center col-start-2 col-end-3 row-start-1 row-end-2">
         <ul className="flex flex-row justify-center items-center flex-wrap gap-4">
           {listBarbersShop?.map((currentBarberShop: ListBarbersShopType) => (
@@ -85,14 +106,17 @@ export default function CatalogContent() {
                 Number(fromParam) === 6 ||
                 Number(toParam) === 11
               ) {
-                router.push(pathname);
+                params.delete("from");
+                params.delete("to");
+                router.push(pathname + "?" + params.toString());
+
                 return;
               }
 
-              const newFromParam = Number(fromParam) - 6;
-              const newToParam = Number(toParam) - 6;
+              params.set("from", String(Number(fromParam) - 6));
+              params.set("to", String(Number(toParam) - 6));
 
-              router.push(pathname + `?from=${newFromParam}&to=${newToParam}`);
+              router.push(pathname + "?" + params.toString());
             }}
           >
             <FaArrowLeft />
@@ -100,10 +124,15 @@ export default function CatalogContent() {
           <Button
             className="bg-surface cursor-pointer shadow-md p-5 hover:text-surface hover:bg-hover-secondary"
             onClick={() => {
-              const newFromParam = !fromParam ? 6 : Number(fromParam) + 6;
-              const newToParam = !toParam ? 11 : Number(toParam) + 6;
+              if (!fromParam || !toParam) {
+                params.set("from", "6");
+                params.set("to", "11");
+              } else {
+                params.set("from", String(Number(fromParam) + 6));
+                params.set("to", String(Number(toParam) + 6));
+              }
 
-              router.push(pathname + `?from=${newFromParam}&to=${newToParam}`);
+              router.push(pathname + "?" + params.toString());
             }}
           >
             <FaArrowRight />
