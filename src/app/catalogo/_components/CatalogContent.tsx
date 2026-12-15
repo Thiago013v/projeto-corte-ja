@@ -76,7 +76,25 @@ export default function CatalogContent() {
         </ul>
 
         <ButtonGroup className="max-md:mb-6">
-          <Button className="bg-surface cursor-pointer shadow-md p-5 hover:text-surface hover:bg-hover-secondary">
+          <Button
+            className="bg-surface cursor-pointer shadow-md p-5 hover:text-surface hover:bg-hover-secondary"
+            onClick={() => {
+              if (
+                !fromParam ||
+                !toParam ||
+                Number(fromParam) === 6 ||
+                Number(toParam) === 11
+              ) {
+                router.push(pathname);
+                return;
+              }
+
+              const newFromParam = Number(fromParam) - 6;
+              const newToParam = Number(toParam) - 6;
+
+              router.push(pathname + `?from=${newFromParam}&to=${newToParam}`);
+            }}
+          >
             <FaArrowLeft />
           </Button>
           <Button

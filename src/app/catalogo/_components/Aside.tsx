@@ -137,10 +137,6 @@ export default function Aside() {
             name="city"
           ></Input>
         </div>
-
-        <button className="text-2xl text-surface font-bold bg-secondary p-1 cursor-pointer hover:bg-hover-secondary rounded-md">
-          Buscar
-        </button>
       </div>
     </aside>
   );
