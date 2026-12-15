@@ -62,6 +62,8 @@ export default function Aside({
                 return;
               }
 
+              params.delete("from");
+              params.delete("to");
               params.set("filterNameBarberShop", e.target.value);
 
               router.push(pathname + "?" + params.toString());
