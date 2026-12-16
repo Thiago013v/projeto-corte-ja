@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
 import { useSearchParams } from "next/navigation";
 
-interface ListBarbersShopType {
+export interface ListBarbersShopType {
   barber_shop_id: string;
   barber_shop_name: string;
   state: string;
@@ -108,6 +108,11 @@ export default function CatalogContent() {
               ></CardBarber>
             </Link>
           ))}
+          {listBarbersShop?.length === 0 && (
+            <li className="text-2xl text-zinc-500 font-bold">
+              Nenhuma barbearia encontrada
+            </li>
+          )}
         </ul>
 
         <ButtonGroup className="max-md:mb-6">
@@ -138,6 +143,10 @@ export default function CatalogContent() {
           <Button
             className="bg-surface cursor-pointer shadow-md p-5 hover:text-surface hover:bg-hover-secondary"
             onClick={() => {
+              if (listBarbersShop?.length === 0) {
+                return;
+              }
+
               if (!fromParam || !toParam) {
                 params.set("from", "6");
                 params.set("to", "11");
