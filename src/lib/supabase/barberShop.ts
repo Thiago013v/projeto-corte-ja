@@ -11,7 +11,7 @@ export async function cadasterBarberShop(
 
   const { data } = await supabase.auth.getUser();
 
-  const { error } = await supabase.from("barber_shop").insert({
+  await supabase.from("barber_shop").insert({
     barber_id: data.user?.id,
     barber_shop_name: dataBarberShop.barberShopName,
     cnpj: dataBarberShop.cnpj,

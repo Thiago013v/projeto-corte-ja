@@ -61,9 +61,9 @@ export default function AvailableTimeSlotsCard({
           .select("scheduled_time")
           .eq("barber_shop_id", barberShopId);
 
-        if (AppointmentScheduled.data && AppointmentScheduled.data.length > 0) {
-          const appointmentTimeSlots: ListTimesType[] = [];
+        const appointmentTimeSlots: ListTimesType[] = [];
 
+        if (AppointmentScheduled.data && AppointmentScheduled.data.length > 0) {
           time.data.forEach(
             (currentTime: { time: string; time_id: string }) => {
               let isSameDateAndAppointment = false;
@@ -107,6 +107,21 @@ export default function AvailableTimeSlotsCard({
                   year: dateSchedule?.year,
                 });
               }
+            },
+          );
+
+          setListTimes(appointmentTimeSlots);
+        } else {
+          time.data.forEach(
+            (currentTime: { time_id: string; time: string }) => {
+              appointmentTimeSlots.push({
+                time_id: currentTime.time_id,
+                time: currentTime.time,
+                availability: "available",
+                day: day,
+                month: month,
+                year: year,
+              });
             },
           );
 

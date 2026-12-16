@@ -11,4 +11,5 @@ export default interface CepType {
   regiao: string;
   uf: string;
   unidade: string;
+  erro: boolean;
 }

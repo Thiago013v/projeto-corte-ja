@@ -27,7 +27,9 @@ export default async function VerifyIsBarber({
     .eq("barber_shop_id", barber_shop_id)
     .eq("user_id", data.user?.id);
 
-  const ratingUser: number = ratingUserInfo.data ? ratingUserInfo.data[0] : 0;
+  const ratingUser: number = ratingUserInfo.data
+    ? ratingUserInfo?.data[0]?.rating
+    : 0;
 
   const barberShopInfo = await supabase
     .from("barber_shop")

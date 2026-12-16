@@ -114,6 +114,8 @@ export default function CardsCadasterBarberShop() {
                     onBlur={field.onBlur}
                     ref={field.ref}
                     value={field.value}
+                    mask="cep"
+                    className="h-10 bg-surface rounded-md border border-black p-2"
                   ></Input>
                 )}
               ></Controller>

@@ -38,6 +38,10 @@ export default function EditAddressCard({
       );
       const dataCep: CepType = await response.json();
 
+      if (dataCep.erro) {
+        return;
+      }
+
       const { data } = await supabase
         .from("barber_shop")
         .select("state, city, street_address")

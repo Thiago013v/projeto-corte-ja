@@ -47,7 +47,7 @@ export default function BarberShopContent({
     setShowEditBannerBarberShop,
   } = useBarberShopContext();
 
-  const [newRating, setNewRating] = useState<number>(userRating);
+  const [newRating, setNewRating] = useState<number>(userRating ?? 0);
   const [nameBarber, setNameBarber] = useState<string | undefined>(
     barberShop?.barber_shop_name,
   );
