@@ -40,11 +40,11 @@ export default function Aside({
   setFilterCityBarberShop: (city: string) => void;
 }) {
   return (
-    <aside className="flex flex-col gap-6 justify-center items-center col-start-1 col-end-2 row-start-1 row-end-2 max-lg:mt-10 max-lg:mb-10">
+    <aside className="flex flex-col gap-6 justify-center items-center col-start-1 col-end-2 row-start-1 row-end-2 max-lg:mt-10 max-lg:mb-10 max-sm:w-full max:md:w-[80%]">
       <h1 className="text-2xl md:text-3xl text-center text-secondary font-semibold">
         Busque a Barbearia desejada
       </h1>
-      <div className="flex flex-col gap-6 bg-cards p-8 w-[80%] rounded-md shadow-2xl">
+      <div className="flex flex-col gap-6 bg-cards p-8 rounded-md shadow-2xl w-full lg:w-[384px] lg:h-96">
         <div className="flex flex-col gap-2">
           <label
             htmlFor="name"

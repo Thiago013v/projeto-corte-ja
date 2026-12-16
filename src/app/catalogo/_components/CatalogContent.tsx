@@ -82,7 +82,7 @@ export default function CatalogContent() {
   ]);
 
   return (
-    <main className="flex flex-col lg:grid lg:grid-cols-[0.5fr_1fr] lg:grid-rows-[1fr]">
+    <main className="flex flex-col lg:grid lg:grid-cols-[0.5fr_1fr] 2xl:grid-cols-[384px_960px] lg:grid-rows-[1fr] gap-4 justify-center items-center">
       <Aside
         filterNameBarberShop={filterNameBarberShop}
         setFilterNameBarberShop={setFilterNameBarberShop}
