@@ -238,34 +238,40 @@ export default function RootLayout({
                           <DropdownMenuLabel className="text-2xl text-center">
                             Suas Notificações
                           </DropdownMenuLabel>
-                          {listMessages?.map(
-                            (currentNotification: NotificationsType) => (
-                              <DropdownMenuItem
-                                className="flex flex-row justify-between items-center"
-                                key={currentNotification.notification_id}
-                              >
-                                <p>{currentNotification.message}</p>
-
-                                <button
-                                  className="bg-red-500 text-white p-2 rounded-md hover:bg-red-700 cursor-pointer"
-                                  onClick={async () => {
-                                    await deleteNotification(
-                                      currentNotification.notification_id,
-                                    );
-
-                                    setListMessages((prev) =>
-                                      prev?.filter(
-                                        (currentMessage: NotificationsType) =>
-                                          currentMessage.notification_id !==
-                                          currentNotification.notification_id,
-                                      ),
-                                    );
-                                  }}
+                          {listMessages ? (
+                            listMessages?.map(
+                              (currentNotification: NotificationsType) => (
+                                <DropdownMenuItem
+                                  className="flex flex-row justify-between items-center"
+                                  key={currentNotification.notification_id}
                                 >
-                                  Excluir
-                                </button>
-                              </DropdownMenuItem>
-                            ),
+                                  <p>{currentNotification.message}</p>
+
+                                  <button
+                                    className="bg-red-500 text-white p-2 rounded-md hover:bg-red-700 cursor-pointer"
+                                    onClick={async () => {
+                                      await deleteNotification(
+                                        currentNotification.notification_id,
+                                      );
+
+                                      setListMessages((prev) =>
+                                        prev?.filter(
+                                          (currentMessage: NotificationsType) =>
+                                            currentMessage.notification_id !==
+                                            currentNotification.notification_id,
+                                        ),
+                                      );
+                                    }}
+                                  >
+                                    Excluir
+                                  </button>
+                                </DropdownMenuItem>
+                              ),
+                            )
+                          ) : (
+                            <DropdownMenuItem className="flex flex-row justify-center items-center">
+                              <p>Nenhuma Notificação</p>
+                            </DropdownMenuItem>
                           )}
                         </DropdownMenuGroup>
                       </DropdownMenuContent>
