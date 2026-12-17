@@ -55,6 +55,10 @@ export default function AvailableTimeSlotsCard({
         .eq("barber_shop_id", barberShopId)
         .eq("availability_day", nameDayEn);
 
+      const day = dateSchedule?.day;
+      const month = dateSchedule?.month;
+      const year = dateSchedule?.year;
+
       if (time.data && time.data.length > 0) {
         const AppointmentScheduled = await supabase
           .from("scheduling")
@@ -127,10 +131,6 @@ export default function AvailableTimeSlotsCard({
 
           setListTimes(appointmentTimeSlots);
         }
-
-        const day = dateSchedule?.day;
-        const month = dateSchedule?.month;
-        const year = dateSchedule?.year;
 
         setDateSchedule({
           day: day,
