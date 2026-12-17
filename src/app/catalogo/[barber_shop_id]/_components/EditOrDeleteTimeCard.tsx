@@ -64,8 +64,9 @@ export default function EditOrDeleteTimeCard({
             Confirmar a exclusão desse horário?
           </h2>
 
-          <p className="text-zinc-500 font-bold">
-            Obs: A exclusão desse horário não desmarca os horários já agendados
+          <p className="text-zinc-500 font-bold text-center">
+            Obs: A exclusão desse horário desmarca os horários já agendados. Os
+            clientes serão avisados
           </p>
 
           <div className="flex flex-row justify-center items-center gap-2">

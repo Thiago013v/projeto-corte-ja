@@ -8,22 +8,47 @@ import Link from "next/link";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { IoIosNotifications } from "react-icons/io";
+import { User } from "@supabase/supabase-js";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { deleteNotification } from "@/lib/supabase/notifications";
+import { readNotification } from "@/lib/supabase/notifications";
 
 const inter = Inter({
   subsets: ["latin"],
 });
+
+interface NotificationsType {
+  notification_id: string;
+  message: string | undefined;
+  is_read: boolean;
+}
 
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [user, setUser] = useState<object | null>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [isBarber, setIsBarber] = useState<boolean | undefined>(false);
   const [barberShopId, setBarberShopId] = useState<string>("");
+  const [listMessages, setListMessages] = useState<
+    NotificationsType[] | undefined
+  >();
+  const [notificationsIsNotRead, setNotificationsIsNotRead] =
+    useState<boolean>(true);
 
   useEffect(() => {
     const supabase = createClient();
+
+    let channel: ReturnType<typeof supabase.channel> | null = null;
 
     supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user ?? null);
@@ -45,6 +70,56 @@ export default function RootLayout({
 
       confirmBarberShop();
     });
+
+    async function createChannelAndGetNotifications() {
+      const { data } = await supabase.auth.getUser();
+
+      const notificationsList = await supabase
+        .from("notifications")
+        .select("notification_id, message, is_read")
+        .eq("user_id", data.user?.id);
+
+      if (notificationsList.data && notificationsList.data?.length > 0) {
+        const newListMessages: NotificationsType[] = [];
+
+        notificationsList.data.forEach((currentNotification) => {
+          newListMessages.push({
+            notification_id: currentNotification.notification_id,
+            is_read: currentNotification.is_read,
+            message: currentNotification.message,
+          });
+
+          if (!currentNotification.is_read) {
+            setNotificationsIsNotRead(false);
+          }
+        });
+
+        setListMessages(newListMessages);
+      }
+
+      channel = supabase
+        .channel("channel_notifications")
+        .on<NotificationsType>(
+          "postgres_changes",
+          {
+            event: "INSERT",
+            schema: "public",
+            table: "notifications",
+            filter: `user_id=eq.${data.user?.id}`,
+          },
+          (payload) => {
+            setNotificationsIsNotRead(false);
+
+            setListMessages((prev) => prev?.concat(payload.new));
+          },
+        )
+        .subscribe();
+    }
+
+    return () => {
+      createChannelAndGetNotifications();
+      if (channel) supabase.removeChannel(channel);
+    };
   }, []);
 
   return (
@@ -54,7 +129,7 @@ export default function RootLayout({
           className="min-h-svh grid grid-cols-[1fr] 
           sm:grid-rows-[115.517px_1fr] md:grid-rows-[91.5167px_1fr]"
         >
-          <header className="flex flex-col sm:flex-row justify-between items-center bg-surface pl-4 pr-4 pb-2 pt-2  shadow-md z-1000 sticky top-0">
+          <header className="flex flex-col sm:flex-row justify-between items-center bg-surface pl-4 pr-4 pb-2 pt-2 shadow-md sticky top-0">
             <Link href="/">
               <Image
                 src={logoCorteja}
@@ -126,6 +201,81 @@ export default function RootLayout({
                     >
                       Cadastre-se
                     </Link>
+                  )}
+                </li>
+                <li>
+                  {user && (
+                    <DropdownMenu>
+                      <DropdownMenuTrigger
+                        render={
+                          <button
+                            className="cursor-pointer z-1000000"
+                            onClick={async () => {
+                              if (listMessages) {
+                                setNotificationsIsNotRead(true);
+
+                                for (let i = 0; i < listMessages.length; i++) {
+                                  if (!listMessages[i].is_read) {
+                                    await readNotification(
+                                      listMessages[i].notification_id,
+                                    );
+                                  }
+                                }
+                              }
+                            }}
+                          >
+                            <IoIosNotifications className="text-4xl text-secondary"></IoIosNotifications>
+                            {!notificationsIsNotRead && (
+                              <div className="bg-red-500 w-5 h-5 top-5 right-4 absolute rounded-full"></div>
+                            )}
+                          </button>
+                        }
+                      >
+                        Open
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent className="bg-surface z-1000 w-full">
+                        <DropdownMenuGroup>
+                          <DropdownMenuLabel className="text-2xl text-center">
+                            Suas Notificações
+                          </DropdownMenuLabel>
+                          {listMessages ? (
+                            listMessages?.map(
+                              (currentNotification: NotificationsType) => (
+                                <DropdownMenuItem
+                                  className="flex flex-row justify-between items-center"
+                                  key={currentNotification.notification_id}
+                                >
+                                  <p>{currentNotification.message}</p>
+
+                                  <button
+                                    className="bg-red-500 text-white p-2 rounded-md hover:bg-red-700 cursor-pointer"
+                                    onClick={async () => {
+                                      await deleteNotification(
+                                        currentNotification.notification_id,
+                                      );
+
+                                      setListMessages((prev) =>
+                                        prev?.filter(
+                                          (currentMessage: NotificationsType) =>
+                                            currentMessage.notification_id !==
+                                            currentNotification.notification_id,
+                                        ),
+                                      );
+                                    }}
+                                  >
+                                    Excluir
+                                  </button>
+                                </DropdownMenuItem>
+                              ),
+                            )
+                          ) : (
+                            <DropdownMenuItem className="flex flex-row justify-center items-center">
+                              <p>Nenhuma Notificação</p>
+                            </DropdownMenuItem>
+                          )}
+                        </DropdownMenuGroup>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   )}
                 </li>
               </ul>
