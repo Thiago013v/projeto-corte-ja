@@ -27,6 +27,7 @@ export default function CardLogin() {
   return (
     <div className="flex flex-col justify-center items-center gap-2 bg-cards w-[95%] max-sm:mt-5 md:w-[60%] lg:w-[30%] p-6 shadow-md rounded-md">
       <h1 className="text-5xl text-secondary font-bold mb-4">Login</h1>
+
       {error.messageError && (
         <p className="flex flex-row justify-center items-center gap-2 text-red-500 text-[0.9rem]">
           <GoAlert></GoAlert> {error.messageError}

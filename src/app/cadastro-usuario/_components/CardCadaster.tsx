@@ -9,6 +9,7 @@ import { IoEye } from "react-icons/io5";
 import { useState } from "react";
 import { useCadaster } from "../_hooks/useCadaster";
 import Input from "@/components/ui/InputCorteJa";
+import { GoAlert } from "react-icons/go";
 
 export default function CardCadaster() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
@@ -25,11 +26,18 @@ export default function CardCadaster() {
     isSend,
     role,
     setRole,
+    error,
   } = useCadaster();
 
   return (
     <div className="flex flex-col justify-center items-center gap-2 bg-cards w-[95%] max-sm:mt-5 lg:w-[30%] p-6 shadow-md rounded-md">
       <h1 className="text-5xl text-secondary font-bold mb-4">Cadastro</h1>
+
+      {error.messageError && (
+        <p className="flex flex-row justify-center items-center gap-2 text-red-500 text-[0.9rem]">
+          <GoAlert></GoAlert> {error.messageError}
+        </p>
+      )}
 
       <form
         onSubmit={handleSubmit(onSubmit)}

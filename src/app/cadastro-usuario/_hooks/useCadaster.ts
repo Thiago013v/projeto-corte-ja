@@ -12,7 +12,10 @@ const schemaCadasterUser = yup.object({
     .string()
     .email("*Preencha o Email corretamente")
     .required("*Este campo é obrigatório"),
-  password: yup.string().required("*Este campo é obrigatório"),
+  password: yup
+    .string()
+    .required("*Este campo é obrigatório")
+    .min(6, "*A senha tem que conter, no mínimo, 6 caracteres"),
   confirmPassword: yup
     .string()
     .required("*Este campo é obrigatório")
@@ -40,6 +43,9 @@ export function useCadaster() {
   const [isSending, setIsSending] = useState(false);
   const [isSend, setIsSend] = useState(false);
   const [role, setRole] = useState<"user" | "barber">("user");
+  const [error, setError] = useState<{ messageError: string }>({
+    messageError: "",
+  });
 
   const onSubmit = async (dataCadaster: typeData) => {
     setIsSend(true);
@@ -47,7 +53,7 @@ export function useCadaster() {
 
     const supabase = createClient();
 
-    await supabase.auth.signUp({
+    const { error } = await supabase.auth.signUp({
       email: dataCadaster.email,
       password: dataCadaster.password,
       options: {
@@ -58,6 +64,32 @@ export function useCadaster() {
         },
       },
     });
+
+    if (error) {
+      if (error.message === "Password should be at least 6 characters.") {
+        setError({
+          messageError: "A senha tem que conter, no mínimo, 6 caracteres",
+        });
+
+        setIsSend(false);
+        setIsSending(false);
+
+        return;
+      }
+
+      if (error.message === "Failed to fetch") {
+        setError({
+          messageError: "Sem conexão com a Internet",
+        });
+
+        setIsSend(false);
+        setIsSending(false);
+
+        return;
+      }
+
+      return;
+    }
 
     setShowCardConfirmation(true);
   };
@@ -72,5 +104,6 @@ export function useCadaster() {
     isSend,
     role,
     setRole,
+    error,
   };
 }
