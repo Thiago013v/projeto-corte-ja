@@ -23,6 +23,24 @@ export async function cadasterBarberShop(
   });
 }
 
+export async function canUserReview(barberShopId: string) {
+  const supabase = await createClient();
+
+  const { data } = await supabase.auth.getUser();
+
+  const ratingUser = await supabase
+    .from("rating_barber_shop")
+    .select("*")
+    .eq("barber_shop_id", barberShopId)
+    .eq("user_id", data.user?.id);
+
+  if (ratingUser.data?.length !== 0) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
 export async function RatingBarberShop(
   barberShopId: string | undefined,
 
