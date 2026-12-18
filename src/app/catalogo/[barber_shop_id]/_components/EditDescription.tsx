@@ -66,15 +66,7 @@ export default function EditDescription({
           <button
             className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-full mt-2"
             onClick={async () => {
-              const supabase = createClient();
-
-              const { data } = await supabase.auth.getUser();
-
-              await UpdateBarberShopDescription(
-                data.user?.id,
-                barberShopId,
-                newDescription,
-              );
+              await UpdateBarberShopDescription(barberShopId, newDescription);
 
               setShowEditDescriptionCard(false);
             }}

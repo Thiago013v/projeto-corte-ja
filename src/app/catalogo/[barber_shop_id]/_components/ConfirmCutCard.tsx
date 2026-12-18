@@ -4,7 +4,6 @@ import { motion } from "motion/react";
 import { AnimatePresence } from "motion/react";
 import { DateScheduleType } from "./AppointmentSchedulingCard";
 import { ScheduleAppointment } from "@/lib/supabase/barberShop";
-import { createClient } from "@/lib/supabase/client";
 import useBarberShopContext from "../_hooks/useBarberShopContext";
 
 export default function ConfirmCutCard({
@@ -78,10 +77,6 @@ export default function ConfirmCutCard({
             <button
               className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-full font-bold"
               onClick={async () => {
-                const supabase = createClient();
-
-                const { data } = await supabase.auth.getUser();
-
                 ScheduleAppointment(
                   barberShopId,
                   dateSchedule?.day,
@@ -89,7 +84,6 @@ export default function ConfirmCutCard({
                   dateSchedule?.year,
                   dateSchedule?.hour,
                   dateSchedule?.timeId,
-                  data.user?.id,
                 );
 
                 setShowConfirmCutCard(false);

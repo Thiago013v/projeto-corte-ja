@@ -35,16 +35,12 @@ export default function RatingBarberShopComponent({
           .eq("user_id", data.user?.id);
 
         if (ratingUser.data?.length !== 0) {
-          await UpdateRatingBarberShop(
-            barberShopId,
-            data.user?.id,
-            newValue ?? 0,
-          );
+          await UpdateRatingBarberShop(barberShopId, newValue ?? 0);
 
           return;
         }
 
-        await RatingBarberShop(barberShopId, data.user?.id, newValue ?? 0);
+        await RatingBarberShop(barberShopId, newValue ?? 0);
 
         return;
       }}

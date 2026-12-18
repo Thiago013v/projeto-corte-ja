@@ -82,7 +82,6 @@ export default function EditOrDeleteTimeCard({
                 await DeleteTime(
                   InfoConfirmEditOrDeleteTimeCard.barberShopId,
                   InfoConfirmEditOrDeleteTimeCard.timeId,
-                  InfoConfirmEditOrDeleteTimeCard.userId,
                 );
 
                 setShowEditOrDeleteTimeCard(false);
@@ -131,7 +130,6 @@ export default function EditOrDeleteTimeCard({
               await EditTime(
                 InfoConfirmEditOrDeleteTimeCard.barberShopId,
                 InfoConfirmEditOrDeleteTimeCard.userId,
-                InfoConfirmEditOrDeleteTimeCard.timeId,
                 currentTime?.format("HH:mm"),
               );
 

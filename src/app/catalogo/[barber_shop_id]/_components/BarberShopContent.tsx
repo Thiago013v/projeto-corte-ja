@@ -131,15 +131,7 @@ export default function BarberShopContent({
                     }
                     ref={refBarberShopName}
                     onBlur={async () => {
-                      const supabase = createClient();
-
-                      const { data } = await supabase.auth.getUser();
-
-                      await UpdateBarberShopName(
-                        data.user?.id,
-                        barberShopId,
-                        nameBarber,
-                      );
+                      await UpdateBarberShopName(barberShopId, nameBarber);
                     }}
                   ></input>
                   <button className="cursor-pointer">
@@ -195,12 +187,7 @@ export default function BarberShopContent({
                           return;
                         }
 
-                        const supabase = createClient();
-
-                        const { data } = await supabase.auth.getUser();
-
                         await UpdateBarberShopCnpj(
-                          data.user?.id,
                           barberShopId,
                           barberShopCnpj,
                         );
@@ -329,12 +316,7 @@ export default function BarberShopContent({
                         setBarberShopStreetNumber(e.target.value)
                       }
                       onBlur={async () => {
-                        const supabase = createClient();
-
-                        const { data } = await supabase.auth.getUser();
-
                         await UpdateBarberShopStreetNumber(
-                          data.user?.id,
                           barberShopId,
                           barberShopStreetNumber,
                         );

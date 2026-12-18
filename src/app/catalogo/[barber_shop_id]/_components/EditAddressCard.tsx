@@ -103,15 +103,7 @@ export default function EditAddressCard({
             <button
               className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-full font-bold"
               onClick={async () => {
-                const supabase = createClient();
-
-                const { data } = await supabase.auth.getUser();
-
-                await UpdateBarberShopAddress(
-                  data.user?.id,
-                  barberShopId,
-                  address,
-                );
+                await UpdateBarberShopAddress(barberShopId, address);
 
                 setShowEditAddressCard(false);
               }}
