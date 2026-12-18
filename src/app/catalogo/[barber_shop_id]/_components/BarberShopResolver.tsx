@@ -3,7 +3,7 @@ import BarberShopContent from "./BarberShopContent";
 import { connection } from "next/server";
 import barberShopType from "../_type/barberShopType";
 
-export default async function VerifyIsBarber({
+export default async function BarberShopResolver({
   params,
 }: {
   params: Promise<{ barber_shop_id: string }>;
@@ -44,6 +44,17 @@ export default async function VerifyIsBarber({
       ? true
       : false;
 
+  const barberShopOwnerInfo = await supabase
+    .from("barber_shop")
+    .select("*")
+    .eq("barber_id", data.user?.id)
+    .eq("barber_shop_id", barber_shop_id);
+
+  const isBarberShopOwnerInfo =
+    barberShopOwnerInfo.data && barberShopOwnerInfo.data.length > 0
+      ? true
+      : false;
+
   if (!barberShopInfo) {
     return <div></div>;
   }
@@ -54,6 +65,7 @@ export default async function VerifyIsBarber({
       barberShop={barberShopObject}
       userRating={ratingUser}
       barberShopId={barber_shop_id}
+      isBarberShopOwner={isBarberShopOwnerInfo}
     />
   );
 }
