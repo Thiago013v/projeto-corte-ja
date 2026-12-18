@@ -9,6 +9,7 @@ import { useState } from "react";
 import useLogin from "../_hooks/useLogin";
 import { Spinner } from "@/components/ui/spinner";
 import Input from "@/components/ui/InputCorteJa";
+import { GoAlert } from "react-icons/go";
 
 export default function CardLogin() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
@@ -20,11 +21,17 @@ export default function CardLogin() {
     Controller,
     isSend,
     isSending,
+    error,
   } = useLogin();
 
   return (
     <div className="flex flex-col justify-center items-center gap-2 bg-cards w-[95%] max-sm:mt-5 md:w-[60%] lg:w-[30%] p-6 shadow-md rounded-md">
       <h1 className="text-5xl text-secondary font-bold mb-4">Login</h1>
+      {error.messageError && (
+        <p className="flex flex-row justify-center items-center gap-2 text-red-500 text-[0.9rem]">
+          <GoAlert></GoAlert> {error.messageError}
+        </p>
+      )}
 
       <form
         className="flex flex-col w-full h-full justify-center items-center"
@@ -71,6 +78,7 @@ export default function CardLogin() {
               Senha
             </label>
           </div>
+
           <ButtonGroup className="w-full">
             <Controller
               name="password"
@@ -96,6 +104,7 @@ export default function CardLogin() {
             </Button>
           </ButtonGroup>
         </div>
+
         <button className="p-2 bg-secondary text-surface font-bold text-3xl rounded-md hover:bg-hover-secondary cursor-pointer w-[70%] mt-3">
           {isSending ? (
             <p className={`flex flex-row justify-center items-center gap-2`}>
@@ -107,7 +116,6 @@ export default function CardLogin() {
           )}
         </button>
       </form>
-
       <p className="text-zinc-400 mt-2">
         Não tem uma conta?{" "}
         <Link className="text-secondary font-bold" href="/cadastro-usuario">

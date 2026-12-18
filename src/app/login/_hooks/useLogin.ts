@@ -21,6 +21,9 @@ export default function useLogin() {
 
   const [isSending, setIsSending] = useState(false);
   const [isSend, setIsSend] = useState(false);
+  const [error, setError] = useState<{ messageError: string }>({
+    messageError: "",
+  });
 
   const {
     control,
@@ -46,10 +49,19 @@ export default function useLogin() {
     });
 
     if (error) {
-      /* Futuramente iremos trabalhar com os erros nesse projeto */
-      console.log(error);
+      if (error.message === "Invalid login credentials") {
+        setError({ messageError: "E-mail incorreto ou senha incorreta." });
+        setIsSend(false);
+        setIsSending(false);
+        return;
+      }
 
-      return;
+      if (error.message === "Email not confirmed") {
+        setError({ messageError: "E-mail não confirmado" });
+        setIsSend(false);
+        setIsSending(false);
+        return;
+      }
     }
 
     setIsSending(false);
@@ -64,5 +76,6 @@ export default function useLogin() {
     Controller,
     isSend,
     isSending,
+    error,
   };
 }
