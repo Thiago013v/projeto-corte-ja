@@ -292,21 +292,21 @@ export async function DeleteTime(
     return;
   }
 
-  const registrosScheduling = await supabase
+  const schedules = await supabase
     .from("scheduling")
     .select("user_id, scheduled_time")
     .eq("time_id", timeId);
 
-  if (registrosScheduling.data && registrosScheduling.data.length > 0) {
-    for (let i = 0; i < registrosScheduling.data.length; i++) {
-      const date = new Date(registrosScheduling.data[i].scheduled_time);
+  if (schedules.data && schedules.data.length > 0) {
+    for (let i = 0; i < schedules.data.length; i++) {
+      const date = new Date(schedules.data[i].scheduled_time);
 
       const dateFormated = date.toLocaleDateString("pt-BR");
       const timeFormated = date.toLocaleTimeString("pt-BR").slice(0, 5);
 
       await supabase.from("notifications").insert({
         barber_shop_id: barberShopId,
-        user_id: registrosScheduling.data[i].user_id,
+        user_id: schedules.data[i].user_id,
         message: `Seu corte agendado para o dia ${dateFormated} às ${timeFormated} foi desmarcado`,
         is_read: false,
       });
@@ -384,6 +384,41 @@ export async function ScheduleAppointment(
     time_id: timeId,
     scheduled_time: appointment,
   });
+}
+
+export async function deleteAppointment(
+  schedulingdId: string,
+  barberShopId: string,
+  userId: string,
+  dateFormated: string,
+  timeFormated: string,
+) {
+  if (!schedulingdId || !barberShopId) {
+    return;
+  }
+
+  const isBarber = verifyIsBarber(barberShopId);
+
+  if (!isBarber) {
+    return;
+  }
+
+  const supabase = await createClient();
+
+  const { error } = await supabase
+    .from("scheduling")
+    .delete()
+    .eq("barber_shop_id", barberShopId)
+    .eq("scheduling_id", schedulingdId);
+
+  await supabase.from("notifications").insert({
+    barber_shop_id: barberShopId,
+    user_id: userId,
+    message: `Seu corte agendado para o dia ${dateFormated} às ${timeFormated} foi desmarcado`,
+    is_read: false,
+  });
+
+  console.log(error);
 }
 
 export async function AddBannerBarberShop(

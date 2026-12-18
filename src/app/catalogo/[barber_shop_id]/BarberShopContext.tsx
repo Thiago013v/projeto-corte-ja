@@ -31,6 +31,8 @@ interface BarberShopContextType {
   setShowAppointmentSchedulingCard: (boolean: boolean) => void;
   showEditBannerBarberShop: boolean;
   setShowEditBannerBarberShop: (boolean: boolean) => void;
+  showBarberAppointmentsCard: boolean;
+  setShowBarberAppointmentsCard: (boolea: boolean) => void;
 }
 
 export const BarberShopContext = createContext<BarberShopContextType | null>(
@@ -57,6 +59,8 @@ export default function BarberShopContextProvider({
     useState<boolean>(false);
   const [showEditBannerBarberShop, setShowEditBannerBarberShop] =
     useState<boolean>(false);
+  const [showBarberAppointmentsCard, setShowBarberAppointmentsCard] =
+    useState<boolean>(false);
 
   return (
     <BarberShopContext.Provider
@@ -77,6 +81,8 @@ export default function BarberShopContextProvider({
         setShowAppointmentSchedulingCard,
         setShowEditBannerBarberShop,
         showEditBannerBarberShop,
+        showBarberAppointmentsCard,
+        setShowBarberAppointmentsCard,
       }}
     >
       {children}
