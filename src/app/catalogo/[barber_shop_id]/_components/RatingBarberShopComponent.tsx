@@ -1,10 +1,12 @@
 "use client";
 
-import { createClient } from "@/lib/supabase/client";
 import Rating from "@mui/material/Rating";
 import { LiaStarSolid } from "react-icons/lia";
 import { RatingBarberShop } from "@/lib/supabase/barberShop";
 import { UpdateRatingBarberShop } from "@/lib/supabase/barberShop";
+import { canUserReview } from "@/lib/supabase/barberShop";
+import { verifyIsUserAuthenticated } from "@/lib/supabase/user";
+import { redirect } from "next/navigation";
 
 export default function RatingBarberShopComponent({
   barberShopId,
@@ -22,19 +24,17 @@ export default function RatingBarberShopComponent({
       name="simple-controlled"
       readOnly={isBarber && true}
       onChange={async (event, newValue) => {
+        const isUserAuthenticated = await verifyIsUserAuthenticated();
+
+        if (!isUserAuthenticated) {
+          redirect("/login");
+        }
+
         setNewRating(newValue ?? 0);
 
-        const supabase = createClient();
+        const isReviewAllowed = await canUserReview(barberShopId);
 
-        const { data } = await supabase.auth.getUser();
-
-        const ratingUser = await supabase
-          .from("rating_barber_shop")
-          .select("*")
-          .eq("barber_shop_id", barberShopId)
-          .eq("user_id", data.user?.id);
-
-        if (ratingUser.data?.length !== 0) {
+        if (isReviewAllowed) {
           await UpdateRatingBarberShop(barberShopId, newValue ?? 0);
 
           return;

@@ -19,6 +19,8 @@ import EditScheduleCard from "./EditScheduleCard";
 import AppointmentSchedulingCard from "./AppointmentSchedulingCard";
 import EditBannerBarberShop from "./EditBannerBarberShop";
 import { Input } from "the-mask-input";
+import { verifyIsUserAuthenticated } from "@/lib/supabase/user";
+import { redirect } from "next/navigation";
 
 export default function BarberShopContent({
   isBarber,
@@ -222,7 +224,16 @@ export default function BarberShopContent({
                   {!isBarber && !isBarberShopOwner && (
                     <button
                       className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[137.633px]"
-                      onClick={() => setShowAppointmentSchedulingCard(true)}
+                      onClick={async () => {
+                        const isUserAuthenticated =
+                          await verifyIsUserAuthenticated();
+
+                        if (isUserAuthenticated) {
+                          setShowAppointmentSchedulingCard(true);
+                        } else {
+                          redirect("/login");
+                        }
+                      }}
                     >
                       Horários
                     </button>
