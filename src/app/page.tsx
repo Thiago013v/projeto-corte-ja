@@ -136,7 +136,7 @@ export default function Page() {
             </div>
 
             <Link
-              href="/cadastro"
+              href="/cadastro-barbearia"
               className="bg-secondary p-3 rounded-md text-surface hover:bg-hover-secondary text-[1.1rem] mt-4 font-bold"
             >
               Cadastrar Barbearia
