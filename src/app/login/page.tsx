@@ -1,16 +1,13 @@
-"use client";
+import { Suspense } from "react";
+import { Spinner } from "@/components/ui/spinner";
+import VerifyIsUserAutenticatedLoginComponent from "./_components/VerifyIsUserAutenticatedLogin";
 
-import CardLogin from "./_components/CardLogin";
-import useUserAppointmentContext from "../_hooks/useUserAppointmentContext";
-
-export default function Login() {
-  const { showUserAppointmentCard } = useUserAppointmentContext();
-
+export default function CadasterUserPage() {
   return (
-    <main
-      className={`${showUserAppointmentCard && "blur-md brightness-50 pointer-events-none select-none"} flex flex-col justify-center items-center`}
+    <Suspense
+      fallback={<Spinner className="w-100 h-25 text-secondary"></Spinner>}
     >
-      <CardLogin></CardLogin>
-    </main>
+      <VerifyIsUserAutenticatedLoginComponent></VerifyIsUserAutenticatedLoginComponent>
+    </Suspense>
   );
 }

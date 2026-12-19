@@ -10,6 +10,7 @@ import * as motion from "motion/react-client";
 import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import useUserAppointmentContext from "./_hooks/useUserAppointmentContext";
+import ToastCorteJa from "@/components/notification/ToastCorteJa";
 
 export default function Page() {
   const [isBarber, setIsBarber] = useState<boolean>(false);
@@ -38,6 +39,8 @@ export default function Page() {
 
   return (
     <>
+      <ToastCorteJa></ToastCorteJa>
+
       <main>
         <section
           className={`${showUserAppointmentCard && "blur-md brightness-50 pointer-events-none select-none"} ${isBarber && "max-sm:h-[calc(100svh-182.017px)]"} h-[calc(100svh-115.517px)] sm:h-[calc(100svh-91.5167px)] flex flex-col justify-center bg-[url('../../public/imagem-secao-hero.jpg')] bg-center bg-cover bg-no-repeat`}
