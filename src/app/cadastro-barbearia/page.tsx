@@ -2,7 +2,7 @@ import BarberShopComponent from "./_components/BarberShopComponent";
 import { Suspense } from "react";
 import { Spinner } from "@/components/ui/spinner";
 
-export default async function PageCadasterBarberShop() {
+export default function PageCadasterBarberShop() {
   return (
     <div className="w-full h-full flex flex-row justify-center items-center">
       <Suspense
