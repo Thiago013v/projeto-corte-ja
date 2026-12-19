@@ -11,6 +11,8 @@ export default function CadasterUser() {
 
   return (
     <>
+      <CardConfirmationEmail></CardConfirmationEmail>
+
       <main
         className={`${showUserAppointmentCard && "blur-md brightness-50 pointer-events-none select-none"} flex flex-col justify-center items-center`}
       >
@@ -19,7 +21,6 @@ export default function CadasterUser() {
         >
           <CardCadaster></CardCadaster>
         </div>
-        <CardConfirmationEmail></CardConfirmationEmail>
       </main>
     </>
   );
