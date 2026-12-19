@@ -106,9 +106,12 @@ export default function CardLogin() {
           </ButtonGroup>
         </div>
 
-        <button className="p-2 bg-secondary text-surface font-bold text-3xl rounded-md hover:bg-hover-secondary cursor-pointer w-[70%] mt-3">
+        <button
+          className="p-2 bg-secondary text-surface font-bold text-3xl rounded-md hover:bg-hover-secondary cursor-pointer w-[70%] mt-3"
+          disabled={isSending ? true : false}
+        >
           {isSending ? (
-            <p className={`flex flex-row justify-center items-center gap-2`}>
+            <p className="flex flex-row justify-center items-center gap-2">
               <Spinner className="w-8 h-8"></Spinner>
               Entrando
             </p>
