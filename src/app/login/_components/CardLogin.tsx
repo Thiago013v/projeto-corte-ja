@@ -19,7 +19,6 @@ export default function CardLogin() {
     handleSubmit,
     onSubmit,
     Controller,
-    isSend,
     isSending,
     error,
   } = useLogin();
@@ -99,7 +98,7 @@ export default function CardLogin() {
             <Button
               className="bg-surface shadow-md h-10"
               onClick={() => setShowPassword(!showPassword)}
-              isDisabled={isSend ? true : false}
+              isDisabled={isSending ? true : false}
             >
               {showPassword ? <IoEyeOff /> : <IoEye />}
             </Button>

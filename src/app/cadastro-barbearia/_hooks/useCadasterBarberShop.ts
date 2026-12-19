@@ -3,6 +3,11 @@ import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Controller } from "react-hook-form";
 import CepType from "../_type/type";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { cadasterBarberShop } from "@/lib/supabase/barberShop";
+import { createClient } from "@/lib/supabase/client";
+import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 
 const cadasterBarberShopSchema = yup.object({
   barberShopName: yup.string().required("*Este campo é obrigatório"),
@@ -45,6 +50,16 @@ export default function useCadasterBarberShop() {
     resolver: yupResolver(cadasterBarberShopSchema),
   });
 
+  const [error, setError] = useState<{ messageError: string }>({
+    messageError: "",
+  });
+  const [isSending, setIsSending] = useState(false);
+
+  const router = useRouter();
+
+  const { setMessage, setIsSucess, setShowToastCorteJa } =
+    useToastCorteJaContext();
+
   const getCep = async (userCep: string) => {
     if (userCep.length === 9) {
       const response = await fetch(
@@ -61,11 +76,48 @@ export default function useCadasterBarberShop() {
       return;
     }
   };
+
+  const onSubmit = async (dataCadaster: cadasterBarberShopType) => {
+    const supabase = createClient();
+
+    setIsSending(true);
+    const cadasterBarberShopInfo = await cadasterBarberShop(dataCadaster);
+
+    if (cadasterBarberShopInfo.error) {
+      setError({ messageError: "Não foi possível cadastrar a barbearia." });
+      setIsSending(false);
+
+      return;
+    }
+
+    const { data } = await supabase
+      .from("barber_shop")
+      .select("barber_shop_id")
+      .eq("barber_id", cadasterBarberShopInfo.barberId);
+
+    if (data && data.length > 0) {
+      setShowToastCorteJa(true);
+      setIsSucess(true);
+      setMessage("Sua barbearia foi cadastrada com sucesso.");
+
+      setIsSending(false);
+      router.push(`/catalogo/${data[0].barber_shop_id}`);
+    } else {
+      setError({ messageError: "Não foi possível cadastrar a barbearia." });
+      setIsSending(false);
+
+      return;
+    }
+  };
+
   return {
     control,
     handleSubmit,
     errors,
     Controller,
     getCep,
+    isSending,
+    error,
+    onSubmit,
   };
 }

@@ -23,6 +23,7 @@ import { verifyIsUserAuthenticated } from "@/lib/supabase/user";
 import { redirect } from "next/navigation";
 import BarberAppointmentsCard from "./BarberAppointmentsCard";
 import useUserAppointmentContext from "@/app/_hooks/useUserAppointmentContext";
+import ToastCorteJa from "@/components/notification/ToastCorteJa";
 
 export default function BarberShopContent({
   isBarber,
@@ -81,6 +82,8 @@ export default function BarberShopContent({
 
   return (
     <>
+      {isBarber && <ToastCorteJa />}
+
       <EditDescription barberShopId={barberShopId}></EditDescription>
       <EditAddressCard
         barberShopId={barberShopId}
