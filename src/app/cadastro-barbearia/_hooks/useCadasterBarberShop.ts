@@ -31,6 +31,11 @@ export type cadasterBarberShopType = yup.InferType<
   typeof cadasterBarberShopSchema
 >;
 
+interface getCepType {
+  isErrorCep: boolean;
+  messageError: string;
+}
+
 export default function useCadasterBarberShop() {
   const {
     control,
@@ -53,7 +58,8 @@ export default function useCadasterBarberShop() {
   const [error, setError] = useState<{ messageError: string }>({
     messageError: "",
   });
-  const [isSending, setIsSending] = useState(false);
+  const [isSending, setIsSending] = useState<boolean>(false);
+  const [isErrorCep, setIsErrorCep] = useState<getCepType>();
 
   const router = useRouter();
 
@@ -62,18 +68,43 @@ export default function useCadasterBarberShop() {
 
   const getCep = async (userCep: string) => {
     if (userCep.length === 9) {
-      const response = await fetch(
-        `https://viacep.com.br/ws/${userCep.replace("-", "")}/json/`,
-      );
-      const data: CepType = await response.json();
+      try {
+        const response = await fetch(
+          `https://viacep.com.br/ws/${userCep.replace("-", "")}/json/`,
+        );
 
-      setValues({
-        state: data.uf,
-        city: data.localidade,
-        address: data.logradouro,
-      });
+        if (!response.ok) {
+          throw new Error();
+        }
 
-      return;
+        const data: CepType = await response.json();
+
+        if (data.erro) {
+          setIsErrorCep({
+            isErrorCep: true,
+            messageError:
+              "CEP não encontrado. Verifique os números e tente novamente.",
+          });
+
+          return;
+        }
+
+        setValues({
+          state: data.uf,
+          city: data.localidade,
+          address: data.logradouro,
+        });
+
+        setIsErrorCep({ isErrorCep: false, messageError: "" });
+
+        return;
+      } catch {
+        setIsErrorCep({
+          isErrorCep: true,
+          messageError:
+            "Erro ao consultar o CEP. Tente novamente ou digite o endereço",
+        });
+      }
     }
   };
 
@@ -119,5 +150,6 @@ export default function useCadasterBarberShop() {
     isSending,
     error,
     onSubmit,
+    isErrorCep,
   };
 }

@@ -44,6 +44,7 @@ export default function CardsCadasterBarberShop({
     onSubmit,
     error,
     isSending,
+    isErrorCep,
   } = useCadasterBarberShop();
   const { setShowToastCorteJa, setIsError, setMessage, showToastCorteJa } =
     useToastCorteJaContext();
@@ -171,6 +172,9 @@ export default function CardsCadasterBarberShop({
 
               {errors.cep && (
                 <p className="text-red-500">{errors.cep.message}</p>
+              )}
+              {isErrorCep?.isErrorCep && (
+                <p className="text-red-500">{isErrorCep.messageError}</p>
               )}
             </div>
             <div className="flex flex-col gap-2 w-[70%]">
