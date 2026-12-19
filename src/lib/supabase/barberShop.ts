@@ -3,6 +3,7 @@
 import { createClient } from "./server";
 import type { cadasterBarberShopType } from "@/app/cadastro-barbearia/_hooks/useCadasterBarberShop";
 import { AddressType } from "@/app/catalogo/[barber_shop_id]/_type/barberShopType";
+import { BarberAppointmentsType } from "@/app/catalogo/[barber_shop_id]/_components/type/BarberAppointmentsType";
 
 export async function cadasterBarberShop(
   dataBarberShop: cadasterBarberShopType,
@@ -384,6 +385,45 @@ export async function ScheduleAppointment(
     time_id: timeId,
     scheduled_time: appointment,
   });
+}
+
+export async function getBarberAppointments(barberShopId: string) {
+  const supabase = await createClient();
+
+  const barberSchedules = await supabase
+    .from("scheduling")
+    .select("scheduling_id, user_id, scheduled_time")
+    .eq("barber_shop_id", barberShopId);
+
+  if (barberSchedules.data && barberSchedules.data.length > 0) {
+    const listBarberAppointments: BarberAppointmentsType[] = [];
+
+    for (let i = 0; i < barberSchedules.data.length; i++) {
+      const customerInfo = await supabase
+        .from("users")
+        .select("full_name")
+        .eq("user_id", barberSchedules.data[i].user_id);
+
+      if (customerInfo.data && customerInfo.data.length > 0) {
+        const date = new Date(barberSchedules.data[i].scheduled_time);
+
+        const dateFormated = date.toLocaleDateString("pt-BR");
+        const timeFormated = date.toLocaleDateString("pt-BR").slice(0, 5);
+
+        listBarberAppointments.push({
+          schedulingdId: barberSchedules.data[i].scheduling_id,
+          customerName: customerInfo.data[0].full_name,
+          customerId: barberSchedules.data[i].user_id,
+          dateFormated: dateFormated,
+          timeFormated: timeFormated,
+        });
+      } else {
+        break;
+      }
+    }
+
+    return listBarberAppointments ?? null;
+  }
 }
 
 export async function deleteAppointment(

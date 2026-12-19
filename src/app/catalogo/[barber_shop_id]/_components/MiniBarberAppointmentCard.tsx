@@ -1,14 +1,15 @@
 "use client";
 
 import { deleteAppointment } from "@/lib/supabase/barberShop";
-import { BarberAppointmentsType } from "./BarberAppointmentsCard";
+import { BarberAppointmentsType } from "./type/BarberAppointmentsType";
 
 export default function MiniBarberAppointmentCard({
   schedulingdId,
   barberShopId,
   customerId,
   customerName,
-  date,
+  dateFormated,
+  timeFormated,
   barberAppointmentsList,
   setBarberAppointmentsList,
 }: {
@@ -16,15 +17,13 @@ export default function MiniBarberAppointmentCard({
   barberShopId: string;
   customerId: string;
   customerName: string;
-  date: Date;
+  dateFormated: string;
+  timeFormated: string;
   barberAppointmentsList: BarberAppointmentsType[];
   setBarberAppointmentsList: (
     BarberAppointmentsList: BarberAppointmentsType[],
   ) => void;
 }) {
-  const dateFormated = date.toLocaleDateString("pt-BR");
-  const timeFormated = date.toLocaleTimeString("pt-BR").slice(0, 5);
-
   return (
     <div className="flex flex-row justify-center items-center gap-3  p-2 border-secondary border-2 rounded-md">
       {customerName} agendou um corte para o dia {dateFormated} às{" "}
