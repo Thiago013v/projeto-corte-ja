@@ -28,8 +28,12 @@ import { Spinner } from "@/components/ui/spinner";
 
 export default function CardsCadasterBarberShop({
   isBarber,
+  hasBarbershop,
+  userId,
 }: {
   isBarber: boolean;
+  hasBarbershop: boolean;
+  userId: string | undefined;
 }) {
   const {
     Controller,
@@ -54,6 +58,13 @@ export default function CardsCadasterBarberShop({
       );
       router.push("/cadastro-usuario");
     }
+
+    if (hasBarbershop) {
+      setShowToastCorteJa(true);
+      setIsError(true);
+      setMessage("Você já tem uma barbearia cadastrada");
+      router.push(`/catalogo/${userId}`);
+    }
   }, [
     showToastCorteJa,
     setIsError,
@@ -61,6 +72,8 @@ export default function CardsCadasterBarberShop({
     setMessage,
     isBarber,
     router,
+    hasBarbershop,
+    userId,
   ]);
 
   return (
