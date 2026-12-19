@@ -23,6 +23,7 @@ import { deleteNotification } from "@/lib/supabase/notifications";
 import { readNotification } from "@/lib/supabase/notifications";
 import UserAppointmentCard from "./_components/UserAppointmentCard";
 import ButtonShowAppointments from "./_components/ButtonShowAppointments";
+import { redirect } from "next/navigation";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -209,6 +210,8 @@ export default function RootLayout({
                           const supabase = createClient();
 
                           await supabase.auth.signOut();
+
+                          redirect("/");
                         }}
                       >
                         Sair
