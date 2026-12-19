@@ -53,27 +53,31 @@ export default function RootLayout({
 
     let channel: ReturnType<typeof supabase.channel> | null = null;
 
-    supabase.auth.onAuthStateChange((event, session) => {
-      setUser(session?.user ?? null);
+    supabase.auth.onAuthStateChange(async () => {
+      const { data } = await supabase.auth.getUser();
 
-      if (session?.user.user_metadata?.role === "barber") {
-        setIsBarber(true);
-      } else {
+      if (!data || !data.user) {
+        setUser(null);
         setIsBarber(false);
-      }
+        setBarberShopId("");
+      } else {
+        setUser(data?.user);
 
-      async function confirmBarberShop() {
+        if (data?.user.user_metadata?.role === "barber") {
+          setIsBarber(true);
+        } else {
+          setIsBarber(false);
+        }
+
         const barberShop = await supabase
           .from("barber_shop")
           .select("barber_shop_id")
-          .eq("barber_id", session?.user.id);
+          .eq("barber_id", data?.user.id);
 
         if (barberShop.data && barberShop.data.length > 0) {
           setBarberShopId(barberShop.data[0].barber_shop_id);
         }
       }
-
-      confirmBarberShop();
     });
 
     async function createChannelAndGetNotifications() {
