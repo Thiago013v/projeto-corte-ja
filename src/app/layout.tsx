@@ -58,6 +58,8 @@ export default function RootLayout({
 
       if (session?.user.user_metadata?.role === "barber") {
         setIsBarber(true);
+      } else {
+        setIsBarber(false);
       }
 
       async function confirmBarberShop() {
