@@ -18,20 +18,29 @@ import {
   North,
 } from "../../../lib/states/states";
 import useCadasterBarberShop from "../_hooks/useCadasterBarberShop";
-import { cadasterBarberShop } from "@/lib/supabase/barberShop";
 import InputCorteJa from "@/components/ui/InputCorteJa";
 import { Input } from "the-mask-input";
 import { ChangeEvent, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
+import { GoAlert } from "react-icons/go";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function CardsCadasterBarberShop({
   isBarber,
 }: {
   isBarber: boolean;
 }) {
-  const { Controller, control, errors, handleSubmit, getCep } =
-    useCadasterBarberShop();
+  const {
+    Controller,
+    control,
+    errors,
+    handleSubmit,
+    getCep,
+    onSubmit,
+    error,
+    isSending,
+  } = useCadasterBarberShop();
   const { setShowToastCorteJa, setIsError, setMessage, showToastCorteJa } =
     useToastCorteJaContext();
   const router = useRouter();
@@ -45,8 +54,6 @@ export default function CardsCadasterBarberShop({
       );
       router.push("/cadastro-usuario");
     }
-
-    console.log(showToastCorteJa);
   }, [
     showToastCorteJa,
     setIsError,
@@ -60,7 +67,7 @@ export default function CardsCadasterBarberShop({
     <div className="flex flex-col justify-center items-center w-full h-full gap-2">
       <form
         className="flex flex-col justify-center items-center w-full h-full gap-2"
-        onSubmit={handleSubmit(cadasterBarberShop)}
+        onSubmit={handleSubmit(onSubmit)}
       >
         <div className="flex flex-col md:flex-row justify-center items-center w-full h-full gap-6">
           <div className="flex flex-col justify-center items-center gap-2 max-sm:w-full max-lg:w-[60%] lg:w-[30%] h-full bg-cards p-6 shadow-md rounded-md">
@@ -341,10 +348,26 @@ export default function CardsCadasterBarberShop({
           </div>
         </div>
 
-        <button className="flex flex-row justify-center p-2 bg-secondary text-surface font-bold text-2xl rounded-md hover:bg-hover-secondary cursor-pointer mt-3 max-sm:w-[90%] max-lg:w-[50%] lg:w-[25%] max-lg:mb-4">
-          Cadastrar Barbearia
+        <button
+          className="flex flex-row justify-center p-2 bg-secondary text-surface font-bold text-2xl rounded-md hover:bg-hover-secondary cursor-pointer mt-3 max-sm:w-[90%] max-lg:w-[50%] lg:w-[25%] max-lg:mb-4"
+          disabled={isSending ? true : false}
+        >
+          {isSending ? (
+            <p className="flex flex-row justify-center items-center gap-2">
+              <Spinner className="w-8 h-8"></Spinner>
+              Cadastrando
+            </p>
+          ) : (
+            <p>Cadastrar Barbearia</p>
+          )}
         </button>
       </form>
+
+      {error.messageError && (
+        <p className="flex flex-row justify-center items-center gap-2 text-red-500 text-2xl font-bold">
+          <GoAlert></GoAlert> {error.messageError}
+        </p>
+      )}
     </div>
   );
 }

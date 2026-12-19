@@ -20,7 +20,6 @@ export default function useLogin() {
   const router = useRouter();
 
   const [isSending, setIsSending] = useState(false);
-  const [isSend, setIsSend] = useState(false);
   const [error, setError] = useState<{ messageError: string }>({
     messageError: "",
   });
@@ -38,7 +37,6 @@ export default function useLogin() {
   });
 
   const onSubmit = async (data: loginType) => {
-    setIsSend(true);
     setIsSending(true);
 
     const supabase = createClient();
@@ -51,14 +49,12 @@ export default function useLogin() {
     if (error) {
       if (error.message === "Invalid login credentials") {
         setError({ messageError: "E-mail incorreto ou senha incorreta." });
-        setIsSend(false);
         setIsSending(false);
         return;
       }
 
       if (error.message === "Email not confirmed") {
         setError({ messageError: "E-mail não confirmado" });
-        setIsSend(false);
         setIsSending(false);
         return;
       }
@@ -74,7 +70,6 @@ export default function useLogin() {
     handleSubmit,
     onSubmit,
     Controller,
-    isSend,
     isSending,
     error,
   };

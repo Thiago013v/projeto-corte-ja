@@ -12,7 +12,7 @@ export async function cadasterBarberShop(
 
   const { data } = await supabase.auth.getUser();
 
-  await supabase.from("barber_shop").insert({
+  const barberShopCadasterInfo = await supabase.from("barber_shop").insert({
     barber_id: data.user?.id,
     barber_shop_name: dataBarberShop.barberShopName,
     cnpj: dataBarberShop.cnpj,
@@ -22,6 +22,8 @@ export async function cadasterBarberShop(
     street_number: dataBarberShop.numberAddress,
     street_address: dataBarberShop.address,
   });
+
+  return { barberId: data.user?.id, error: barberShopCadasterInfo.error };
 }
 
 export async function canUserReview(barberShopId: string) {
