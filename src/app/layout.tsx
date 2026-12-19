@@ -10,7 +10,6 @@ import UserAppointmentContextProvider from "./UserAppointmentContext";
 import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { IoIosNotifications } from "react-icons/io";
-import { User } from "@supabase/supabase-js";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -41,7 +40,9 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<
+    "autenticated" | "notAutenticated" | "initial"
+  >("initial");
   const [isBarber, setIsBarber] = useState<boolean | undefined>(false);
   const [barberShopId, setBarberShopId] = useState<string>("");
   const [listMessages, setListMessages] = useState<
@@ -58,12 +59,12 @@ export default function RootLayout({
     supabase.auth.onAuthStateChange(async () => {
       const { data } = await supabase.auth.getUser();
 
-      if (!data || !data.user) {
-        setUser(null);
+      if (!data || !data?.user) {
+        setUser("notAutenticated");
         setIsBarber(false);
         setBarberShopId("");
       } else {
-        setUser(data?.user);
+        setUser("autenticated");
 
         if (data?.user.user_metadata?.role === "barber") {
           setIsBarber(true);
@@ -176,7 +177,9 @@ export default function RootLayout({
                         Catálogo
                       </Link>
                     </li>
-                    {user && isBarber && barberShopId === "" ? (
+                    {user === "autenticated" &&
+                    isBarber &&
+                    barberShopId === "" ? (
                       <li>
                         <Link
                           href={"/cadastro-barbearia"}
@@ -186,7 +189,7 @@ export default function RootLayout({
                         </Link>
                       </li>
                     ) : (
-                      user &&
+                      user === "autenticated" &&
                       isBarber &&
                       barberShopId && (
                         <li>
@@ -199,12 +202,12 @@ export default function RootLayout({
                         </li>
                       )
                     )}
-                    {user && (
+                    {user === "autenticated" && !isBarber && (
                       <li>
                         <ButtonShowAppointments></ButtonShowAppointments>
                       </li>
                     )}
-                    {user && (
+                    {user === "autenticated" && (
                       <li>
                         <button
                           className="bg-secondary pt-1.5 pb-1.5 pr-8 pl-8 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer"
@@ -220,7 +223,7 @@ export default function RootLayout({
                         </button>
                       </li>
                     )}
-                    {!user && (
+                    {user === "notAutenticated" && (
                       <li>
                         <Link
                           href="/cadastro-usuario"
@@ -230,7 +233,7 @@ export default function RootLayout({
                         </Link>
                       </li>
                     )}
-                    {!user && (
+                    {user === "notAutenticated" && (
                       <li>
                         <Link
                           href="/login"
@@ -241,7 +244,7 @@ export default function RootLayout({
                       </li>
                     )}
 
-                    {user && (
+                    {user === "autenticated" && (
                       <li>
                         <DropdownMenu>
                           <DropdownMenuTrigger
