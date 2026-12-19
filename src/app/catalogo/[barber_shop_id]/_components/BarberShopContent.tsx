@@ -82,7 +82,7 @@ export default function BarberShopContent({
 
   return (
     <>
-      {isBarber && <ToastCorteJa />}
+      <ToastCorteJa />
 
       <EditDescription barberShopId={barberShopId}></EditDescription>
       <EditAddressCard

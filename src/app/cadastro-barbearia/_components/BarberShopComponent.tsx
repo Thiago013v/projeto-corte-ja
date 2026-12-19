@@ -10,10 +10,16 @@ export default async function BarberShopComponent() {
 
   const { data } = await supabase.auth.getClaims();
   const user = await supabase.auth.getUser();
+
   const userId = await supabase
     .from("users")
     .select("role")
     .eq("user_id", user.data.user?.id);
+
+  const barberShopInfo = await supabase
+    .from("barber_shop")
+    .select("*")
+    .eq("barber_id", user.data.user?.id);
 
   if (!data?.claims || !userId.data) {
     redirect("/cadastro-usuario");
@@ -30,6 +36,10 @@ export default async function BarberShopComponent() {
           isBarber={
             userId.data && userId.data[0].role === "barber" ? true : false
           }
+          hasBarbershop={
+            barberShopInfo.data && barberShopInfo.data.length > 0 ? true : false
+          }
+          userId={user.data.user?.id}
         ></CardsCadasterBarberShop>
       </div>
     </main>
