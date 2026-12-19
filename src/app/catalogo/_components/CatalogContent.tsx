@@ -12,6 +12,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
 import { useSearchParams } from "next/navigation";
+import useUserAppointmentContext from "@/app/_hooks/useUserAppointmentContext";
 
 export interface ListBarbersShopType {
   barber_shop_id: string;
@@ -28,6 +29,7 @@ export default function CatalogContent() {
   >(null);
   const [filterNameBarberShop, setFilterNameBarberShop] = useState<string>("");
   const [filterCityBarberShop, setFilterCityBarberShop] = useState<string>("");
+  const { showUserAppointmentCard } = useUserAppointmentContext();
 
   const router = useRouter();
   const pathname = usePathname();
@@ -82,7 +84,9 @@ export default function CatalogContent() {
   ]);
 
   return (
-    <main className="flex flex-col lg:grid lg:grid-cols-[0.5fr_1fr] 2xl:grid-cols-[384px_960px] lg:grid-rows-[1fr] gap-4 justify-center items-center">
+    <main
+      className={`${showUserAppointmentCard && "blur-md brightness-50 pointer-events-none select-none"} flex flex-col lg:grid lg:grid-cols-[0.5fr_1fr] 2xl:grid-cols-[384px_960px] lg:grid-rows-[1fr] gap-4 justify-center items-center`}
+    >
       <Aside
         filterNameBarberShop={filterNameBarberShop}
         setFilterNameBarberShop={setFilterNameBarberShop}

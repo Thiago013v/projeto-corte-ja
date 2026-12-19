@@ -22,6 +22,7 @@ import { Input } from "the-mask-input";
 import { verifyIsUserAuthenticated } from "@/lib/supabase/user";
 import { redirect } from "next/navigation";
 import BarberAppointmentsCard from "./BarberAppointmentsCard";
+import useUserAppointmentContext from "@/app/_hooks/useUserAppointmentContext";
 
 export default function BarberShopContent({
   isBarber,
@@ -53,6 +54,8 @@ export default function BarberShopContent({
     setShowBarberAppointmentsCard,
     showBarberAppointmentsCard,
   } = useBarberShopContext();
+
+  const { showUserAppointmentCard } = useUserAppointmentContext();
 
   const [newRating, setNewRating] = useState<number>(userRating ?? 0);
   const [nameBarber, setNameBarber] = useState<string | undefined>(
@@ -105,7 +108,8 @@ export default function BarberShopContent({
               showEditScheduleCard ||
               showAppointmentSchedulingCard ||
               showEditBannerBarberShop ||
-              showBarberAppointmentsCard) &&
+              showBarberAppointmentsCard ||
+              showUserAppointmentCard) &&
             "blur-md brightness-50 pointer-events-none select-none"
           }`}
         >

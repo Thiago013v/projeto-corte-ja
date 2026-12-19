@@ -9,9 +9,11 @@ import { IoMdCut } from "react-icons/io";
 import * as motion from "motion/react-client";
 import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
+import useUserAppointmentContext from "./_hooks/useUserAppointmentContext";
 
 export default function Page() {
   const [isBarber, setIsBarber] = useState<boolean>(false);
+  const { showUserAppointmentCard } = useUserAppointmentContext();
 
   useEffect(() => {
     const supabase = createClient();
@@ -38,7 +40,7 @@ export default function Page() {
     <>
       <main>
         <section
-          className={`${isBarber && "max-sm:h-[calc(100svh-182.017px)]"} h-[calc(100svh-115.517px)] sm:h-[calc(100svh-91.5167px)] flex flex-col justify-center bg-[url('../../public/imagem-secao-hero.jpg')] bg-center bg-cover bg-no-repeat`}
+          className={`${showUserAppointmentCard && "blur-md brightness-50 pointer-events-none select-none"} ${isBarber && "max-sm:h-[calc(100svh-182.017px)]"} h-[calc(100svh-115.517px)] sm:h-[calc(100svh-91.5167px)] flex flex-col justify-center bg-[url('../../public/imagem-secao-hero.jpg')] bg-center bg-cover bg-no-repeat`}
         >
           <motion.div
             className="h-full flex flex-col justify-center gap-10 sm:gap-15"

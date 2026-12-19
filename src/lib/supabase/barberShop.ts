@@ -405,7 +405,7 @@ export async function deleteAppointment(
 
   const supabase = await createClient();
 
-  const { error } = await supabase
+  await supabase
     .from("scheduling")
     .delete()
     .eq("barber_shop_id", barberShopId)
@@ -417,8 +417,6 @@ export async function deleteAppointment(
     message: `Seu corte agendado para o dia ${dateFormated} às ${timeFormated} foi desmarcado`,
     is_read: false,
   });
-
-  console.log(error);
 }
 
 export async function AddBannerBarberShop(
