@@ -6,14 +6,8 @@ import useBarberShopContext from "../_hooks/useBarberShopContext";
 import { IoIosClose } from "react-icons/io";
 import MiniBarberAppointmentCard from "./MiniBarberAppointmentCard";
 import { useState, useEffect } from "react";
-import { createClient } from "@/lib/supabase/client";
-
-export interface BarberAppointmentsType {
-  schedulingdId: string;
-  customerId: string;
-  customerName: string;
-  date: Date;
-}
+import { BarberAppointmentsType } from "./type/BarberAppointmentsType";
+import { getBarberAppointments } from "@/lib/supabase/barberShop";
 
 export default function BarberAppointmentsCard({
   barberShopId,
@@ -22,43 +16,16 @@ export default function BarberAppointmentsCard({
 }) {
   const { showBarberAppointmentsCard, setShowBarberAppointmentsCard } =
     useBarberShopContext();
-  const [barberAppointmentsList, setBarberAppointmentsList] =
-    useState<BarberAppointmentsType[]>();
+  const [barberAppointmentsList, setBarberAppointmentsList] = useState<
+    BarberAppointmentsType[] | undefined
+  >();
 
   useEffect(() => {
     async function updateBarberAppointmentsList() {
-      const supabase = createClient();
+      const appointmentsList: BarberAppointmentsType[] | undefined =
+        await getBarberAppointments(barberShopId);
 
-      const barberSchedules = await supabase
-        .from("scheduling")
-        .select("scheduling_id, user_id, scheduled_time")
-        .eq("barber_shop_id", barberShopId);
-
-      const listBarberAppointments: BarberAppointmentsType[] = [];
-
-      if (barberSchedules.data && barberSchedules.data.length > 0) {
-        for (let i = 0; i < barberSchedules.data.length; i++) {
-          const customerInfo = await supabase
-            .from("users")
-            .select("full_name")
-            .eq("user_id", barberSchedules.data[i].user_id);
-
-          if (customerInfo.data && customerInfo.data.length > 0) {
-            const date = new Date(barberSchedules.data[i].scheduled_time);
-
-            listBarberAppointments.push({
-              schedulingdId: barberSchedules.data[i].scheduling_id,
-              customerName: customerInfo.data[0].full_name,
-              customerId: barberSchedules.data[i].user_id,
-              date: date,
-            });
-          } else {
-            break;
-          }
-        }
-      }
-
-      setBarberAppointmentsList(listBarberAppointments);
+      setBarberAppointmentsList(appointmentsList);
     }
 
     updateBarberAppointmentsList();
@@ -91,7 +58,8 @@ export default function BarberAppointmentsCard({
                       barberShopId={barberShopId}
                       customerId={currentAppointment.customerId}
                       customerName={currentAppointment.customerName}
-                      date={currentAppointment.date}
+                      dateFormated={currentAppointment.dateFormated}
+                      timeFormated={currentAppointment.timeFormated}
                       barberAppointmentsList={barberAppointmentsList}
                       setBarberAppointmentsList={setBarberAppointmentsList}
                     ></MiniBarberAppointmentCard>
