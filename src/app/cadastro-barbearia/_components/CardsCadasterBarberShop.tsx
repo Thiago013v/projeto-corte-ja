@@ -21,11 +21,40 @@ import useCadasterBarberShop from "../_hooks/useCadasterBarberShop";
 import { cadasterBarberShop } from "@/lib/supabase/barberShop";
 import InputCorteJa from "@/components/ui/InputCorteJa";
 import { Input } from "the-mask-input";
-import { ChangeEvent } from "react";
+import { ChangeEvent, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 
-export default function CardsCadasterBarberShop() {
+export default function CardsCadasterBarberShop({
+  isBarber,
+}: {
+  isBarber: boolean;
+}) {
   const { Controller, control, errors, handleSubmit, getCep } =
     useCadasterBarberShop();
+  const { setShowToastCorteJa, setIsError, setMessage, showToastCorteJa } =
+    useToastCorteJaContext();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isBarber) {
+      setShowToastCorteJa(true);
+      setIsError(true);
+      setMessage(
+        "Clientes não podem cadastrar barbearias, apenas barbeiros podem cadastrar barbearias",
+      );
+      router.push("/cadastro-usuario");
+    }
+
+    console.log(showToastCorteJa);
+  }, [
+    showToastCorteJa,
+    setIsError,
+    setShowToastCorteJa,
+    setMessage,
+    isBarber,
+    router,
+  ]);
 
   return (
     <div className="flex flex-col justify-center items-center w-full h-full gap-2">

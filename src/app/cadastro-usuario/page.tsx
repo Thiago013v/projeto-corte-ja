@@ -4,6 +4,7 @@ import CardCadaster from "./_components/CardCadaster";
 import CardConfirmationEmail from "./_components/CardConfirmationEmail";
 import useCadasterContext from "./_hooks/useCadasterContext";
 import useUserAppointmentContext from "../_hooks/useUserAppointmentContext";
+import ToastCorteJa from "@/components/notification/ToastCorteJa";
 
 export default function CadasterUser() {
   const { showCardConfirmation } = useCadasterContext();
@@ -11,6 +12,7 @@ export default function CadasterUser() {
 
   return (
     <>
+      <ToastCorteJa></ToastCorteJa>
       <CardConfirmationEmail></CardConfirmationEmail>
 
       <main
