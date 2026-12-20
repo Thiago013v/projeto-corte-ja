@@ -276,7 +276,7 @@ export default function BarberShopContent({
                     </div>
                   )}
                 </div>
-                <div className="flex flex-col gap-4 self-end">
+                <div className="flex flex-col gap-4">
                   <h2 className="text-2xl">Endereço:</h2>
                   <div className="flex flex-row gap-2 mt-4">
                     {isBarber && isBarberShopOwner ? (
