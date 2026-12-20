@@ -6,10 +6,11 @@ import { Spinner } from "@/components/ui/spinner";
 import Link from "next/link";
 import { IoEyeOff } from "react-icons/io5";
 import { IoEye } from "react-icons/io5";
-import { useState } from "react";
+import { ChangeEvent, useState } from "react";
 import { useCadaster } from "../_hooks/useCadaster";
-import Input from "@/components/ui/InputCorteJa";
+import InputCorteJa from "@/components/ui/InputCorteJa";
 import { GoAlert } from "react-icons/go";
+import Input from "the-mask-input";
 
 export default function CardCadaster() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
@@ -27,6 +28,8 @@ export default function CardCadaster() {
     role,
     setRole,
     error,
+    verifyCpf,
+    errorCpf,
   } = useCadaster();
 
   return (
@@ -56,14 +59,14 @@ export default function CardCadaster() {
             name="fullName"
             control={control}
             render={({ field }) => (
-              <Input
+              <InputCorteJa
                 name={field.name}
                 id={field.name}
                 value={field.value}
                 ref={field.ref}
                 onChange={field.onChange}
                 onBlur={field.onBlur}
-              ></Input>
+              ></InputCorteJa>
             )}
           ></Controller>
         </div>
@@ -83,13 +86,51 @@ export default function CardCadaster() {
             name="email"
             control={control}
             render={({ field }) => (
-              <Input
+              <InputCorteJa
                 name={field.name}
                 id={field.name}
                 value={field.value}
                 ref={field.ref}
                 onChange={field.onChange}
                 onBlur={field.onBlur}
+              ></InputCorteJa>
+            )}
+          ></Controller>
+        </div>
+        <div className="flex flex-col gap-2 w-[70%]">
+          <div className="flex flex-col">
+            {errorCpf?.isError && (
+              <span className="text-red-500">{errorCpf.messageError}</span>
+            )}
+            {errors.cpf && (
+              <span className="text-red-500">{errors.cpf.message}</span>
+            )}
+            <label
+              htmlFor="email"
+              className="text-2xl text-secondary font-bold"
+            >
+              CPF
+            </label>
+          </div>
+          <Controller
+            name="cpf"
+            control={control}
+            render={({ field }) => (
+              <Input
+                name={field.name}
+                id={field.name}
+                value={field.value}
+                ref={field.ref}
+                onChange={async (e: ChangeEvent<HTMLInputElement>) => {
+                  field.onChange(e.target.value);
+
+                  if (e.target.value.length === 14) {
+                    await verifyCpf(e.target.value);
+                  }
+                }}
+                onBlur={field.onBlur}
+                className="h-10 bg-surface rounded-md border border-black p-2"
+                mask="cpf"
               ></Input>
             )}
           ></Controller>
@@ -111,7 +152,7 @@ export default function CardCadaster() {
               name="password"
               control={control}
               render={({ field }) => (
-                <Input
+                <InputCorteJa
                   name={field.name}
                   id={field.name}
                   value={field.value}
@@ -119,7 +160,7 @@ export default function CardCadaster() {
                   onChange={field.onChange}
                   onBlur={field.onBlur}
                   type={showPassword ? "text" : "password"}
-                ></Input>
+                ></InputCorteJa>
               )}
             ></Controller>
             <Button
@@ -149,7 +190,7 @@ export default function CardCadaster() {
               name="confirmPassword"
               control={control}
               render={({ field }) => (
-                <Input
+                <InputCorteJa
                   name={field.name}
                   id={field.name}
                   value={field.value}
@@ -157,7 +198,7 @@ export default function CardCadaster() {
                   onChange={field.onChange}
                   onBlur={field.onBlur}
                   type={showConfirmPassword ? "text" : "password"}
-                ></Input>
+                ></InputCorteJa>
               )}
             ></Controller>
             <Button

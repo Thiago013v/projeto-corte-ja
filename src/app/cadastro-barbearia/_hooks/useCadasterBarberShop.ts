@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { cadasterBarberShop } from "@/lib/supabase/barberShop";
 import { createClient } from "@/lib/supabase/client";
 import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
+import { verifyIsValidCnpj } from "@/lib/supabase/barberShop";
 
 const cadasterBarberShopSchema = yup.object({
   barberShopName: yup.string().required("*Este campo é obrigatório"),
@@ -60,6 +61,10 @@ export default function useCadasterBarberShop() {
   });
   const [isSending, setIsSending] = useState<boolean>(false);
   const [isErrorCep, setIsErrorCep] = useState<getCepType>();
+  const [errorCnpj, setErrorCnpj] = useState<{
+    isError: boolean;
+    messageError: string;
+  }>();
 
   const router = useRouter();
 
@@ -108,7 +113,17 @@ export default function useCadasterBarberShop() {
     }
   };
 
+  const verifyCnpj = async (cnpj: string, userName: string, cpf: string) => {
+    const objectVerifyCnpj = await verifyIsValidCnpj(cnpj, userName, cpf);
+
+    setErrorCnpj(objectVerifyCnpj);
+  };
+
   const onSubmit = async (dataCadaster: cadasterBarberShopType) => {
+    if (errorCnpj?.isError) {
+      return;
+    }
+
     const supabase = createClient();
 
     setIsSending(true);
@@ -151,5 +166,7 @@ export default function useCadasterBarberShop() {
     error,
     onSubmit,
     isErrorCep,
+    verifyCnpj,
+    errorCnpj,
   };
 }
