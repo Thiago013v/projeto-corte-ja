@@ -2,6 +2,29 @@
 
 import { createClient } from "./server";
 import { UserAppointmentType } from "@/app/_type/UserAppointmentsType";
+import { typeData } from "@/app/cadastro-usuario/_hooks/useCadaster";
+
+export async function createUser(
+  dataCadaster: typeData,
+  role: "user" | "barber",
+) {
+  const supabase = await createClient();
+
+  const { error } = await supabase.auth.signUp({
+    email: dataCadaster.email,
+    password: dataCadaster.password,
+    options: {
+      emailRedirectTo: "http://localhost:3000/catalogo",
+      data: {
+        full_name: dataCadaster.fullName,
+        role: role,
+        cpf: dataCadaster.cpf,
+      },
+    },
+  });
+
+  return error;
+}
 
 export async function verifyIsUserAuthenticated() {
   const supabase = await createClient();

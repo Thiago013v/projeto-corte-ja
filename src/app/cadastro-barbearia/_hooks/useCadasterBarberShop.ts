@@ -108,6 +108,18 @@ export default function useCadasterBarberShop() {
     }
   };
 
+  const verifyCnpj = async (cnpj: string) => {
+    try {
+      const response = await fetch(`https://publica.cnpj.ws/cnpj/${cnpj}`);
+
+      if (!response.ok) {
+        throw new Error();
+      }
+
+      const data = await response.json();
+    } catch {}
+  };
+
   const onSubmit = async (dataCadaster: cadasterBarberShopType) => {
     const supabase = createClient();
 

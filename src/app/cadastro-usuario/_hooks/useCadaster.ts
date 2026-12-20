@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { Controller } from "react-hook-form";
-import { createClient } from "@/lib/supabase/client";
+import { createUser } from "@/lib/supabase/user";
 import useCadasterContext from "./useCadasterContext";
 import { useState } from "react";
 
@@ -12,6 +12,11 @@ const schemaCadasterUser = yup.object({
     .string()
     .email("*Preencha o Email corretamente")
     .required("*Este campo é obrigatório"),
+  cpf: yup
+    .string()
+    .required("*Este campo é obrigatório")
+    .min(14, "*O CPF tem que conter 14 caracteres")
+    .max(14, "*O CPF tem que conter 14 caracteres"),
   password: yup
     .string()
     .required("*Este campo é obrigatório")
@@ -22,7 +27,7 @@ const schemaCadasterUser = yup.object({
     .oneOf([yup.ref("password")], "*As senhas não coincidem"),
 });
 
-type typeData = yup.InferType<typeof schemaCadasterUser>;
+export type typeData = yup.InferType<typeof schemaCadasterUser>;
 
 export function useCadaster() {
   const {
@@ -34,6 +39,7 @@ export function useCadaster() {
     defaultValues: {
       fullName: "",
       email: "",
+      cpf: "",
       password: "",
       confirmPassword: "",
     },
@@ -46,24 +52,53 @@ export function useCadaster() {
   const [error, setError] = useState<{ messageError: string }>({
     messageError: "",
   });
+  const [errorCpf, setErrorCpf] = useState<{
+    isError: boolean;
+    messageError: string;
+  }>();
+
+  const verifyCpf = async (cpf: string) => {
+    try {
+      const response = await fetch(
+        `https://www.cpf.dev.br/api/v1/cpf/validar/${cpf}`,
+      );
+
+      if (!response.ok) {
+        throw new Error();
+      }
+
+      const data = await response.json();
+
+      if (!data.valido) {
+        setErrorCpf({
+          isError: true,
+          messageError: "CPF inválido.",
+        });
+        return;
+      } else {
+        setErrorCpf({
+          isError: false,
+          messageError: "",
+        });
+        return;
+      }
+    } catch {
+      setErrorCpf({
+        isError: true,
+        messageError: "Erro ao consultar o CPF. Tente novamente.",
+      });
+    }
+  };
 
   const onSubmit = async (dataCadaster: typeData) => {
+    if (errorCpf?.isError) {
+      return;
+    }
+
     setIsSend(true);
     setIsSending(true);
 
-    const supabase = createClient();
-
-    const { error } = await supabase.auth.signUp({
-      email: dataCadaster.email,
-      password: dataCadaster.password,
-      options: {
-        emailRedirectTo: "http://localhost:3000/catalogo",
-        data: {
-          full_name: dataCadaster.fullName,
-          role: role,
-        },
-      },
-    });
+    const error = await createUser(dataCadaster, role);
 
     if (error) {
       if (error.message === "Password should be at least 6 characters.") {
@@ -105,5 +140,7 @@ export function useCadaster() {
     role,
     setRole,
     error,
+    verifyCpf,
+    errorCpf,
   };
 }
