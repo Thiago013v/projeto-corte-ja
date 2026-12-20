@@ -25,6 +25,7 @@ import { useRouter } from "next/navigation";
 import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 import { GoAlert } from "react-icons/go";
 import { Spinner } from "@/components/ui/spinner";
+import { createClient } from "@/lib/supabase/client";
 
 export default function CardsCadasterBarberShop({
   isBarber,
@@ -45,6 +46,8 @@ export default function CardsCadasterBarberShop({
     error,
     isSending,
     isErrorCep,
+    verifyCnpj,
+    errorCnpj,
   } = useCadasterBarberShop();
   const { setShowToastCorteJa, setIsError, setMessage, showToastCorteJa } =
     useToastCorteJaContext();
@@ -120,6 +123,9 @@ export default function CardsCadasterBarberShop({
                 CNPJ
               </label>
 
+              {errorCnpj?.isError && (
+                <p className="text-red-500">{errorCnpj.messageError}</p>
+              )}
               {errors.cnpj && (
                 <p className="text-red-500">{errors.cnpj.message}</p>
               )}
@@ -131,7 +137,35 @@ export default function CardsCadasterBarberShop({
                   <Input
                     id={field.name}
                     name={field.name}
-                    onChange={field.onChange}
+                    onChange={async (e: ChangeEvent<HTMLInputElement>) => {
+                      field.onChange(e.target.value);
+
+                      if (e.target.value.length === 18) {
+                        const supabase = createClient();
+
+                        const { data } = await supabase.auth.getUser();
+
+                        const userInfo = await supabase
+                          .from("users")
+                          .select("full_name, cpf")
+                          .eq("user_id", data.user?.id);
+
+                        if (userInfo.data && userInfo.data.length > 0) {
+                          const userFullNameFormated =
+                            userInfo.data[0].full_name.toUpperCase();
+
+                          const userCpf = userInfo.data[0].cpf
+                            .replaceAll(".", "")
+                            .replaceAll("-", "");
+
+                          await verifyCnpj(
+                            e.target.value,
+                            userFullNameFormated,
+                            userCpf,
+                          );
+                        }
+                      }
+                    }}
                     onBlur={field.onBlur}
                     ref={field.ref}
                     value={field.value.toUpperCase()}

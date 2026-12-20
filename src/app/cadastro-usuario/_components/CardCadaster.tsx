@@ -121,11 +121,11 @@ export default function CardCadaster() {
                 id={field.name}
                 value={field.value}
                 ref={field.ref}
-                onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                onChange={async (e: ChangeEvent<HTMLInputElement>) => {
                   field.onChange(e.target.value);
 
                   if (e.target.value.length === 14) {
-                    verifyCpf(e.target.value);
+                    await verifyCpf(e.target.value);
                   }
                 }}
                 onBlur={field.onBlur}

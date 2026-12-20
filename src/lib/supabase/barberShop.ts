@@ -4,6 +4,85 @@ import { createClient } from "./server";
 import type { cadasterBarberShopType } from "@/app/cadastro-barbearia/_hooks/useCadasterBarberShop";
 import { AddressType } from "@/app/catalogo/[barber_shop_id]/_type/barberShopType";
 import { BarberAppointmentsType } from "@/app/catalogo/[barber_shop_id]/_components/type/BarberAppointmentsType";
+import { SocioType } from "@/app/cadastro-barbearia/_type/type";
+
+export async function verifyIsValidCnpj(
+  cnpj: string,
+  userName: string,
+  cpf: string,
+): Promise<{ isError: boolean; messageError: string }> {
+  try {
+    const cnpjFormated = cnpj
+      .replaceAll(".", "")
+      .replaceAll("/", "")
+      .replaceAll("-", "");
+
+    const response = await fetch(
+      `https://publica.cnpj.ws/cnpj/${cnpjFormated}`,
+    );
+
+    const data = await response.json();
+
+    if (data.titulo === "Muitas requisições") {
+      return {
+        isError: true,
+        messageError:
+          "Muitas tentativas. Aguarde 1 minuto para tentar novamente.",
+      };
+    }
+
+    if (data.titulo === "Não encontrado") {
+      return {
+        isError: true,
+        messageError: "CNPJ não encontrado. Confira se o número está correto.",
+      };
+    }
+
+    if (data.titulo === "Requisição inválida") {
+      return {
+        isError: true,
+        messageError: "CNPJ inválido. Verifique os números e tente novamente.",
+      };
+    }
+
+    if (!response.ok) {
+      throw new Error();
+    }
+
+    let isPartner: boolean = false;
+
+    data.socios.forEach((currentPartner: SocioType) => {
+      if (
+        currentPartner.nome === userName &&
+        currentPartner.cpf_cnpj_socio === `***${cpf.slice(3, 9)}**`
+      ) {
+        isPartner = true;
+      }
+    });
+
+    if (data.razao_social === userName) {
+      isPartner = true;
+    }
+
+    if (!isPartner) {
+      return {
+        isError: true,
+        messageError:
+          "Seu nome ou CPF não consta como sócio ou titular deste CNPJ.",
+      };
+    }
+
+    return {
+      isError: false,
+      messageError: "",
+    };
+  } catch {
+    return {
+      isError: true,
+      messageError: "Erro ao consultar o CNPJ. Tente novamente em instantes.",
+    };
+  }
+}
 
 export async function cadasterBarberShop(
   dataBarberShop: cadasterBarberShopType,
