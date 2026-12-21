@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import BarberShopContent from "./BarberShopContent";
 import { connection } from "next/server";
 import barberShopType from "../_type/barberShopType";
+import { notFound } from "next/navigation";
 
 export default async function BarberShopResolver({
   params,
@@ -15,6 +16,18 @@ export default async function BarberShopResolver({
   const supabase = await createClient();
 
   const { data } = await supabase.auth.getUser();
+
+  const barberShopInfo = await supabase
+    .from("barber_shop")
+    .select("*")
+    .eq("barber_shop_id", barber_shop_id);
+
+  const barberShopObject: barberShopType =
+    barberShopInfo && barberShopInfo.data ? barberShopInfo.data[0] : null;
+
+  if (barberShopInfo.data && !barberShopInfo.data[0]) {
+    notFound();
+  }
 
   const barber = await supabase
     .from("users")
@@ -30,14 +43,6 @@ export default async function BarberShopResolver({
   const ratingUser: number = ratingUserInfo.data
     ? ratingUserInfo?.data[0]?.rating
     : 0;
-
-  const barberShopInfo = await supabase
-    .from("barber_shop")
-    .select("*")
-    .eq("barber_shop_id", barber_shop_id);
-
-  const barberShopObject: barberShopType =
-    barberShopInfo && barberShopInfo.data ? barberShopInfo.data[0] : null;
 
   const isBarber =
     barber.data && barber.data.length > 0 && barber.data[0].role === "barber"
