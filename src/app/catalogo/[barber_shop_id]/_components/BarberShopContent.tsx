@@ -79,6 +79,8 @@ export default function BarberShopContent({
     useState<boolean>(false);
   const [isErrorBarberShopCep, setIsErrorBarberShopCep] =
     useState<boolean>(false);
+  const [isErrorBarberShopName, setIsErrorBarberShopName] =
+    useState<boolean>(false);
 
   return (
     <>
@@ -144,11 +146,22 @@ export default function BarberShopContent({
                   <input
                     className="text-3xl max-md:w-full w-80"
                     value={nameBarber}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      setNameBarber(e.target.value)
-                    }
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                      if (e.target.value.length >= 45) {
+                        setIsErrorBarberShopName(true);
+
+                        return;
+                      }
+
+                      setIsErrorBarberShopName(false);
+                      setNameBarber(e.target.value);
+                    }}
                     ref={refBarberShopName}
                     onBlur={async () => {
+                      if (nameBarber && nameBarber.length > 44) {
+                        return;
+                      }
+
                       await UpdateBarberShopName(barberShopId, nameBarber);
                     }}
                   ></input>
@@ -158,6 +171,12 @@ export default function BarberShopContent({
                       onClick={() => refBarberShopName.current?.focus()}
                     />
                   </button>
+
+                  {isErrorBarberShopName && (
+                    <p className="text-red-500">
+                      O Nome pode conter, no máximo, 44 caracteres
+                    </p>
+                  )}
                 </div>
               ) : (
                 <h1 className="text-3xl max-sm:text-center">
