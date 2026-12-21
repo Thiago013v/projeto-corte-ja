@@ -10,8 +10,10 @@ import { createClient } from "@/lib/supabase/client";
 
 export default function EditDescription({
   barberShopId,
+  setDescription,
 }: {
   barberShopId: string;
+  setDescription: (newDescription: string) => void;
 }) {
   const { showEditDescriptionCard, setShowEditDescriptionCard } =
     useBarberShopContext();
@@ -33,7 +35,7 @@ export default function EditDescription({
     }
 
     updateDescriptionState();
-  }, [barberShopId]);
+  }, [barberShopId, setDescription]);
 
   return (
     <AnimatePresence initial={false}>
@@ -53,7 +55,9 @@ export default function EditDescription({
               A Descrição deve conter, no máximo, 500 caracteres
             </p>
 
-            <p className={`${newDescription.length === 500 && "text-red-500"}`}>
+            <p
+              className={`${newDescription && newDescription.length === 500 && "text-red-500"}`}
+            >
               {newDescription.length} / 500
             </p>
           </div>
@@ -80,8 +84,16 @@ export default function EditDescription({
           <button
             className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-full mt-2"
             onClick={async () => {
-              await UpdateBarberShopDescription(barberShopId, newDescription);
+              const error = await UpdateBarberShopDescription(
+                barberShopId,
+                newDescription,
+              );
 
+              if (error) {
+                return;
+              }
+
+              setDescription(newDescription);
               setShowEditDescriptionCard(false);
             }}
           >

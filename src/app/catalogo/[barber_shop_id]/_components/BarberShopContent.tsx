@@ -81,12 +81,18 @@ export default function BarberShopContent({
     useState<boolean>(false);
   const [isErrorBarberShopName, setIsErrorBarberShopName] =
     useState<boolean>(false);
+  const [description, setDescription] = useState<string | undefined>(
+    barberShop?.description ?? "",
+  );
 
   return (
     <>
       <ToastCorteJa />
 
-      <EditDescription barberShopId={barberShopId}></EditDescription>
+      <EditDescription
+        barberShopId={barberShopId}
+        setDescription={setDescription}
+      ></EditDescription>
       <EditAddressCard
         barberShopId={barberShopId}
         newCep={barberShopCep}
@@ -195,7 +201,7 @@ export default function BarberShopContent({
               </div>
               <article className="flex flex-col gap-2 w-[80%] mt-4">
                 <h2 className="text-2xl">Descrição:</h2>
-                <p>{barberShop?.description}</p>
+                <p>{description}</p>
                 {isBarber && isBarberShopOwner && (
                   <button
                     className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[174.667px]"
