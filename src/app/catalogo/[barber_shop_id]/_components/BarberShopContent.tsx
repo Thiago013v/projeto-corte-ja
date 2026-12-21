@@ -246,6 +246,11 @@ export default function BarberShopContent({
                     }}
                     ref={refBarberShopName}
                     onBlur={async (e: ChangeEvent<HTMLInputElement>) => {
+                      if (!e.target.value) {
+                        setNameBarber(barberShop?.barber_shop_name);
+                        return;
+                      }
+
                       if (e.target.value === barberShop?.barber_shop_name) {
                         return;
                       }
