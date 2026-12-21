@@ -164,6 +164,8 @@ export default function BarberShopContent({
         barberShopId={barberShopId}
         address={newAddress}
         setCity={setNewCity}
+        setBarberShopCep={setBarberShopCep}
+        oldCep={barberShop?.cep}
         setState={setNewState}
         setStreetAddress={setNewStreetAddress}
       ></EditAddressCard>

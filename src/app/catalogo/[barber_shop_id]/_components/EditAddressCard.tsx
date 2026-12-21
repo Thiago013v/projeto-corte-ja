@@ -13,13 +13,17 @@ export default function EditAddressCard({
   setCity,
   setStreetAddress,
   setState,
+  setBarberShopCep,
   address,
+  oldCep,
 }: {
   barberShopId: string;
   setCity: (newCity: string | undefined) => void;
   setStreetAddress: (newStreetAddress: string | undefined) => void;
   setState: (newState: string | undefined) => void;
+  setBarberShopCep: (oldCep: string | undefined) => void;
   address: AddressType | null | undefined;
+  oldCep: string | undefined;
 }) {
   const { showEditAddressCard, setShowEditAddressCard } =
     useBarberShopContext();
@@ -55,7 +59,10 @@ export default function EditAddressCard({
           <div className="flex flex-row gap-2 justify-center items-center w-full">
             <button
               className="bg-cards p-2 pl-4 pr-4 rounded-md text-primary hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-full font-bold"
-              onClick={() => setShowEditAddressCard(false)}
+              onClick={() => {
+                setBarberShopCep(oldCep);
+                setShowEditAddressCard(false);
+              }}
             >
               Cancelar
             </button>
