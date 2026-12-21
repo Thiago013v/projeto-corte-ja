@@ -26,6 +26,8 @@ import useUserAppointmentContext from "@/app/_hooks/useUserAppointmentContext";
 import ToastCorteJa from "@/components/notification/ToastCorteJa";
 import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 import CepType from "@/app/cadastro-barbearia/_type/type";
+import { AddressType } from "../_type/barberShopType";
+import { getNewAddress } from "@/lib/supabase/barberShop";
 
 export default function BarberShopContent({
   isBarber,
@@ -105,6 +107,9 @@ export default function BarberShopContent({
   const [banner, setBanner] = useState<string | undefined>(
     barberShop?.banner_url ?? "",
   );
+  const [newAddress, setNewAddress] = useState<AddressType | null | undefined>(
+    null,
+  );
 
   return (
     <>
@@ -116,7 +121,7 @@ export default function BarberShopContent({
       ></EditDescription>
       <EditAddressCard
         barberShopId={barberShopId}
-        newCep={barberShopCep}
+        address={newAddress}
         setCity={setCity}
         setState={setState}
         setStreetAddress={setStreetAddress}
@@ -389,6 +394,7 @@ export default function BarberShopContent({
                           <Input
                             className="w-20"
                             mask="cep"
+                            itemRef="refBarberShopCep"
                             value={barberShopCep}
                             onChange={(e: ChangeEvent<HTMLInputElement>) => {
                               setBarberShopCep(e.target.value);
@@ -420,10 +426,12 @@ export default function BarberShopContent({
                                   barberShopCep.length === 9
                                 ) {
                                   const supabase = createClient();
+
                                   const { data } = await supabase
                                     .from("barber_shop")
                                     .select("cep")
                                     .eq("barber_shop_id", barberShopId);
+
                                   if (data && data.length > 0) {
                                     if (data[0].cep === e.target.value) {
                                       setShowEditAddressCard(false);
@@ -433,6 +441,14 @@ export default function BarberShopContent({
                                         isError: false,
                                         message: "",
                                       });
+                                      const address: AddressType | undefined =
+                                        await getNewAddress(
+                                          barberShopCep,
+                                          barberShopId,
+                                        );
+
+                                      setNewAddress(address);
+
                                       setShowEditAddressCard(true);
                                     }
                                   }

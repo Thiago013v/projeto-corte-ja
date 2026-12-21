@@ -5,6 +5,7 @@ import type { cadasterBarberShopType } from "@/app/cadastro-barbearia/_hooks/use
 import { AddressType } from "@/app/catalogo/[barber_shop_id]/_type/barberShopType";
 import { BarberAppointmentsType } from "@/app/catalogo/[barber_shop_id]/_components/type/BarberAppointmentsType";
 import { SocioType } from "@/app/cadastro-barbearia/_type/type";
+import CepType from "@/app/cadastro-barbearia/_type/type";
 
 export async function verifyIsValidCnpj(
   cnpj: string,
@@ -293,9 +294,45 @@ export async function UpdateBarberShopCnpj(
   }
 }
 
+export async function getNewAddress(newCep: string, barberShopId: string) {
+  if (!newCep) {
+    return;
+  }
+
+  const supabase = await createClient();
+
+  const response = await fetch(
+    `https://viacep.com.br/ws/${newCep.replace("-", "")}/json/`,
+  );
+  const dataCep: CepType = await response.json();
+
+  if (dataCep.erro) {
+    return;
+  }
+
+  const { data } = await supabase
+    .from("barber_shop")
+    .select("state, city, street_address")
+    .eq("barber_shop_id", barberShopId);
+
+  if (data && data.length > 0) {
+    const InfoAddress: AddressType = {
+      cep: newCep,
+      oldState: data[0].state.toUpperCase(),
+      oldCity: data[0].city,
+      oldStreet_address: data[0].street_address,
+      newState: dataCep.uf.toUpperCase(),
+      newCity: dataCep.localidade,
+      newStreet_address: dataCep.logradouro,
+    };
+
+    return InfoAddress;
+  }
+}
+
 export async function UpdateBarberShopAddress(
   barberShopId: string | undefined,
-  Address: AddressType | null,
+  Address: AddressType | null | undefined,
 ) {
   const supabase = await createClient();
 

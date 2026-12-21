@@ -2,79 +2,29 @@
 
 import { motion } from "motion/react";
 import { AnimatePresence } from "motion/react";
-import { useState, useEffect } from "react";
-import { createClient } from "@/lib/supabase/client";
 import { FaArrowRight } from "react-icons/fa";
 import { AddressType } from "../_type/barberShopType";
 import useBarberShopContext from "../_hooks/useBarberShopContext";
-import CepType from "@/app/cadastro-barbearia/_type/type";
 import { UpdateBarberShopAddress } from "@/lib/supabase/barberShop";
 import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 
 export default function EditAddressCard({
   barberShopId,
-  newCep,
   setCity,
   setStreetAddress,
   setState,
+  address,
 }: {
   barberShopId: string;
-  newCep: string | undefined;
   setCity: (newCity: string | undefined) => void;
   setStreetAddress: (newStreetAddress: string | undefined) => void;
   setState: (newState: string | undefined) => void;
+  address: AddressType | null | undefined;
 }) {
-  const [address, setAddress] = useState<AddressType | null>(null);
   const { showEditAddressCard, setShowEditAddressCard } =
     useBarberShopContext();
   const { setIsSucess, setMessage, setShowToastCorteJa } =
     useToastCorteJaContext();
-
-  useEffect(() => {
-    if (!newCep) {
-      return;
-    }
-
-    async function getCurrentAddress() {
-      if (!newCep) {
-        return;
-      }
-
-      const supabase = createClient();
-
-      const response = await fetch(
-        `https://viacep.com.br/ws/${newCep.replace("-", "")}/json/`,
-      );
-      const dataCep: CepType = await response.json();
-
-      if (dataCep.erro) {
-        return;
-      }
-
-      const { data } = await supabase
-        .from("barber_shop")
-        .select("state, city, street_address")
-        .eq("barber_shop_id", barberShopId);
-
-      if (data && data.length > 0) {
-        const InfoAddress: AddressType = {
-          cep: newCep,
-          oldState: data[0].state.toUpperCase(),
-          oldCity: data[0].city,
-          oldStreet_address: data[0].street_address,
-          newState: dataCep.uf.toUpperCase(),
-          newCity: dataCep.localidade,
-          newStreet_address: dataCep.logradouro,
-        };
-
-        setAddress(InfoAddress);
-      }
-    }
-
-    if (newCep.length === 9) {
-      getCurrentAddress();
-    }
-  }, [barberShopId, newCep]);
 
   return (
     <AnimatePresence initial={false}>
