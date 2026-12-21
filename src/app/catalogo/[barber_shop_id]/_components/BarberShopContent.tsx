@@ -81,15 +81,34 @@ export default function BarberShopContent({
     useState<boolean>(false);
   const [isErrorBarberShopName, setIsErrorBarberShopName] =
     useState<boolean>(false);
+  const [description, setDescription] = useState<string | undefined>(
+    barberShop?.description ?? "",
+  );
+  const [state, setState] = useState<string | undefined>(
+    barberShop?.state ?? "",
+  );
+  const [city, setCity] = useState<string | undefined>(barberShop?.city ?? "");
+  const [streetAddres, setStreetAddress] = useState<string | undefined>(
+    barberShop?.street_address ?? "",
+  );
+  const [banner, setBanner] = useState<string | undefined>(
+    barberShop?.banner_url ?? "",
+  );
 
   return (
     <>
       <ToastCorteJa />
 
-      <EditDescription barberShopId={barberShopId}></EditDescription>
+      <EditDescription
+        barberShopId={barberShopId}
+        setDescription={setDescription}
+      ></EditDescription>
       <EditAddressCard
         barberShopId={barberShopId}
         newCep={barberShopCep}
+        setCity={setCity}
+        setState={setState}
+        setStreetAddress={setStreetAddress}
       ></EditAddressCard>
       <BarberShopScheduleCard
         barberShopId={barberShopId}
@@ -98,7 +117,10 @@ export default function BarberShopContent({
       <AppointmentSchedulingCard
         barberShopId={barberShopId}
       ></AppointmentSchedulingCard>
-      <EditBannerBarberShop barberShopId={barberShopId}></EditBannerBarberShop>
+      <EditBannerBarberShop
+        barberShopId={barberShopId}
+        setBanner={setBanner}
+      ></EditBannerBarberShop>
       <BarberAppointmentsCard
         barberShopId={barberShopId}
       ></BarberAppointmentsCard>
@@ -119,9 +141,9 @@ export default function BarberShopContent({
           }`}
         >
           <section
-            className={`w-full h-90 flex flex-col ${isBarber && isBarberShopOwner ? "justify-between" : "justify-end"}  items-end p-3 ${barberShop?.banner_url ? "bg-size-[100%_100%] bg-no-repeat bg-center" : "bg-zinc-400"}`}
+            className={`w-full h-90 flex flex-col ${isBarber && isBarberShopOwner ? "justify-between" : "justify-end"}  items-end p-3 ${banner ? "bg-size-[100%_100%] bg-no-repeat bg-center" : "bg-zinc-400"}`}
             style={{
-              backgroundImage: `${barberShop?.banner_url && `url('${barberShop.banner_url}')`}`,
+              backgroundImage: `${banner && `url('${banner}')`}`,
             }}
           >
             {isBarber && isBarberShopOwner && (
@@ -195,7 +217,7 @@ export default function BarberShopContent({
               </div>
               <article className="flex flex-col gap-2 w-[80%] mt-4">
                 <h2 className="text-2xl">Descrição:</h2>
-                <p>{barberShop?.description}</p>
+                <p>{description}</p>
                 {isBarber && isBarberShopOwner && (
                   <button
                     className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[174.667px]"
@@ -352,9 +374,9 @@ export default function BarberShopContent({
                       <h2>CEP: {barberShop?.cep}</h2>
                     )}
                   </div>
-                  <h3>Estado: {barberShop?.state.toUpperCase()}</h3>
-                  <h3>Cidade: {barberShop?.city}</h3>
-                  <h3>Rua: {barberShop?.street_address}</h3>
+                  <h3>Estado: {state?.toUpperCase()}</h3>
+                  <h3>Cidade: {city}</h3>
+                  <h3>Rua: {streetAddres}</h3>
                   {isBarber && isBarberShopOwner ? (
                     <div className="flex flex-row items-center gap-4">
                       <h3>Número de Endereço:</h3>

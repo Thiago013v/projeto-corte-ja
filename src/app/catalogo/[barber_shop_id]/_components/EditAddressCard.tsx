@@ -13,9 +13,15 @@ import { UpdateBarberShopAddress } from "@/lib/supabase/barberShop";
 export default function EditAddressCard({
   barberShopId,
   newCep,
+  setCity,
+  setStreetAddress,
+  setState,
 }: {
   barberShopId: string;
   newCep: string | undefined;
+  setCity: (newCity: string | undefined) => void;
+  setStreetAddress: (newStreetAddress: string | undefined) => void;
+  setState: (newState: string | undefined) => void;
 }) {
   const [address, setAddress] = useState<AddressType | null>(null);
   const { showEditAddressCard, setShowEditAddressCard } =
@@ -103,8 +109,18 @@ export default function EditAddressCard({
             <button
               className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-full font-bold"
               onClick={async () => {
-                await UpdateBarberShopAddress(barberShopId, address);
+                const error = await UpdateBarberShopAddress(
+                  barberShopId,
+                  address,
+                );
 
+                if (error) {
+                  return;
+                }
+
+                setState(address?.newState);
+                setCity(address?.newCity);
+                setStreetAddress(address?.newStreet_address);
                 setShowEditAddressCard(false);
               }}
             >

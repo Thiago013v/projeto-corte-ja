@@ -12,8 +12,10 @@ import { createClient } from "@/lib/supabase/client";
 
 export default function EditBannerBarberShop({
   barberShopId,
+  setBanner,
 }: {
   barberShopId: string;
+  setBanner: (newBanner: string) => void;
 }) {
   const { setShowEditBannerBarberShop, showEditBannerBarberShop } =
     useBarberShopContext();
@@ -60,13 +62,43 @@ export default function EditBannerBarberShop({
 
               if (e.target.files && e.target.files.length > 0) {
                 if (BannerExists.data) {
-                  await UpdatetBannerBarberShop(
+                  const error = await UpdatetBannerBarberShop(
                     e.target.files[0],
                     barberShopId,
                   );
+
+                  if (error) {
+                    return;
+                  }
+
+                  const newBanner = await supabase
+                    .from("barber_shop")
+                    .select("banner_url")
+                    .eq("barber_shop_id", barberShopId);
+
+                  if (newBanner.data && newBanner.data.length > 0) {
+                    setBanner(newBanner.data[0].banner_url);
+                  }
                   return;
                 } else {
-                  await AddBannerBarberShop(e.target.files[0], barberShopId);
+                  const error = await AddBannerBarberShop(
+                    e.target.files[0],
+                    barberShopId,
+                  );
+
+                  if (error) {
+                    return;
+                  }
+
+                  const newBanner = await supabase
+                    .from("barber_shop")
+                    .select("banner_url")
+                    .eq("barber_shop_id", barberShopId);
+
+                  if (newBanner.data && newBanner.data.length > 0) {
+                    setBanner(newBanner.data[0].banner_url);
+                  }
+
                   return;
                 }
               }

@@ -244,11 +244,13 @@ export async function UpdateBarberShopDescription(
     return;
   }
 
-  await supabase
+  const { error } = await supabase
     .from("barber_shop")
     .update({ description: newDescription })
     .eq("barber_shop_id", barberShopId)
     .eq("barber_id", data.user?.id);
+
+  return error;
 }
 
 export async function UpdateBarberShopCnpj(
@@ -286,7 +288,7 @@ export async function UpdateBarberShopAddress(
     return;
   }
 
-  await supabase
+  const { error } = await supabase
     .from("barber_shop")
     .update({
       cep: Address.cep,
@@ -296,6 +298,8 @@ export async function UpdateBarberShopAddress(
     })
     .eq("barber_shop_id", barberShopId)
     .eq("barber_id", data.user?.id);
+
+  return error;
 }
 
 export async function UpdateBarberShopStreetNumber(
@@ -552,9 +556,11 @@ export async function AddBannerBarberShop(
     return;
   }
 
-  await supabase.storage
+  const { error } = await supabase.storage
     .from("banners-barbershop")
     .upload(`${barberShopId}/banner-barbershop.png`, bannerImage);
+
+  return error;
 }
 
 export async function UpdatetBannerBarberShop(
@@ -569,7 +575,9 @@ export async function UpdatetBannerBarberShop(
     return;
   }
 
-  await supabase.storage
+  const { error } = await supabase.storage
     .from("banners-barbershop")
     .update(`${barberShopId}/banner-barbershop.png`, bannerImage);
+
+  return error;
 }
