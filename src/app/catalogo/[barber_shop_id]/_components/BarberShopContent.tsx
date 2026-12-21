@@ -158,6 +158,7 @@ export default function BarberShopContent({
 
       <EditDescription
         barberShopId={barberShopId}
+        originalDescription={description ?? ""}
         setDescription={setDescription}
       ></EditDescription>
       <EditAddressCard
