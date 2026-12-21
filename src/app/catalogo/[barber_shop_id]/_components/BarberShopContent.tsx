@@ -84,6 +84,13 @@ export default function BarberShopContent({
   const [description, setDescription] = useState<string | undefined>(
     barberShop?.description ?? "",
   );
+  const [state, setState] = useState<string | undefined>(
+    barberShop?.state ?? "",
+  );
+  const [city, setCity] = useState<string | undefined>(barberShop?.city ?? "");
+  const [streetAddres, setStreetAddress] = useState<string | undefined>(
+    barberShop?.street_address ?? "",
+  );
 
   return (
     <>
@@ -96,6 +103,9 @@ export default function BarberShopContent({
       <EditAddressCard
         barberShopId={barberShopId}
         newCep={barberShopCep}
+        setCity={setCity}
+        setState={setState}
+        setStreetAddress={setStreetAddress}
       ></EditAddressCard>
       <BarberShopScheduleCard
         barberShopId={barberShopId}
@@ -358,9 +368,9 @@ export default function BarberShopContent({
                       <h2>CEP: {barberShop?.cep}</h2>
                     )}
                   </div>
-                  <h3>Estado: {barberShop?.state.toUpperCase()}</h3>
-                  <h3>Cidade: {barberShop?.city}</h3>
-                  <h3>Rua: {barberShop?.street_address}</h3>
+                  <h3>Estado: {state?.toUpperCase()}</h3>
+                  <h3>Cidade: {city}</h3>
+                  <h3>Rua: {streetAddres}</h3>
                   {isBarber && isBarberShopOwner ? (
                     <div className="flex flex-row items-center gap-4">
                       <h3>Número de Endereço:</h3>

@@ -288,7 +288,7 @@ export async function UpdateBarberShopAddress(
     return;
   }
 
-  await supabase
+  const { error } = await supabase
     .from("barber_shop")
     .update({
       cep: Address.cep,
@@ -298,6 +298,8 @@ export async function UpdateBarberShopAddress(
     })
     .eq("barber_shop_id", barberShopId)
     .eq("barber_id", data.user?.id);
+
+  return error;
 }
 
 export async function UpdateBarberShopStreetNumber(
