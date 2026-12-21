@@ -803,10 +803,14 @@ export default function BarberShopContent({
                         className="w-10"
                         type="text"
                         value={barberShopStreetNumber}
-                        onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                          setBarberShopStreetNumber(e.target.value)
-                        }
+                        onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                          setBarberShopStreetNumber(e.target.value);
+                        }}
                         onBlur={async (e: ChangeEvent<HTMLInputElement>) => {
+                          if (!e.target.value) {
+                            setBarberShopStreetNumber("s/n");
+                          }
+
                           if (e.target.value === barberShop?.street_number) {
                             return;
                           }
@@ -817,6 +821,8 @@ export default function BarberShopContent({
                           );
 
                           if (error) {
+                            console.log(error);
+
                             return;
                           }
 
