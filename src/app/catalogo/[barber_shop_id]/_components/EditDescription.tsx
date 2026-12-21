@@ -48,6 +48,16 @@ export default function EditDescription({
             Edite a descrição da sua barbearia
           </h2>
 
+          <div className="flex flex-row justify-center items-center gap-4 mb-2">
+            <p className="text-center text-zinc-400 font-bold">
+              A Descrição deve conter, no máximo, 500 caracteres
+            </p>
+
+            <p className={`${newDescription.length === 500 && "text-red-500"}`}>
+              {newDescription.length} / 500
+            </p>
+          </div>
+
           <button
             onClick={() => setShowEditDescriptionCard(false)}
             className="cursor-pointer"
@@ -58,9 +68,13 @@ export default function EditDescription({
           <textarea
             className="w-full h-full border rounded-md resize-none p-2"
             value={newDescription}
-            onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
-              setNewDescription(e.target.value)
-            }
+            onChange={(e: ChangeEvent<HTMLTextAreaElement>) => {
+              if (e.target.value.length >= 501) {
+                return;
+              }
+
+              setNewDescription(e.target.value);
+            }}
           ></textarea>
 
           <button

@@ -79,6 +79,8 @@ export default function BarberShopContent({
     useState<boolean>(false);
   const [isErrorBarberShopCep, setIsErrorBarberShopCep] =
     useState<boolean>(false);
+  const [isErrorBarberShopName, setIsErrorBarberShopName] =
+    useState<boolean>(false);
 
   return (
     <>
@@ -144,11 +146,22 @@ export default function BarberShopContent({
                   <input
                     className="text-3xl max-md:w-full w-80"
                     value={nameBarber}
-                    onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                      setNameBarber(e.target.value)
-                    }
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                      if (e.target.value.length >= 45) {
+                        setIsErrorBarberShopName(true);
+
+                        return;
+                      }
+
+                      setIsErrorBarberShopName(false);
+                      setNameBarber(e.target.value);
+                    }}
                     ref={refBarberShopName}
                     onBlur={async () => {
+                      if (nameBarber && nameBarber.length > 44) {
+                        return;
+                      }
+
                       await UpdateBarberShopName(barberShopId, nameBarber);
                     }}
                   ></input>
@@ -158,6 +171,12 @@ export default function BarberShopContent({
                       onClick={() => refBarberShopName.current?.focus()}
                     />
                   </button>
+
+                  {isErrorBarberShopName && (
+                    <p className="text-red-500">
+                      O Nome pode conter, no máximo, 44 caracteres
+                    </p>
+                  )}
                 </div>
               ) : (
                 <h1 className="text-3xl max-sm:text-center">
@@ -233,7 +252,7 @@ export default function BarberShopContent({
               </div>
             </div>
             <aside className="flex flex-col items-center md:items-end w-full h-full max-sm:mt-8">
-              <div className="flex flex-col lg:flex-row max-sm:justify-center max-sm:items-center gap-4 max-sm:mt-4 h-full">
+              <div className="flex flex-col max-sm:justify-center max-sm:items-center gap-4 max-sm:mt-4 h-full">
                 <div className="flex flex-row justify-start items-center gap-4">
                   {!isBarber && !isBarberShopOwner && (
                     <button
@@ -254,7 +273,7 @@ export default function BarberShopContent({
                   )}
 
                   {isBarber && isBarberShopOwner && (
-                    <div className="flex flex-col items-center gap-4 w-full h-full">
+                    <div className="flex flex-row items-center gap-4 w-full h-full">
                       <button
                         className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px]  cursor-pointer w-full"
                         onClick={() => setShowBarberAppointmentsCard(true)}
@@ -276,7 +295,7 @@ export default function BarberShopContent({
                     </div>
                   )}
                 </div>
-                <div className="flex flex-col gap-4 self-end">
+                <div className="flex flex-col gap-4">
                   <h2 className="text-2xl">Endereço:</h2>
                   <div className="flex flex-row gap-2 mt-4">
                     {isBarber && isBarberShopOwner ? (

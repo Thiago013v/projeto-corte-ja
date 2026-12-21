@@ -48,6 +48,12 @@ export default function CardsCadasterBarberShop({
     isErrorCep,
     verifyCnpj,
     errorCnpj,
+    isErrorBarberShopName,
+    setIsErrorBarberShopName,
+    isErrorBarberShopCity,
+    isErrorBarberShopStreetAddress,
+    setIsErrorBarberShopCity,
+    setIsErrorBarberShopStreetAddress,
   } = useCadasterBarberShop();
   const { setShowToastCorteJa, setIsError, setMessage, showToastCorteJa } =
     useToastCorteJaContext();
@@ -100,6 +106,12 @@ export default function CardsCadasterBarberShop({
                 <p className="text-red-500">{errors.barberShopName.message}</p>
               )}
 
+              {isErrorBarberShopName && (
+                <p className="text-red-500">
+                  O Nome pode conter, no máximo, 44 caracteres
+                </p>
+              )}
+
               <Controller
                 name="barberShopName"
                 control={control}
@@ -107,7 +119,15 @@ export default function CardsCadasterBarberShop({
                   <InputCorteJa
                     id={field.name}
                     name={field.name}
-                    onChange={field.onChange}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                      if (e.target.value.length >= 45) {
+                        setIsErrorBarberShopName(true);
+                        return;
+                      }
+
+                      setIsErrorBarberShopName(false);
+                      field.onChange(e.target.value);
+                    }}
                     onBlur={field.onBlur}
                     ref={field.ref}
                     value={field.value}
@@ -326,6 +346,11 @@ export default function CardsCadasterBarberShop({
               {errors.city && (
                 <p className="text-red-500">{errors.city.message}</p>
               )}
+              {isErrorBarberShopCity && (
+                <p className="text-red-500">
+                  O nome da cidade pode conter, no máximo, 100 caracteres
+                </p>
+              )}
 
               <Controller
                 name="city"
@@ -334,7 +359,15 @@ export default function CardsCadasterBarberShop({
                   <InputCorteJa
                     id={field.name}
                     name={field.name}
-                    onChange={field.onChange}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                      if (e.target.value.length >= 101) {
+                        setIsErrorBarberShopCity(true);
+                        return;
+                      }
+
+                      setIsErrorBarberShopCity(false);
+                      field.onChange(e.target.value);
+                    }}
                     onBlur={field.onBlur}
                     ref={field.ref}
                     value={field.value}
@@ -353,6 +386,11 @@ export default function CardsCadasterBarberShop({
               {errors.address && (
                 <p className="text-red-500">{errors.address.message}</p>
               )}
+              {isErrorBarberShopStreetAddress && (
+                <p className="text-red-500">
+                  O nome da rua pode conter, no máximo, 100 caracteres
+                </p>
+              )}
 
               <Controller
                 name="address"
@@ -361,7 +399,15 @@ export default function CardsCadasterBarberShop({
                   <InputCorteJa
                     id={field.name}
                     name={field.name}
-                    onChange={field.onChange}
+                    onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                      if (e.target.value.length >= 101) {
+                        setIsErrorBarberShopStreetAddress(true);
+                        return;
+                      }
+
+                      setIsErrorBarberShopStreetAddress(false);
+                      field.onChange(e.target.value);
+                    }}
                     onBlur={field.onBlur}
                     ref={field.ref}
                     value={field.value}

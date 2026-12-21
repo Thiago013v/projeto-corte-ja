@@ -65,6 +65,12 @@ export default function useCadasterBarberShop() {
     isError: boolean;
     messageError: string;
   }>();
+  const [isErrorBarberShopName, setIsErrorBarberShopName] =
+    useState<boolean>(false);
+  const [isErrorBarberShopCity, setIsErrorBarberShopCity] =
+    useState<boolean>(false);
+  const [isErrorBarberShopStreetAddress, setIsErrorBarberShopStreetAddress] =
+    useState<boolean>(false);
 
   const router = useRouter();
 
@@ -168,5 +174,11 @@ export default function useCadasterBarberShop() {
     isErrorCep,
     verifyCnpj,
     errorCnpj,
+    isErrorBarberShopName,
+    setIsErrorBarberShopName,
+    isErrorBarberShopStreetAddress,
+    setIsErrorBarberShopStreetAddress,
+    isErrorBarberShopCity,
+    setIsErrorBarberShopCity,
   };
 }
