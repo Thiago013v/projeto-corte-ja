@@ -7,6 +7,7 @@ import { IoIosClose } from "react-icons/io";
 import { ChangeEvent, useEffect, useState } from "react";
 import { UpdateBarberShopDescription } from "@/lib/supabase/barberShop";
 import { createClient } from "@/lib/supabase/client";
+import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 
 export default function EditDescription({
   barberShopId,
@@ -18,6 +19,8 @@ export default function EditDescription({
   const { showEditDescriptionCard, setShowEditDescriptionCard } =
     useBarberShopContext();
   const [newDescription, setNewDescription] = useState<string>("");
+  const { setIsSucess, setMessage, setShowToastCorteJa } =
+    useToastCorteJaContext();
 
   useEffect(() => {
     async function updateDescriptionState() {
@@ -93,6 +96,9 @@ export default function EditDescription({
                 return;
               }
 
+              setIsSucess(true);
+              setMessage("Descrição atualizada");
+              setShowToastCorteJa(true);
               setDescription(newDescription);
               setShowEditDescriptionCard(false);
             }}

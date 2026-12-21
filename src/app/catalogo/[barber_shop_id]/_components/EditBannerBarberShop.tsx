@@ -7,8 +7,9 @@ import { IoIosClose } from "react-icons/io";
 import { MdOutlineFileUpload } from "react-icons/md";
 import { ChangeEvent } from "react";
 import { AddBannerBarberShop } from "@/lib/supabase/barberShop";
-import { UpdatetBannerBarberShop } from "@/lib/supabase/barberShop";
+import { UpdateBannerBarberShop } from "@/lib/supabase/barberShop";
 import { createClient } from "@/lib/supabase/client";
+import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 
 export default function EditBannerBarberShop({
   barberShopId,
@@ -19,6 +20,8 @@ export default function EditBannerBarberShop({
 }) {
   const { setShowEditBannerBarberShop, showEditBannerBarberShop } =
     useBarberShopContext();
+  const { setIsSucess, setMessage, setShowToastCorteJa } =
+    useToastCorteJaContext();
 
   return (
     <AnimatePresence initial={false}>
@@ -62,7 +65,7 @@ export default function EditBannerBarberShop({
 
               if (e.target.files && e.target.files.length > 0) {
                 if (BannerExists.data) {
-                  const error = await UpdatetBannerBarberShop(
+                  const error = await UpdateBannerBarberShop(
                     e.target.files[0],
                     barberShopId,
                   );
@@ -79,6 +82,11 @@ export default function EditBannerBarberShop({
                   if (newBanner.data && newBanner.data.length > 0) {
                     setBanner(newBanner.data[0].banner_url);
                   }
+
+                  setIsSucess(true);
+                  setMessage("Banner atualizado");
+                  setShowToastCorteJa(true);
+                  setShowEditBannerBarberShop(false);
                   return;
                 } else {
                   const error = await AddBannerBarberShop(
@@ -99,6 +107,10 @@ export default function EditBannerBarberShop({
                     setBanner(newBanner.data[0].banner_url);
                   }
 
+                  setIsSucess(true);
+                  setMessage("Banner adicionado");
+                  setShowToastCorteJa(true);
+                  setShowEditBannerBarberShop(false);
                   return;
                 }
               }
