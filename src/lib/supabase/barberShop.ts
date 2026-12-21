@@ -556,9 +556,11 @@ export async function AddBannerBarberShop(
     return;
   }
 
-  await supabase.storage
+  const { error } = await supabase.storage
     .from("banners-barbershop")
     .upload(`${barberShopId}/banner-barbershop.png`, bannerImage);
+
+  return error;
 }
 
 export async function UpdatetBannerBarberShop(
@@ -573,7 +575,9 @@ export async function UpdatetBannerBarberShop(
     return;
   }
 
-  await supabase.storage
+  const { error } = await supabase.storage
     .from("banners-barbershop")
     .update(`${barberShopId}/banner-barbershop.png`, bannerImage);
+
+  return error;
 }

@@ -91,6 +91,9 @@ export default function BarberShopContent({
   const [streetAddres, setStreetAddress] = useState<string | undefined>(
     barberShop?.street_address ?? "",
   );
+  const [banner, setBanner] = useState<string | undefined>(
+    barberShop?.banner_url ?? "",
+  );
 
   return (
     <>
@@ -114,7 +117,10 @@ export default function BarberShopContent({
       <AppointmentSchedulingCard
         barberShopId={barberShopId}
       ></AppointmentSchedulingCard>
-      <EditBannerBarberShop barberShopId={barberShopId}></EditBannerBarberShop>
+      <EditBannerBarberShop
+        barberShopId={barberShopId}
+        setBanner={setBanner}
+      ></EditBannerBarberShop>
       <BarberAppointmentsCard
         barberShopId={barberShopId}
       ></BarberAppointmentsCard>
@@ -135,9 +141,9 @@ export default function BarberShopContent({
           }`}
         >
           <section
-            className={`w-full h-90 flex flex-col ${isBarber && isBarberShopOwner ? "justify-between" : "justify-end"}  items-end p-3 ${barberShop?.banner_url ? "bg-size-[100%_100%] bg-no-repeat bg-center" : "bg-zinc-400"}`}
+            className={`w-full h-90 flex flex-col ${isBarber && isBarberShopOwner ? "justify-between" : "justify-end"}  items-end p-3 ${banner ? "bg-size-[100%_100%] bg-no-repeat bg-center" : "bg-zinc-400"}`}
             style={{
-              backgroundImage: `${barberShop?.banner_url && `url('${barberShop.banner_url}')`}`,
+              backgroundImage: `${banner && `url('${banner}')`}`,
             }}
           >
             {isBarber && isBarberShopOwner && (
