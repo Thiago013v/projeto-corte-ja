@@ -223,11 +223,13 @@ export async function UpdateBarberShopName(
     return;
   }
 
-  await supabase
+  const { error } = await supabase
     .from("barber_shop")
     .update({ barber_shop_name: newName })
     .eq("barber_shop_id", barberShopId)
     .eq("barber_id", data.user?.id);
+
+  return error;
 }
 
 export async function UpdateBarberShopDescription(
@@ -261,17 +263,34 @@ export async function UpdateBarberShopCnpj(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const barberInfo = await supabase
+    .from("users")
+    .select("full_name, cpf")
+    .eq("user_id", data.user?.id);
 
-  if (!isBarber || !newCnpj) {
-    return;
+  if (barberInfo.data && barberInfo.data.length > 0) {
+    const isBarber = verifyIsBarber(barberShopId);
+
+    if (!isBarber || !newCnpj) {
+      return;
+    }
+
+    const isValidCnpj = await verifyIsValidCnpj(
+      newCnpj,
+      barberInfo.data[0].full_name,
+      barberInfo.data[0].cpf,
+    );
+
+    if (isValidCnpj.isError) {
+      return isValidCnpj;
+    }
+
+    await supabase
+      .from("barber_shop")
+      .update({ cnpj: newCnpj })
+      .eq("barber_shop_id", barberShopId)
+      .eq("barber_id", data.user?.id);
   }
-
-  await supabase
-    .from("barber_shop")
-    .update({ cnpj: newCnpj })
-    .eq("barber_shop_id", barberShopId)
-    .eq("barber_id", data.user?.id);
 }
 
 export async function UpdateBarberShopAddress(
@@ -316,11 +335,13 @@ export async function UpdateBarberShopStreetNumber(
     return;
   }
 
-  await supabase
+  const { error } = await supabase
     .from("barber_shop")
     .update({ street_number: newStreetNumber ?? null })
     .eq("barber_shop_id", barberShopId)
     .eq("barber_id", data.user?.id);
+
+  return error;
 }
 
 export async function AddNewTime(
@@ -563,7 +584,7 @@ export async function AddBannerBarberShop(
   return error;
 }
 
-export async function UpdatetBannerBarberShop(
+export async function UpdateBannerBarberShop(
   bannerImage: File,
   barberShopId: string,
 ) {

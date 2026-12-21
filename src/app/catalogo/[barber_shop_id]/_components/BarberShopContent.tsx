@@ -24,6 +24,7 @@ import { redirect } from "next/navigation";
 import BarberAppointmentsCard from "./BarberAppointmentsCard";
 import useUserAppointmentContext from "@/app/_hooks/useUserAppointmentContext";
 import ToastCorteJa from "@/components/notification/ToastCorteJa";
+import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 
 export default function BarberShopContent({
   isBarber,
@@ -58,6 +59,9 @@ export default function BarberShopContent({
 
   const { showUserAppointmentCard } = useUserAppointmentContext();
 
+  const { setIsSucess, setMessage, setShowToastCorteJa } =
+    useToastCorteJaContext();
+
   const [newRating, setNewRating] = useState<number>(userRating ?? 0);
   const [nameBarber, setNameBarber] = useState<string | undefined>(
     barberShop?.barber_shop_name,
@@ -75,12 +79,16 @@ export default function BarberShopContent({
   const [barberShopStreetNumber, setBarberShopStreetNumber] = useState<
     string | undefined
   >(barberShop?.street_number);
-  const [isErrorBarberShopCnpj, setIsErrorBarberShopCnpj] =
-    useState<boolean>(false);
+  const [errorBarberShopCnpj, setErrorBarberShopCnpj] = useState<{
+    isError: boolean;
+    message: string;
+  }>();
   const [isErrorBarberShopCep, setIsErrorBarberShopCep] =
     useState<boolean>(false);
-  const [isErrorBarberShopName, setIsErrorBarberShopName] =
-    useState<boolean>(false);
+  const [errorBarberShopName, setErrorBarberShopName] = useState<{
+    setShowIsError: boolean;
+    message: string;
+  }>();
   const [description, setDescription] = useState<string | undefined>(
     barberShop?.description ?? "",
   );
@@ -170,21 +178,48 @@ export default function BarberShopContent({
                     value={nameBarber}
                     onChange={(e: ChangeEvent<HTMLInputElement>) => {
                       if (e.target.value.length >= 45) {
-                        setIsErrorBarberShopName(true);
+                        setErrorBarberShopName({
+                          setShowIsError: true,
+                          message:
+                            "O nome pode conter, no máximo, 44 caracteres",
+                        });
 
                         return;
                       }
 
-                      setIsErrorBarberShopName(false);
+                      setErrorBarberShopName({
+                        setShowIsError: false,
+                        message: "",
+                      });
                       setNameBarber(e.target.value);
                     }}
                     ref={refBarberShopName}
-                    onBlur={async () => {
+                    onBlur={async (e: ChangeEvent<HTMLInputElement>) => {
+                      if (e.target.value === barberShop?.barber_shop_name) {
+                        return;
+                      }
+
                       if (nameBarber && nameBarber.length > 44) {
                         return;
                       }
 
-                      await UpdateBarberShopName(barberShopId, nameBarber);
+                      const error = await UpdateBarberShopName(
+                        barberShopId,
+                        nameBarber,
+                      );
+
+                      if (error) {
+                        setErrorBarberShopName({
+                          setShowIsError: true,
+                          message:
+                            "Não foi possível atualizar o nome da barbearia, tente novamente.",
+                        });
+                        return;
+                      }
+
+                      setIsSucess(true);
+                      setMessage("Sua barbearia teve o nome alterado");
+                      setShowToastCorteJa(true);
                     }}
                   ></input>
                   <button className="cursor-pointer">
@@ -194,9 +229,9 @@ export default function BarberShopContent({
                     />
                   </button>
 
-                  {isErrorBarberShopName && (
+                  {errorBarberShopName?.setShowIsError && (
                     <p className="text-red-500">
-                      O Nome pode conter, no máximo, 44 caracteres
+                      {errorBarberShopName.message}
                     </p>
                   )}
                 </div>
@@ -240,16 +275,41 @@ export default function BarberShopContent({
                         setBarberShopCnpj(e.target.value.toUpperCase())
                       }
                       ref={refBarberShopCnpj}
-                      onBlur={async () => {
-                        if (barberShopCnpj && barberShopCnpj.length < 18) {
-                          setIsErrorBarberShopCnpj(true);
+                      onBlur={async (e: ChangeEvent<HTMLInputElement>) => {
+                        if (e.target.value === barberShop?.cnpj) {
+                          setErrorBarberShopCnpj({
+                            isError: false,
+                            message: "",
+                          });
                           return;
                         }
 
-                        await UpdateBarberShopCnpj(
+                        if (barberShopCnpj && barberShopCnpj.length < 18) {
+                          setErrorBarberShopCnpj({
+                            isError: true,
+                            message: "CNPJ tem que conter 18 caracteres",
+                          });
+                          return;
+                        }
+
+                        const isValidCnpj = await UpdateBarberShopCnpj(
                           barberShopId,
                           barberShopCnpj,
                         );
+
+                        if (isValidCnpj?.isError) {
+                          setErrorBarberShopCnpj({
+                            isError: true,
+                            message: isValidCnpj.messageError,
+                          });
+
+                          return;
+                        }
+
+                        setErrorBarberShopCnpj({ isError: false, message: "" });
+                        setIsSucess(true);
+                        setMessage("CNPJ atualizado");
+                        setShowToastCorteJa(true);
                       }}
                     />
                     <button className="cursor-pointer">
@@ -257,14 +317,13 @@ export default function BarberShopContent({
                         className="text-2xl"
                         onClick={() => {
                           refBarberShopCnpj.current?.focus();
-                          setIsErrorBarberShopCnpj(false);
                         }}
                       />
                     </button>
 
-                    {isErrorBarberShopCnpj && (
+                    {errorBarberShopCnpj?.isError && (
                       <span className="text-red-500 text-[0.8rem] ml-4">
-                        *O CNPJ deve conter 14 caracteres
+                        {errorBarberShopCnpj.message}
                       </span>
                     )}
                   </div>
@@ -387,11 +446,23 @@ export default function BarberShopContent({
                         onChange={(e: ChangeEvent<HTMLInputElement>) =>
                           setBarberShopStreetNumber(e.target.value)
                         }
-                        onBlur={async () => {
-                          await UpdateBarberShopStreetNumber(
+                        onBlur={async (e: ChangeEvent<HTMLInputElement>) => {
+                          if (e.target.value === barberShop?.street_number) {
+                            return;
+                          }
+
+                          const error = await UpdateBarberShopStreetNumber(
                             barberShopId,
                             barberShopStreetNumber,
                           );
+
+                          if (error) {
+                            return;
+                          }
+
+                          setIsSucess(true);
+                          setMessage("Número de endereço atualizado");
+                          setShowToastCorteJa(true);
                         }}
                         ref={refBarberShopStreetNumber}
                       />

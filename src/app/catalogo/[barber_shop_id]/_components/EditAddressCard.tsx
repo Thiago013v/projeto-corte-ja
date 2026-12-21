@@ -9,6 +9,7 @@ import { AddressType } from "../_type/barberShopType";
 import useBarberShopContext from "../_hooks/useBarberShopContext";
 import CepType from "@/app/cadastro-barbearia/_type/type";
 import { UpdateBarberShopAddress } from "@/lib/supabase/barberShop";
+import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 
 export default function EditAddressCard({
   barberShopId,
@@ -26,6 +27,8 @@ export default function EditAddressCard({
   const [address, setAddress] = useState<AddressType | null>(null);
   const { showEditAddressCard, setShowEditAddressCard } =
     useBarberShopContext();
+  const { setIsSucess, setMessage, setShowToastCorteJa } =
+    useToastCorteJaContext();
 
   useEffect(() => {
     if (!newCep) {
@@ -118,6 +121,9 @@ export default function EditAddressCard({
                   return;
                 }
 
+                setIsSucess(true);
+                setMessage("Endereço atualizado");
+                setShowToastCorteJa(true);
                 setState(address?.newState);
                 setCity(address?.newCity);
                 setStreetAddress(address?.newStreet_address);
