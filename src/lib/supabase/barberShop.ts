@@ -358,6 +358,83 @@ export async function UpdateBarberShopAddress(
   return error;
 }
 
+export async function updateCity(
+  barberShopId: string | undefined,
+  newCity: string | undefined,
+) {
+  const supabase = await createClient();
+
+  const { data } = await supabase.auth.getUser();
+
+  const isBarber = verifyIsBarber(barberShopId);
+
+  if (!isBarber || !newCity) {
+    return;
+  }
+
+  const { error } = await supabase
+    .from("barber_shop")
+    .update({
+      city: newCity,
+    })
+    .eq("barber_shop_id", barberShopId)
+    .eq("barber_id", data.user?.id);
+
+  return error;
+}
+
+export async function updateStreetAddress(
+  barberShopId: string | undefined,
+  newStreetAddress: string | undefined,
+) {
+  const supabase = await createClient();
+
+  const { data } = await supabase.auth.getUser();
+
+  const isBarber = verifyIsBarber(barberShopId);
+
+  if (!isBarber || !newStreetAddress) {
+    return;
+  }
+
+  const { error } = await supabase
+    .from("barber_shop")
+    .update({
+      street_address: newStreetAddress,
+    })
+    .eq("barber_shop_id", barberShopId)
+    .eq("barber_id", data.user?.id);
+
+  return error;
+}
+
+export async function updateState(
+  barberShopId: string | undefined,
+  state: string | undefined,
+) {
+  const supabase = await createClient();
+
+  const { data } = await supabase.auth.getUser();
+
+  const isBarber = verifyIsBarber(barberShopId);
+
+  if (!isBarber || !state) {
+    return;
+  }
+
+  const { error } = await supabase
+    .from("barber_shop")
+    .update({
+      state: state,
+    })
+    .eq("barber_shop_id", barberShopId)
+    .eq("barber_id", data.user?.id);
+
+  console.log(error);
+
+  return error;
+}
+
 export async function UpdateBarberShopStreetNumber(
   barberShopId: string | undefined,
   newStreetNumber: string | undefined,
