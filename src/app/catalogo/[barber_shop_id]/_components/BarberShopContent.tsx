@@ -252,7 +252,7 @@ export default function BarberShopContent({
               </div>
             </div>
             <aside className="flex flex-col items-center md:items-end w-full h-full max-sm:mt-8">
-              <div className="flex flex-col lg:flex-row max-sm:justify-center max-sm:items-center gap-4 max-sm:mt-4 h-full">
+              <div className="flex flex-col max-sm:justify-center max-sm:items-center gap-4 max-sm:mt-4 h-full">
                 <div className="flex flex-row justify-start items-center gap-4">
                   {!isBarber && !isBarberShopOwner && (
                     <button
@@ -273,7 +273,7 @@ export default function BarberShopContent({
                   )}
 
                   {isBarber && isBarberShopOwner && (
-                    <div className="flex flex-col items-center gap-4 w-full h-full">
+                    <div className="flex flex-row items-center gap-4 w-full h-full">
                       <button
                         className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px]  cursor-pointer w-full"
                         onClick={() => setShowBarberAppointmentsCard(true)}
