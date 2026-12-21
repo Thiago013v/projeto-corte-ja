@@ -9,7 +9,12 @@ import { createClient } from "@/lib/supabase/client";
 import barberShopType from "../_type/barberShopType";
 import { Suspense } from "react";
 import RatingBarberShopComponent from "./RatingBarberShopComponent";
-import { UpdateBarberShopName } from "@/lib/supabase/barberShop";
+import {
+  UpdateBarberShopName,
+  updateCity,
+  updateState,
+  updateStreetAddress,
+} from "@/lib/supabase/barberShop";
 import { UpdateBarberShopCnpj } from "@/lib/supabase/barberShop";
 import { UpdateBarberShopStreetNumber } from "@/lib/supabase/barberShop";
 import EditDescription from "./EditDescription";
@@ -28,6 +33,24 @@ import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 import CepType from "@/app/cadastro-barbearia/_type/type";
 import { AddressType } from "../_type/barberShopType";
 import { getNewAddress } from "@/lib/supabase/barberShop";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import type { StateType } from "../../../../lib/states/states";
+import {
+  SouthEast,
+  South,
+  CentralWest,
+  NorthEast,
+  North,
+} from "../../../../lib/states/states";
+import { Key } from "react";
 
 export default function BarberShopContent({
   isBarber,
@@ -73,6 +96,8 @@ export default function BarberShopContent({
   const refBarberShopCnpj = useRef<HTMLInputElement | null>(null);
   const refBarberShopCep = useRef<HTMLInputElement | null>(null);
   const refBarberShopStreetNumber = useRef<HTMLInputElement | null>(null);
+  const refBarberShopCity = useRef<HTMLInputElement | null>(null);
+  const refBarberShopStreetAddress = useRef<HTMLInputElement | null>(null);
   const [barberShopCnpj, setBarberShopCnpj] = useState<string | undefined>(
     barberShop?.cnpj,
   );
@@ -97,19 +122,35 @@ export default function BarberShopContent({
   const [description, setDescription] = useState<string | undefined>(
     barberShop?.description ?? "",
   );
-  const [state, setState] = useState<string | undefined>(
-    barberShop?.state ?? "",
-  );
-  const [city, setCity] = useState<string | undefined>(barberShop?.city ?? "");
-  const [streetAddres, setStreetAddress] = useState<string | undefined>(
-    barberShop?.street_address ?? "",
-  );
+
   const [banner, setBanner] = useState<string | undefined>(
     barberShop?.banner_url ?? "",
   );
   const [newAddress, setNewAddress] = useState<AddressType | null | undefined>(
     null,
   );
+  const [newStreetAddress, setNewStreetAddress] = useState<string | undefined>(
+    barberShop?.street_address ?? "",
+  );
+  const [newCity, setNewCity] = useState<string | undefined>(
+    barberShop?.city ?? "",
+  );
+  const [newState, setNewState] = useState<string | undefined>(
+    barberShop?.state ?? "",
+  );
+  const [errorCity, setErrorCity] = useState<{
+    isError: boolean;
+    message: string;
+  }>();
+  const [errorStreetAddress, setErrorStreetAddress] = useState<{
+    isError: boolean;
+    message: string;
+  }>();
+  const [errorState, setErrorState] = useState<{
+    isError: boolean;
+    message: string;
+  }>();
+  const [isEditState, setIsEditState] = useState<boolean>(false);
 
   return (
     <>
@@ -122,9 +163,9 @@ export default function BarberShopContent({
       <EditAddressCard
         barberShopId={barberShopId}
         address={newAddress}
-        setCity={setCity}
-        setState={setState}
-        setStreetAddress={setStreetAddress}
+        setCity={setNewCity}
+        setState={setNewState}
+        setStreetAddress={setNewStreetAddress}
       ></EditAddressCard>
       <BarberShopScheduleCard
         barberShopId={barberShopId}
@@ -484,9 +525,269 @@ export default function BarberShopContent({
                       <h2>CEP: {barberShop?.cep}</h2>
                     )}
                   </div>
-                  <h3>Estado: {state?.toUpperCase()}</h3>
-                  <h3>Cidade: {city}</h3>
-                  <h3>Rua: {streetAddres}</h3>
+                  {isBarber && isBarberShopOwner && isEditState ? (
+                    <div className="flex flex-row items-center gap-4">
+                      <h3>Estado:</h3>
+                      <Select
+                        placeholder="Selecione o estado"
+                        className="bg-surface"
+                        value={newState}
+                        onChange={async (e: Key | null) => {
+                          if (
+                            e?.toLocaleString().toLowerCase() ===
+                            barberShop?.state
+                          ) {
+                            setNewState(barberShop?.state);
+                            return;
+                          } else {
+                            setNewState(e?.toLocaleString().toLowerCase());
+                          }
+
+                          const error = await updateState(
+                            barberShopId,
+                            e?.toLocaleString().toLowerCase(),
+                          );
+
+                          if (error) {
+                            setErrorState({
+                              isError: true,
+                              message: "Ocorreu um erro, tente novamente",
+                            });
+
+                            return;
+                          }
+
+                          setIsSucess(true);
+                          setMessage("Estado atualizado");
+                          setShowToastCorteJa(true);
+                          setIsEditState(false);
+                        }}
+                      >
+                        <SelectTrigger>
+                          <SelectValue></SelectValue>
+                        </SelectTrigger>
+                        <SelectContent className="shadow-md bg-surface">
+                          <SelectGroup>
+                            <SelectLabel className="text-zinc-400 font-bold">
+                              Norte
+                            </SelectLabel>
+                            {North.map((currentState: StateType) => (
+                              <SelectItem
+                                key={currentState.value}
+                                id={currentState.value}
+                                className="hover:bg-hover-secondary"
+                              >
+                                {currentState.state}
+                              </SelectItem>
+                            ))}
+                          </SelectGroup>
+                          <SelectGroup>
+                            <SelectLabel className="text-zinc-400 font-bold">
+                              Nordeste
+                            </SelectLabel>
+                            {NorthEast.map((currentState: StateType) => (
+                              <SelectItem
+                                key={currentState.value}
+                                id={currentState.value}
+                                className="hover:bg-hover-secondary"
+                              >
+                                {currentState.state}
+                              </SelectItem>
+                            ))}
+                          </SelectGroup>
+                          <SelectGroup>
+                            <SelectLabel className="text-zinc-400 font-bold">
+                              Centro-Oeste
+                            </SelectLabel>
+                            {CentralWest.map((currentState: StateType) => (
+                              <SelectItem
+                                key={currentState.value}
+                                id={currentState.value}
+                                className="hover:bg-hover-secondary"
+                              >
+                                {currentState.state}
+                              </SelectItem>
+                            ))}
+                          </SelectGroup>
+                          <SelectGroup>
+                            <SelectLabel className="text-zinc-400 font-bold">
+                              Sudeste
+                            </SelectLabel>
+                            {SouthEast.map((currentState: StateType) => (
+                              <SelectItem
+                                key={currentState.value}
+                                id={currentState.value}
+                                className="hover:bg-hover-secondary"
+                              >
+                                {currentState.state}
+                              </SelectItem>
+                            ))}
+                          </SelectGroup>
+                          <SelectGroup>
+                            <SelectLabel className="text-zinc-400 font-bold">
+                              Sul
+                            </SelectLabel>
+                            {South.map((currentState: StateType) => (
+                              <SelectItem
+                                key={currentState.value}
+                                id={currentState.value}
+                                className="hover:bg-hover-secondary"
+                              >
+                                {currentState.state}
+                              </SelectItem>
+                            ))}
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
+                      {errorState?.isError && (
+                        <p className="text-red-500">{errorState.message}</p>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="flex flex-row items-center gap-3">
+                      <h3>Estado: {newState?.toUpperCase()}</h3>
+                      <button className="cursor-pointer">
+                        <FaEdit
+                          className="text-2xl"
+                          onClick={() => {
+                            setIsEditState(true);
+                          }}
+                        />
+                      </button>
+                    </div>
+                  )}
+                  {isBarber && isBarberShopOwner ? (
+                    <div className="flex flex-row items-center gap-4">
+                      <h3>Cidade:</h3>
+                      <input
+                        type="text"
+                        value={newCity}
+                        onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                          if (e.target.value.length >= 101) {
+                            setErrorCity({
+                              isError: true,
+                              message:
+                                "O nome da cidade pode conter, no máximo, 100 caracteres ",
+                            });
+
+                            return;
+                          }
+
+                          setNewCity(e.target.value);
+                          setErrorCity({ isError: false, message: "" });
+                        }}
+                        onBlur={async (e: ChangeEvent<HTMLInputElement>) => {
+                          if (!e.target.value) {
+                            setNewCity(barberShop?.city);
+
+                            return;
+                          }
+
+                          if (e.target.value === barberShop?.city) {
+                            return;
+                          }
+
+                          const error = await updateCity(barberShopId, newCity);
+
+                          if (error) {
+                            setErrorCity({
+                              isError: true,
+                              message: "Ocorreu um erro, tente novamente",
+                            });
+                            return;
+                          }
+
+                          setIsSucess(true);
+                          setMessage("Cidade atualizada");
+                          setShowToastCorteJa(true);
+                        }}
+                        ref={refBarberShopCity}
+                      />
+                      <button className="cursor-pointer">
+                        <FaEdit
+                          className="text-2xl"
+                          onClick={() => {
+                            refBarberShopCity.current?.focus();
+                          }}
+                        />
+                      </button>
+                      {errorCity?.isError && (
+                        <p className="text-red-500">{errorCity.message}</p>
+                      )}
+                    </div>
+                  ) : (
+                    <h3>Cidade: {newCity}</h3>
+                  )}
+                  {isBarber && isBarberShopOwner ? (
+                    <div className="flex flex-row items-center gap-4">
+                      <h3>Rua:</h3>
+                      <input
+                        type="text"
+                        value={newStreetAddress}
+                        onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                          if (e.target.value.length >= 101) {
+                            setErrorStreetAddress({
+                              isError: true,
+                              message:
+                                "O nome da rua pode conter, no máximo, 100 caracteres ",
+                            });
+
+                            return;
+                          }
+
+                          setNewStreetAddress(e.target.value);
+                          setErrorStreetAddress({
+                            isError: false,
+                            message: "",
+                          });
+                        }}
+                        onBlur={async (e: ChangeEvent<HTMLInputElement>) => {
+                          if (!e.target.value) {
+                            setNewStreetAddress(barberShop?.street_address);
+
+                            return;
+                          }
+
+                          if (e.target.value === barberShop?.street_address) {
+                            return;
+                          }
+
+                          const error = await updateStreetAddress(
+                            barberShopId,
+                            newStreetAddress,
+                          );
+
+                          if (error) {
+                            setErrorStreetAddress({
+                              isError: true,
+                              message: "Ocorreu um erro, tente novamente",
+                            });
+                            return;
+                          }
+
+                          setIsSucess(true);
+                          setMessage("Rua atualizada");
+                          setShowToastCorteJa(true);
+                        }}
+                        ref={refBarberShopStreetAddress}
+                      />
+                      <button className="cursor-pointer">
+                        <FaEdit
+                          className="text-2xl"
+                          onClick={() => {
+                            refBarberShopStreetAddress.current?.focus();
+                          }}
+                        />
+                      </button>
+                      {errorStreetAddress?.isError && (
+                        <p className="text-red-500">
+                          {errorStreetAddress.message}
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    <h3>Cidade: {newCity}</h3>
+                  )}
                   {isBarber && isBarberShopOwner ? (
                     <div className="flex flex-row items-center gap-4">
                       <h3>Número de Endereço:</h3>
