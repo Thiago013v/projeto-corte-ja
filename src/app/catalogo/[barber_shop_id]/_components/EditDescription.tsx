@@ -11,9 +11,11 @@ import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 
 export default function EditDescription({
   barberShopId,
+  originalDescription,
   setDescription,
 }: {
   barberShopId: string;
+  originalDescription: string;
   setDescription: (newDescription: string) => void;
 }) {
   const { showEditDescriptionCard, setShowEditDescriptionCard } =
@@ -66,7 +68,11 @@ export default function EditDescription({
           </div>
 
           <button
-            onClick={() => setShowEditDescriptionCard(false)}
+            onClick={() => {
+              setNewDescription(originalDescription);
+
+              setShowEditDescriptionCard(false);
+            }}
             className="cursor-pointer"
           >
             <IoIosClose className="text-4xl top-1 absolute right-1"></IoIosClose>
