@@ -25,6 +25,7 @@ import BarberAppointmentsCard from "./BarberAppointmentsCard";
 import useUserAppointmentContext from "@/app/_hooks/useUserAppointmentContext";
 import ToastCorteJa from "@/components/notification/ToastCorteJa";
 import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
+import CepType from "@/app/cadastro-barbearia/_type/type";
 
 export default function BarberShopContent({
   isBarber,
@@ -83,8 +84,10 @@ export default function BarberShopContent({
     isError: boolean;
     message: string;
   }>();
-  const [isErrorBarberShopCep, setIsErrorBarberShopCep] =
-    useState<boolean>(false);
+  const [errorBarberShopCep, setErrorBarberShopCep] = useState<{
+    isError: boolean;
+    message: string;
+  }>();
   const [errorBarberShopName, setErrorBarberShopName] = useState<{
     setShowIsError: boolean;
     message: string;
@@ -380,12 +383,7 @@ export default function BarberShopContent({
                   <h2 className="text-2xl">Endereço:</h2>
                   <div className="flex flex-row gap-2 mt-4">
                     {isBarber && isBarberShopOwner ? (
-                      <div className="flex flex-col">
-                        {isErrorBarberShopCep && (
-                          <span className="text-red-500 text-[0.8rem] ml-4">
-                            *O CEP deve conter 8 caracteres
-                          </span>
-                        )}
+                      <div className="flex flex-row">
                         <div className="flex flex-row justify-center items-center gap-4">
                           <h3>CEP:</h3>
                           <Input
@@ -403,24 +401,46 @@ export default function BarberShopContent({
                                 return;
                               }
 
-                              if (barberShopCep && barberShopCep.length === 9) {
-                                const supabase = createClient();
-                                const { data } = await supabase
-                                  .from("barber_shop")
-                                  .select("cep")
-                                  .eq("barber_shop_id", barberShopId);
-                                if (data && data.length > 0) {
-                                  if (data[0].cep === barberShopCep) {
-                                    setShowEditAddressCard(false);
-                                    return;
-                                  } else {
-                                    setShowEditAddressCard(true);
-                                  }
+                              if (barberShopCep) {
+                                const response = await fetch(
+                                  `https://viacep.com.br/ws/${barberShopCep.replace("-", "")}/json/`,
+                                );
+                                const dataCep: CepType = await response.json();
+
+                                if (dataCep.erro) {
+                                  setErrorBarberShopCep({
+                                    isError: true,
+                                    message: "CEP não encontrado",
+                                  });
+                                  return;
                                 }
-                                return;
-                              } else {
-                                setShowEditAddressCard(false);
-                                return;
+
+                                if (
+                                  barberShopCep &&
+                                  barberShopCep.length === 9
+                                ) {
+                                  const supabase = createClient();
+                                  const { data } = await supabase
+                                    .from("barber_shop")
+                                    .select("cep")
+                                    .eq("barber_shop_id", barberShopId);
+                                  if (data && data.length > 0) {
+                                    if (data[0].cep === e.target.value) {
+                                      setShowEditAddressCard(false);
+                                      return;
+                                    } else {
+                                      setErrorBarberShopCep({
+                                        isError: false,
+                                        message: "",
+                                      });
+                                      setShowEditAddressCard(true);
+                                    }
+                                  }
+                                  return;
+                                } else {
+                                  setShowEditAddressCard(false);
+                                  return;
+                                }
                               }
                             }}
                             ref={refBarberShopCep}
@@ -430,10 +450,18 @@ export default function BarberShopContent({
                               className="text-2xl"
                               onClick={() => {
                                 refBarberShopCep.current?.focus();
-                                setIsErrorBarberShopCep(false);
+                                setErrorBarberShopCep({
+                                  isError: false,
+                                  message: "",
+                                });
                               }}
                             />
                           </button>
+                          {errorBarberShopCep?.isError && (
+                            <span className="text-red-500 text-[0.8rem] ml-4">
+                              {errorBarberShopCep.message}
+                            </span>
+                          )}
                         </div>
                       </div>
                     ) : (
