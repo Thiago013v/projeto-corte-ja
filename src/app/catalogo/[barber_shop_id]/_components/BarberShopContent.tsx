@@ -392,10 +392,17 @@ export default function BarberShopContent({
                             className="w-20"
                             mask="cep"
                             value={barberShopCep}
-                            onChange={(e: ChangeEvent<HTMLInputElement>) =>
-                              setBarberShopCep(e.target.value)
-                            }
-                            onBlur={async () => {
+                            onChange={(e: ChangeEvent<HTMLInputElement>) => {
+                              setBarberShopCep(e.target.value);
+                            }}
+                            onBlur={async (
+                              e: ChangeEvent<HTMLInputElement>,
+                            ) => {
+                              if (e.target.value.length < 9) {
+                                setBarberShopCep(barberShop?.cep);
+                                return;
+                              }
+
                               if (barberShopCep && barberShopCep.length === 9) {
                                 const supabase = createClient();
                                 const { data } = await supabase
