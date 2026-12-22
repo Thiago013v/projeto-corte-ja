@@ -92,18 +92,35 @@ export async function cadasterBarberShop(
 
   const { data } = await supabase.auth.getUser();
 
-  const barberShopCadasterInfo = await supabase.from("barber_shop").insert({
-    barber_id: data.user?.id,
-    barber_shop_name: dataBarberShop.barberShopName,
-    cnpj: dataBarberShop.cnpj,
-    cep: dataBarberShop.cep,
-    state: dataBarberShop.state.toLowerCase(),
-    city: dataBarberShop.city,
-    street_number: dataBarberShop.numberAddress,
-    street_address: dataBarberShop.address,
-  });
+  const userInfo = await supabase
+    .from("users")
+    .select("full_name, cpf")
+    .eq("user_id", data?.user?.id);
 
-  return { barberId: data.user?.id, error: barberShopCadasterInfo.error };
+  if (userInfo.data && userInfo.data.length > 0) {
+    const isValidCnpj = await verifyIsValidCnpj(
+      dataBarberShop.cnpj,
+      userInfo.data[0].full_name,
+      userInfo.data[0].cpf,
+    );
+
+    if (isValidCnpj.isError) {
+      return;
+    }
+
+    const barberShopCadasterInfo = await supabase.from("barber_shop").insert({
+      barber_id: data.user?.id,
+      barber_shop_name: dataBarberShop.barberShopName,
+      cnpj: dataBarberShop.cnpj,
+      cep: dataBarberShop.cep,
+      state: dataBarberShop.state.toLowerCase(),
+      city: dataBarberShop.city,
+      street_number: dataBarberShop.numberAddress,
+      street_address: dataBarberShop.address,
+    });
+
+    return { barberId: data.user?.id, error: barberShopCadasterInfo.error };
+  }
 }
 
 export async function canUserReview(barberShopId: string) {
