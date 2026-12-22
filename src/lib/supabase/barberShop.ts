@@ -445,9 +445,11 @@ export async function UpdateBarberShopStreetNumber(
 
   const isBarber = verifyIsBarber(barberShopId);
 
-  if (!isBarber || !newStreetNumber) {
+  if (!isBarber) {
     return;
   }
+
+  console.log(newStreetNumber);
 
   const { error } = await supabase
     .from("barber_shop")
