@@ -75,63 +75,65 @@ export default function EditBannerBarberShop({
 
                 setIsSending(true);
 
-                const supabase = createClient();
-
-                const BannerExists = await supabase.storage
-                  .from("banners-barbershop")
-                  .exists(`${barberShopId}/banner-barbershop.png`);
-
                 if (e.target.files && e.target.files.length > 0) {
-                  if (BannerExists.data) {
-                    const error = await UpdateBannerBarberShop(
-                      e.target.files[0],
-                      barberShopId,
-                    );
+                  try {
+                    const supabase = createClient();
 
-                    if (error) {
+                    const BannerExists = await supabase.storage
+                      .from("banners-barbershop")
+                      .exists(`${barberShopId}/banner-barbershop.png`);
+
+                    if (BannerExists.error) {
+                      throw new Error();
+                    }
+
+                    if (BannerExists.data) {
+                      const error = await UpdateBannerBarberShop(
+                        e.target.files[0],
+                        barberShopId,
+                      );
+
+                      if (error) {
+                        throw new Error();
+                      }
+
+                      setIsSending(false);
+                      setIsSucess(true);
+                      setMessage("Banner atualizado");
+                      setShowToastCorteJa(true);
+                      setShowEditBannerBarberShop(false);
+                      return;
+                    } else {
+                      const error = await AddBannerBarberShop(
+                        e.target.files[0],
+                        barberShopId,
+                      );
+
+                      if (error) {
+                        return;
+                      }
+
+                      const newBanner = await supabase
+                        .from("barber_shop")
+                        .select("banner_url")
+                        .eq("barber_shop_id", barberShopId);
+
+                      if (newBanner.data && newBanner.data.length > 0) {
+                        setBanner(newBanner.data[0].banner_url);
+                      }
+
+                      setIsSending(false);
+                      setIsSucess(true);
+                      setMessage("Banner adicionado");
+                      setShowToastCorteJa(true);
+                      setShowEditBannerBarberShop(false);
                       return;
                     }
-
-                    const newBanner = await supabase
-                      .from("barber_shop")
-                      .select("banner_url")
-                      .eq("barber_shop_id", barberShopId);
-
-                    if (newBanner.data && newBanner.data.length > 0) {
-                      setBanner(newBanner.data[0].banner_url);
-                    }
-
-                    setIsSending(false);
-                    setIsSucess(true);
-                    setMessage("Banner atualizado");
+                  } catch {
+                    setIsError(true);
+                    setMessage("Ocorreu um erro, tente novamente");
                     setShowToastCorteJa(true);
-                    setShowEditBannerBarberShop(false);
-                    return;
-                  } else {
-                    const error = await AddBannerBarberShop(
-                      e.target.files[0],
-                      barberShopId,
-                    );
-
-                    if (error) {
-                      return;
-                    }
-
-                    const newBanner = await supabase
-                      .from("barber_shop")
-                      .select("banner_url")
-                      .eq("barber_shop_id", barberShopId);
-
-                    if (newBanner.data && newBanner.data.length > 0) {
-                      setBanner(newBanner.data[0].banner_url);
-                    }
-
                     setIsSending(false);
-                    setIsSucess(true);
-                    setMessage("Banner adicionado");
-                    setShowToastCorteJa(true);
-                    setShowEditBannerBarberShop(false);
-                    return;
                   }
                 }
               } else {
@@ -139,6 +141,7 @@ export default function EditBannerBarberShop({
                 setIsError(true);
                 setMessage("Ocorreu um erro, tente novamente.");
                 setShowToastCorteJa(true);
+                setIsSending(false);
               }
             }}
           />
