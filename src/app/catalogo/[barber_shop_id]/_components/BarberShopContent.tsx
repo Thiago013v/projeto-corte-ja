@@ -308,8 +308,11 @@ export default function BarberShopContent({
                 ></RatingBarberShopComponent>
               </div>
               <article className="flex flex-col gap-2 w-[80%] mt-4">
-                <h2 className="text-2xl">Descrição:</h2>
-                <p>{description}</p>
+                {!description && (
+                  <h2 className="text-2xl mb-2">Sem Descrição</h2>
+                )}
+                {description && <p className="text-2xl">Descrição:</p>}
+                {description && <p className="mb-2">{description}</p>}
                 {isBarber && isBarberShopOwner && (
                   <button
                     className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[174.667px]"
@@ -800,7 +803,6 @@ export default function BarberShopContent({
                     <div className="flex flex-row items-center gap-4">
                       <h3>Número de Endereço:</h3>
                       <input
-                        className="w-10"
                         type="text"
                         value={barberShopStreetNumber}
                         onChange={(e: ChangeEvent<HTMLInputElement>) => {
