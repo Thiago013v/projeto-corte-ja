@@ -121,11 +121,10 @@ export function useCadaster() {
         setIsSending(false);
 
         return;
-
-        setError({ messageError: "Ocorreu um erro, tente novamente" });
-        setIsSending(false);
       }
 
+      setError({ messageError: "Ocorreu um erro, tente novamente" });
+      setIsSending(false);
       return;
     }
 
