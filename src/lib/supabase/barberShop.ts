@@ -522,6 +522,16 @@ export async function DeleteTime(
 
   if (schedules.data && schedules.data.length > 0) {
     for (let i = 0; i < schedules.data.length; i++) {
+      const { error } = await supabase
+        .from("times")
+        .delete()
+        .eq("time_id", timeId)
+        .eq("barber_shop_id", barberShopId);
+
+      if (error) {
+        return;
+      }
+
       const date = new Date(schedules.data[i].scheduled_time);
 
       const dateFormated = date.toLocaleDateString("pt-BR");
@@ -535,12 +545,6 @@ export async function DeleteTime(
       });
     }
   }
-
-  await supabase
-    .from("times")
-    .delete()
-    .eq("time_id", timeId)
-    .eq("barber_shop_id", barberShopId);
 }
 
 export async function EditTime(
