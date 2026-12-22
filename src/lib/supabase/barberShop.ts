@@ -218,7 +218,7 @@ export async function UpdateBarberShopName(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !newName) {
     return;
@@ -241,7 +241,7 @@ export async function UpdateBarberShopDescription(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber) {
     return;
@@ -270,7 +270,7 @@ export async function UpdateBarberShopCnpj(
     .eq("user_id", data.user?.id);
 
   if (barberInfo.data && barberInfo.data.length > 0) {
-    const isBarber = verifyIsBarber(barberShopId);
+    const isBarber = await verifyIsBarber(barberShopId);
 
     if (!isBarber || !newCnpj) {
       return;
@@ -338,7 +338,7 @@ export async function UpdateBarberShopAddress(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !Address) {
     return;
@@ -366,7 +366,7 @@ export async function updateCity(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !newCity) {
     return;
@@ -391,7 +391,7 @@ export async function updateStreetAddress(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !newStreetAddress) {
     return;
@@ -416,7 +416,7 @@ export async function updateState(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !state) {
     return;
@@ -443,7 +443,7 @@ export async function UpdateBarberShopStreetNumber(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber) {
     return;
@@ -475,7 +475,7 @@ export async function AddNewTime(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !data.user?.id) {
     return;
@@ -509,7 +509,7 @@ export async function DeleteTime(
 ) {
   const supabase = await createClient();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !barberShopId || !timeId) {
     return;
@@ -552,7 +552,7 @@ export async function EditTime(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !timeId) {
     return;
@@ -659,7 +659,7 @@ export async function deleteAppointment(
     return;
   }
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber) {
     return;
@@ -687,7 +687,7 @@ export async function AddBannerBarberShop(
 ) {
   const supabase = await createClient();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber) {
     return;
@@ -706,7 +706,7 @@ export async function UpdateBannerBarberShop(
 ) {
   const supabase = await createClient();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber) {
     return;
