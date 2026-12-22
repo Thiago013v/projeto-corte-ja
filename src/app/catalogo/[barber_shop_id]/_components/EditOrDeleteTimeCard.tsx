@@ -129,7 +129,7 @@ export default function EditOrDeleteTimeCard({
             onClick={async () => {
               await EditTime(
                 InfoConfirmEditOrDeleteTimeCard.barberShopId,
-                InfoConfirmEditOrDeleteTimeCard.userId,
+                InfoConfirmEditOrDeleteTimeCard.timeId,
                 currentTime?.format("HH:mm"),
               );
 
