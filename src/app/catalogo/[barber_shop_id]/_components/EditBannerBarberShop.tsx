@@ -10,6 +10,8 @@ import { AddBannerBarberShop } from "@/lib/supabase/barberShop";
 import { UpdateBannerBarberShop } from "@/lib/supabase/barberShop";
 import { createClient } from "@/lib/supabase/client";
 import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
+import { useState } from "react";
+import { Spinner } from "@/components/ui/spinner";
 
 export default function EditBannerBarberShop({
   barberShopId,
@@ -22,12 +24,13 @@ export default function EditBannerBarberShop({
     useBarberShopContext();
   const { setIsSucess, setMessage, setShowToastCorteJa, setIsError } =
     useToastCorteJaContext();
+  const [isSending, setIsSending] = useState<boolean>(false);
 
   return (
     <AnimatePresence initial={false}>
       {showEditBannerBarberShop ? (
         <motion.div
-          className="flex flex-col items-center bg-surface rounded-lg max-sm:w-full w-[40%] shadow-lg p-4 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1000"
+          className="flex flex-col gap-3 items-center bg-surface rounded-lg max-sm:w-full w-[40%] shadow-lg p-4 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1000"
           initial={{ opacity: 0 }}
           exit={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -50,7 +53,11 @@ export default function EditBannerBarberShop({
             htmlFor="upload_image"
             className="w-40 bg-secondary hover:bg-hover-secondary h-40 rounded-full flex flex-rpw justify-center items-center m-auto cursor-pointer"
           >
-            <MdOutlineFileUpload className="text-6xl text-center" />
+            {isSending ? (
+              <Spinner className="w-20 h-20 text-center text-black" />
+            ) : (
+              <MdOutlineFileUpload className="text-6xl text-center" />
+            )}
           </label>
           <input
             id="upload_image"
@@ -65,6 +72,8 @@ export default function EditBannerBarberShop({
                   setMessage("A imagem pode conter, no máximo, 4,5MB");
                   return;
                 }
+
+                setIsSending(true);
 
                 const supabase = createClient();
 
@@ -92,6 +101,7 @@ export default function EditBannerBarberShop({
                       setBanner(newBanner.data[0].banner_url);
                     }
 
+                    setIsSending(false);
                     setIsSucess(true);
                     setMessage("Banner atualizado");
                     setShowToastCorteJa(true);
@@ -116,6 +126,7 @@ export default function EditBannerBarberShop({
                       setBanner(newBanner.data[0].banner_url);
                     }
 
+                    setIsSending(false);
                     setIsSucess(true);
                     setMessage("Banner adicionado");
                     setShowToastCorteJa(true);
@@ -124,6 +135,7 @@ export default function EditBannerBarberShop({
                   }
                 }
               } else {
+                setIsSending(false);
                 setIsError(true);
                 setMessage("Ocorreu um erro, tente novamente.");
                 setShowToastCorteJa(true);
