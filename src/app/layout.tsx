@@ -58,6 +58,7 @@ export default function RootLayout({
 
     supabase.auth.onAuthStateChange(async () => {
       const { data } = await supabase.auth.getUser();
+      setListMessages([]);
 
       if (!data || !data?.user) {
         setUser("notAutenticated");
