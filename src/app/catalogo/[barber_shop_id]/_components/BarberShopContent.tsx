@@ -395,7 +395,7 @@ export default function BarberShopContent({
             <aside className="flex flex-col items-center md:items-end w-full h-full max-sm:mt-8">
               <div className="flex flex-col max-sm:justify-center max-sm:items-center gap-4 max-sm:mt-4 h-full">
                 <div className="flex flex-row justify-start items-center gap-4">
-                  {!isBarber && !isBarberShopOwner && (
+                  {!isBarberShopOwner && (
                     <button
                       className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[137.633px]"
                       onClick={async () => {
