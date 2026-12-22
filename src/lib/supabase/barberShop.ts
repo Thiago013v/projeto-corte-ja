@@ -658,7 +658,7 @@ export async function getBarberAppointments(barberShopId: string) {
         const date = new Date(barberSchedules.data[i].scheduled_time);
 
         const dateFormated = date.toLocaleDateString("pt-BR");
-        const timeFormated = date.toLocaleDateString("pt-BR").slice(0, 5);
+        const timeFormated = date.toLocaleTimeString("pt-BR").slice(0, 5);
 
         listBarberAppointments.push({
           schedulingdId: barberSchedules.data[i].scheduling_id,
