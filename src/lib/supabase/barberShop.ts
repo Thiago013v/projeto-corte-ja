@@ -515,16 +515,24 @@ export async function AddNewTime(
     sunday: sunday,
   };
 
+  const listErrors: object[] = [];
+
   for (const [weekDay, isTrue] of Object.entries(weekDays)) {
     if (isTrue) {
-      await supabase.from("times").insert({
+      const { error } = await supabase.from("times").insert({
         barber_shop_id: barberShopId,
         barber_id: data.user?.id,
         time: newTime,
         availability_day: weekDay,
       });
+
+      if (error) {
+        listErrors.push({ availability_day: weekDay });
+      }
     }
   }
+
+  return listErrors;
 }
 
 export async function DeleteTime(
