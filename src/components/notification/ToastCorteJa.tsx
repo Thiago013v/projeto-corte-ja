@@ -8,11 +8,22 @@ import { FaCheckCircle } from "react-icons/fa";
 import { useEffect } from "react";
 
 export default function ToastCorteJa() {
-  const { showToastCorteJa, isError, isSucess, message, setShowToastCorteJa } =
-    useToastCorteJaContext();
+  const {
+    showToastCorteJa,
+    isError,
+    isSucess,
+    message,
+    setShowToastCorteJa,
+    setMessage,
+    setIsError,
+    setIsSucess,
+  } = useToastCorteJaContext();
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
+      setIsError(false);
+      setIsSucess(false);
+      setMessage("");
       setShowToastCorteJa(false);
     }, 4000);
 
