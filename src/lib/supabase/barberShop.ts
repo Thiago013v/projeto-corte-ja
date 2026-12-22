@@ -629,12 +629,14 @@ export async function ScheduleAppointment(
     return;
   }
 
-  await supabase.from("scheduling").insert({
+  const { error } = await supabase.from("scheduling").insert({
     user_id: data.user?.id,
     barber_shop_id: barberShopId,
     time_id: timeId,
     scheduled_time: appointment,
   });
+
+  return error;
 }
 
 export async function getBarberAppointments(barberShopId: string) {
