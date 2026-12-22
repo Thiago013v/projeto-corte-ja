@@ -36,6 +36,9 @@ export default async function BarberShopComponent() {
             barberShopInfo.data && barberShopInfo.data.length > 0 ? true : false
           }
           userId={user.data.user?.id}
+          barberShopId={
+            barberShopInfo.data && barberShopInfo?.data[0]?.barber_shop_id
+          }
         ></CardsCadasterBarberShop>
       </div>
     </main>

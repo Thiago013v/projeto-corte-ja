@@ -31,10 +31,12 @@ export default function CardsCadasterBarberShop({
   isBarber,
   hasBarbershop,
   userId,
+  barberShopId,
 }: {
   isBarber: boolean;
   hasBarbershop: boolean;
   userId: string | undefined;
+  barberShopId: string | undefined | null;
 }) {
   const {
     Controller,
@@ -73,7 +75,7 @@ export default function CardsCadasterBarberShop({
       setShowToastCorteJa(true);
       setIsError(true);
       setMessage("Você já tem uma barbearia cadastrada");
-      router.push(`/catalogo/${userId}`);
+      router.push(`/catalogo/${barberShopId}`);
     }
   }, [
     showToastCorteJa,
@@ -84,6 +86,7 @@ export default function CardsCadasterBarberShop({
     router,
     hasBarbershop,
     userId,
+    barberShopId,
   ]);
 
   return (
