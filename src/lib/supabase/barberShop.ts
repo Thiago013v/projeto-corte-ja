@@ -286,11 +286,18 @@ export async function UpdateBarberShopCnpj(
       return isValidCnpj;
     }
 
-    await supabase
+    const { error } = await supabase
       .from("barber_shop")
       .update({ cnpj: newCnpj })
       .eq("barber_shop_id", barberShopId)
       .eq("barber_id", data.user?.id);
+
+    if (error) {
+      return {
+        isError: true,
+        messageError: "Não foi possível atualizar o CNPJ, tente novamente",
+      };
+    }
   }
 }
 
