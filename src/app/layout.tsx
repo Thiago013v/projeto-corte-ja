@@ -143,7 +143,7 @@ export default function RootLayout({
               className="min-h-svh grid grid-cols-[1fr] 
           sm:grid-rows-[115.517px_1fr] md:grid-rows-[91.5167px_1fr]"
             >
-              <UserAppointmentCard></UserAppointmentCard>
+              {!isBarber && <UserAppointmentCard></UserAppointmentCard>}
 
               <header className="flex flex-col sm:flex-row justify-between items-center bg-surface pl-4 pr-4 pb-2 pt-2 shadow-md sticky top-0">
                 <Link href="/">
