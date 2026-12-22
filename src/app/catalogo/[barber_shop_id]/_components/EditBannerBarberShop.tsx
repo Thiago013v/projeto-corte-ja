@@ -101,6 +101,7 @@ export default function EditBannerBarberShop({
                       setIsSucess(true);
                       setMessage("Banner atualizado");
                       setShowToastCorteJa(true);
+                      setBanner(URL.createObjectURL(e.target.files[0]));
                       setShowEditBannerBarberShop(false);
                       return;
                     } else {
@@ -110,7 +111,7 @@ export default function EditBannerBarberShop({
                       );
 
                       if (error) {
-                        return;
+                        throw new Error();
                       }
 
                       const newBanner = await supabase
@@ -120,14 +121,13 @@ export default function EditBannerBarberShop({
 
                       if (newBanner.data && newBanner.data.length > 0) {
                         setBanner(newBanner.data[0].banner_url);
+                        setIsSending(false);
+                        setIsSucess(true);
+                        setMessage("Banner adicionado");
+                        setShowToastCorteJa(true);
+                        setShowEditBannerBarberShop(false);
+                        return;
                       }
-
-                      setIsSending(false);
-                      setIsSucess(true);
-                      setMessage("Banner adicionado");
-                      setShowToastCorteJa(true);
-                      setShowEditBannerBarberShop(false);
-                      return;
                     }
                   } catch {
                     setIsError(true);

@@ -203,7 +203,7 @@ export default function BarberShopContent({
           <section
             className={`w-full h-90 flex flex-col ${isBarber && isBarberShopOwner ? "justify-between" : "justify-end"}  items-end p-3 ${banner ? "bg-size-[100%_100%] bg-no-repeat bg-center" : "bg-zinc-400"}`}
             style={{
-              backgroundImage: `${banner && `url('${banner}')`}`,
+              backgroundImage: `url('${banner}')`,
             }}
           >
             {isBarber && isBarberShopOwner && (
