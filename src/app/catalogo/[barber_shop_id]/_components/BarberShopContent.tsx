@@ -797,7 +797,7 @@ export default function BarberShopContent({
                       )}
                     </div>
                   ) : (
-                    <h3>Cidade: {newCity}</h3>
+                    <h3>Rua: {newStreetAddress}</h3>
                   )}
                   {isBarber && isBarberShopOwner ? (
                     <div className="flex flex-row items-center gap-4">
