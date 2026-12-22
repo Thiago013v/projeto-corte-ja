@@ -40,6 +40,7 @@ export default function AvailableTimeSlotsCard({
 }) {
   const { setShowAppointmentSchedulingCard } = useBarberShopContext();
   const [listTimes, setListTimes] = useState<ListTimesType[]>();
+  const [isError, setIsError] = useState<boolean>(false);
 
   useEffect(() => {
     async function getNewListTimes() {
@@ -116,6 +117,11 @@ export default function AvailableTimeSlotsCard({
 
           setListTimes(appointmentTimeSlots);
         } else {
+          if (time.error) {
+            setIsError(true);
+            return;
+          }
+
           time.data.forEach(
             (currentTime: { time_id: string; time: string }) => {
               appointmentTimeSlots.push({
@@ -187,6 +193,10 @@ export default function AvailableTimeSlotsCard({
                   year={currentTime?.year}
                 ></MiniScheduleCard>
               ))
+            ) : isError ? (
+              <li className="text-2xl text-red-500">
+                Ocorreu um erro, tente novamente
+              </li>
             ) : (
               <li className="text-2xl">Nenhum Horário cadastrado nesse dia</li>
             )}
