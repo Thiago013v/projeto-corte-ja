@@ -84,6 +84,7 @@ export default function EditBannerBarberShop({
                       .exists(`${barberShopId}/banner-barbershop.png`);
 
                     if (BannerExists.error) {
+                      setIsSending(false);
                       throw new Error();
                     }
 
@@ -94,6 +95,7 @@ export default function EditBannerBarberShop({
                       );
 
                       if (error) {
+                        setIsSending(false);
                         throw new Error();
                       }
 
@@ -111,6 +113,7 @@ export default function EditBannerBarberShop({
                       );
 
                       if (error) {
+                        setIsSending(false);
                         throw new Error();
                       }
 
