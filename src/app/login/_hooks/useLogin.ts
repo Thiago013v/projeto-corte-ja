@@ -58,6 +58,9 @@ export default function useLogin() {
         setIsSending(false);
         return;
       }
+
+      setError({ messageError: "Ocorreu um erro, tente novamente" });
+      setIsSending(false);
     }
 
     setIsSending(false);
