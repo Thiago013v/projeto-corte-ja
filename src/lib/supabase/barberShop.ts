@@ -705,11 +705,15 @@ export async function deleteAppointment(
 
   const supabase = await createClient();
 
-  await supabase
+  const { error } = await supabase
     .from("scheduling")
     .delete()
     .eq("barber_shop_id", barberShopId)
     .eq("scheduling_id", schedulingdId);
+
+  if (error) {
+    return error;
+  }
 
   await supabase.from("notifications").insert({
     barber_shop_id: barberShopId,
