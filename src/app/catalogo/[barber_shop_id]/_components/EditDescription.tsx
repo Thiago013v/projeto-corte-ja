@@ -46,7 +46,7 @@ export default function EditDescription({
     <AnimatePresence initial={false}>
       {showEditDescriptionCard ? (
         <motion.div
-          className="flex flex-col items-center  bg-surface rounded-lg max-sm:w-full max-md:w-[60%] w-[40%] shadow-lg p-4 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1000 h-[40%]"
+          className="flex flex-col items-center  bg-surface rounded-lg max-sm:w-full max-md:w-[60%] w-[40%] shadow-lg p-4 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-1000 max-sm:h-[60%] h-[40%]"
           initial={{ opacity: 0 }}
           exit={{ opacity: 0 }}
           animate={{ opacity: 1 }}
