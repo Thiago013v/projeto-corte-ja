@@ -92,6 +92,7 @@ export default function RootLayout({
         .select("notification_id, message, is_read")
         .eq("user_id", data.user?.id);
 
+      console.log(notificationsList);
       if (notificationsList.data && notificationsList.data?.length > 0) {
         const newListMessages: NotificationsType[] = [];
 

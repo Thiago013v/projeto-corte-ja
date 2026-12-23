@@ -122,6 +122,8 @@ export default function useCadasterBarberShop() {
   const verifyCnpj = async (cnpj: string, userName: string, cpf: string) => {
     const objectVerifyCnpj = await verifyIsValidCnpj(cnpj, userName, cpf);
 
+    console.log(userName, cpf, cnpj);
+
     setErrorCnpj(objectVerifyCnpj);
   };
 
@@ -160,6 +162,8 @@ export default function useCadasterBarberShop() {
 
         return;
       }
+    } else {
+      console.log("entramos aqui");
     }
   };
 

@@ -100,11 +100,12 @@ export async function cadasterBarberShop(
   if (userInfo.data && userInfo.data.length > 0) {
     const isValidCnpj = await verifyIsValidCnpj(
       dataBarberShop.cnpj,
-      userInfo.data[0].full_name,
-      userInfo.data[0].cpf,
+      userInfo.data[0].full_name.toUpperCase(),
+      userInfo.data[0].cpf.replaceAll(".", "").replaceAll("-", ""),
     );
 
     if (isValidCnpj.isError) {
+      console.log(isValidCnpj.messageError);
       return;
     }
 
@@ -578,6 +579,7 @@ export async function EditTime(
   });
 
   if (error) {
+    console.log(error);
     return { isError: true, message: "Não foi possível editar o horário" };
   }
 }
@@ -622,6 +624,20 @@ export async function ScheduleAppointment(
     time_id: timeId,
     scheduled_time: appointment,
   });
+
+  const barberInfo = await supabase
+    .from("barber_shop")
+    .select("barber_id")
+    .eq("barber_shop_id", barberShopId);
+
+  if (barberInfo.data && barberInfo.data.length > 0) {
+    await supabase.from("notifications").insert({
+      user_id: barberInfo.data[0].barber_id,
+      barber_shop_id: barberShopId,
+      message: "Um cliente agendou um corte",
+      is_read: false,
+    });
+  }
 
   return error;
 }

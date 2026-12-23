@@ -152,8 +152,6 @@ export default function BarberShopContent({
   }>();
   const [isEditState, setIsEditState] = useState<boolean>(false);
 
-  console.log(banner);
-
   return (
     <>
       <ToastCorteJa />
