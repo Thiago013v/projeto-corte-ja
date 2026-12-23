@@ -128,9 +128,12 @@ export default function CatalogContent() {
               Nenhuma barbearia encontrada
             </li>
           ) : (
-            <li className="text-2xl text-red-500 font-bold">
-              Ocorreu um erro durante a busca por barbearias
-            </li>
+            listBarbersShop?.length === 0 &&
+            isError && (
+              <li className="text-2xl text-red-500 font-bold">
+                Ocorreu um erro durante a busca por barbearias
+              </li>
+            )
           )}
         </ul>
 

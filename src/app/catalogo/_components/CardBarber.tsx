@@ -23,7 +23,7 @@ export default function CardBarber({
           alt="teste"
           width={1000}
           height={100}
-          className="w-full h-30 mb-4"
+          className="w-full aspect-[2.2/1] object-cover"
         ></Image>
       ) : (
         <div className="w-full h-30 bg-zinc-400 mb-4"></div>
