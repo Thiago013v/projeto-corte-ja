@@ -14,7 +14,7 @@ export async function createUser(
     email: dataCadaster.email,
     password: dataCadaster.password,
     options: {
-      emailRedirectTo: "http://localhost:3000/catalogo",
+      emailRedirectTo: "https://projeto-corte-ja.vercel.app/catalogo",
       data: {
         full_name: dataCadaster.fullName,
         role: role,
