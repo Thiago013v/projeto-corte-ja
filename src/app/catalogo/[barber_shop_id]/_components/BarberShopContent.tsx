@@ -180,6 +180,7 @@ export default function BarberShopContent({
       <EditBannerBarberShop
         barberShopId={barberShopId}
         setBanner={setBanner}
+        banner={banner}
       ></EditBannerBarberShop>
       <BarberAppointmentsCard
         barberShopId={barberShopId}
@@ -201,9 +202,9 @@ export default function BarberShopContent({
           }`}
         >
           <section
-            className={`w-full h-90 flex flex-col ${isBarber && isBarberShopOwner ? "justify-between" : "justify-end"}  items-end p-3 ${banner ? "bg-size-[100%_100%] bg-no-repeat bg-center" : "bg-zinc-400"}`}
+            className={`w-full flex max-sm:flex-row flex-col ${isBarber && isBarberShopOwner ? "justify-between" : "justify-end"}  items-end p-3 ${banner ? "w-full h-48 sm:h-56 md:h-64 lg:aspect-4/1 lg:h-auto bg-cover bg-center bg-no-repeat" : "bg-zinc-400"}`}
             style={{
-              backgroundImage: `${banner && `url('${banner}')`}`,
+              backgroundImage: `url('${banner}')`,
             }}
           >
             {isBarber && isBarberShopOwner && (
@@ -226,7 +227,7 @@ export default function BarberShopContent({
               {isBarber && isBarberShopOwner ? (
                 <div className="flex flex-row items-center">
                   <input
-                    className="text-3xl max-md:w-full w-80"
+                    className="text-3xl w-73"
                     value={nameBarber}
                     onChange={(e: ChangeEvent<HTMLInputElement>) => {
                       if (e.target.value.length >= 45) {
@@ -395,7 +396,7 @@ export default function BarberShopContent({
             <aside className="flex flex-col items-center md:items-end w-full h-full max-sm:mt-8">
               <div className="flex flex-col max-sm:justify-center max-sm:items-center gap-4 max-sm:mt-4 h-full">
                 <div className="flex flex-row justify-start items-center gap-4">
-                  {!isBarber && !isBarberShopOwner && (
+                  {!isBarberShopOwner && (
                     <button
                       className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-[137.633px]"
                       onClick={async () => {
@@ -414,7 +415,7 @@ export default function BarberShopContent({
                   )}
 
                   {isBarber && isBarberShopOwner && (
-                    <div className="flex flex-row items-center gap-4 w-full h-full">
+                    <div className="flex max-sm:flex-col flex-row items-center gap-4 w-full h-full">
                       <button
                         className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px]  cursor-pointer w-full"
                         onClick={() => setShowBarberAppointmentsCard(true)}
@@ -436,7 +437,7 @@ export default function BarberShopContent({
                     </div>
                   )}
                 </div>
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col max-sm:justify-center max-sm:items-center gap-4">
                   <h2 className="text-2xl">Endereço:</h2>
                   <div className="flex flex-row gap-2 mt-4">
                     {isBarber && isBarberShopOwner ? (
@@ -673,6 +674,7 @@ export default function BarberShopContent({
                       <input
                         type="text"
                         value={newCity}
+                        className="w-30"
                         onChange={(e: ChangeEvent<HTMLInputElement>) => {
                           if (e.target.value.length >= 101) {
                             setErrorCity({
@@ -797,7 +799,7 @@ export default function BarberShopContent({
                       )}
                     </div>
                   ) : (
-                    <h3>Cidade: {newCity}</h3>
+                    <h3>Rua: {newStreetAddress}</h3>
                   )}
                   {isBarber && isBarberShopOwner ? (
                     <div className="flex flex-row items-center gap-4">
@@ -805,6 +807,7 @@ export default function BarberShopContent({
                       <input
                         type="text"
                         value={barberShopStreetNumber}
+                        className="w-20"
                         onChange={(e: ChangeEvent<HTMLInputElement>) => {
                           setBarberShopStreetNumber(e.target.value);
                         }}

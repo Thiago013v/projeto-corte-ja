@@ -25,6 +25,8 @@ export default function BarberAppointmentsCard({
       const appointmentsList: BarberAppointmentsType[] | undefined =
         await getBarberAppointments(barberShopId);
 
+      console.log(appointmentsList);
+
       setBarberAppointmentsList(appointmentsList);
     }
 

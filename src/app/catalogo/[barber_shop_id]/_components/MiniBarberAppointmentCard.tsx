@@ -2,6 +2,7 @@
 
 import { deleteAppointment } from "@/lib/supabase/barberShop";
 import { BarberAppointmentsType } from "./type/BarberAppointmentsType";
+import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 
 export default function MiniBarberAppointmentCard({
   schedulingdId,
@@ -24,6 +25,9 @@ export default function MiniBarberAppointmentCard({
     BarberAppointmentsList: BarberAppointmentsType[],
   ) => void;
 }) {
+  const { setIsError, setIsSucess, setMessage, setShowToastCorteJa } =
+    useToastCorteJaContext();
+
   return (
     <div className="flex flex-row justify-center items-center gap-3  p-2 border-secondary border-2 rounded-md">
       {customerName} agendou um corte para o dia {dateFormated} às{" "}
@@ -31,13 +35,26 @@ export default function MiniBarberAppointmentCard({
       <button
         className="bg-red-500 text-white p-1 cursor-pointer rounded-md hover:bg-red-700"
         onClick={async () => {
-          await deleteAppointment(
+          const error = await deleteAppointment(
             schedulingdId,
             barberShopId,
             customerId,
             dateFormated,
             timeFormated,
           );
+
+          if (error) {
+            setIsError(true);
+            setMessage(
+              "Não foi possível desmarcar o agendamento, tente novamente.",
+            );
+            setShowToastCorteJa(true);
+            return;
+          }
+
+          setIsSucess(true);
+          setMessage("Agendamento desmarcado");
+          setShowToastCorteJa(true);
 
           setBarberAppointmentsList(
             barberAppointmentsList.filter(

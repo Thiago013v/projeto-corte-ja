@@ -92,18 +92,36 @@ export async function cadasterBarberShop(
 
   const { data } = await supabase.auth.getUser();
 
-  const barberShopCadasterInfo = await supabase.from("barber_shop").insert({
-    barber_id: data.user?.id,
-    barber_shop_name: dataBarberShop.barberShopName,
-    cnpj: dataBarberShop.cnpj,
-    cep: dataBarberShop.cep,
-    state: dataBarberShop.state.toLowerCase(),
-    city: dataBarberShop.city,
-    street_number: dataBarberShop.numberAddress,
-    street_address: dataBarberShop.address,
-  });
+  const userInfo = await supabase
+    .from("users")
+    .select("full_name, cpf")
+    .eq("user_id", data?.user?.id);
 
-  return { barberId: data.user?.id, error: barberShopCadasterInfo.error };
+  if (userInfo.data && userInfo.data.length > 0) {
+    const isValidCnpj = await verifyIsValidCnpj(
+      dataBarberShop.cnpj,
+      userInfo.data[0].full_name.toUpperCase(),
+      userInfo.data[0].cpf.replaceAll(".", "").replaceAll("-", ""),
+    );
+
+    if (isValidCnpj.isError) {
+      console.log(isValidCnpj.messageError);
+      return;
+    }
+
+    const barberShopCadasterInfo = await supabase.from("barber_shop").insert({
+      barber_id: data.user?.id,
+      barber_shop_name: dataBarberShop.barberShopName,
+      cnpj: dataBarberShop.cnpj,
+      cep: dataBarberShop.cep,
+      state: dataBarberShop.state.toLowerCase(),
+      city: dataBarberShop.city,
+      street_number: dataBarberShop.numberAddress,
+      street_address: dataBarberShop.address,
+    });
+
+    return { barberId: data.user?.id, error: barberShopCadasterInfo.error };
+  }
 }
 
 export async function canUserReview(barberShopId: string) {
@@ -218,7 +236,7 @@ export async function UpdateBarberShopName(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !newName) {
     return;
@@ -241,7 +259,7 @@ export async function UpdateBarberShopDescription(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber) {
     return;
@@ -270,7 +288,7 @@ export async function UpdateBarberShopCnpj(
     .eq("user_id", data.user?.id);
 
   if (barberInfo.data && barberInfo.data.length > 0) {
-    const isBarber = verifyIsBarber(barberShopId);
+    const isBarber = await verifyIsBarber(barberShopId);
 
     if (!isBarber || !newCnpj) {
       return;
@@ -286,11 +304,18 @@ export async function UpdateBarberShopCnpj(
       return isValidCnpj;
     }
 
-    await supabase
+    const { error } = await supabase
       .from("barber_shop")
       .update({ cnpj: newCnpj })
       .eq("barber_shop_id", barberShopId)
       .eq("barber_id", data.user?.id);
+
+    if (error) {
+      return {
+        isError: true,
+        messageError: "Não foi possível atualizar o CNPJ, tente novamente",
+      };
+    }
   }
 }
 
@@ -338,7 +363,7 @@ export async function UpdateBarberShopAddress(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !Address) {
     return;
@@ -366,7 +391,7 @@ export async function updateCity(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !newCity) {
     return;
@@ -391,7 +416,7 @@ export async function updateStreetAddress(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !newStreetAddress) {
     return;
@@ -416,7 +441,7 @@ export async function updateState(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !state) {
     return;
@@ -443,7 +468,7 @@ export async function UpdateBarberShopStreetNumber(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber) {
     return;
@@ -475,7 +500,7 @@ export async function AddNewTime(
 
   const { data } = await supabase.auth.getUser();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !data.user?.id) {
     return;
@@ -491,16 +516,24 @@ export async function AddNewTime(
     sunday: sunday,
   };
 
+  const listErrors: object[] = [];
+
   for (const [weekDay, isTrue] of Object.entries(weekDays)) {
     if (isTrue) {
-      await supabase.from("times").insert({
+      const { error } = await supabase.from("times").insert({
         barber_shop_id: barberShopId,
         barber_id: data.user?.id,
         time: newTime,
         availability_day: weekDay,
       });
+
+      if (error) {
+        listErrors.push({ availability_day: weekDay });
+      }
     }
   }
+
+  return listErrors;
 }
 
 export async function DeleteTime(
@@ -509,38 +542,22 @@ export async function DeleteTime(
 ) {
   const supabase = await createClient();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !barberShopId || !timeId) {
     return;
   }
 
-  const schedules = await supabase
-    .from("scheduling")
-    .select("user_id, scheduled_time")
-    .eq("time_id", timeId);
+  const { error } = await supabase.rpc("cancelar_horario_barbearia", {
+    p_time_id: timeId,
+  });
 
-  if (schedules.data && schedules.data.length > 0) {
-    for (let i = 0; i < schedules.data.length; i++) {
-      const date = new Date(schedules.data[i].scheduled_time);
-
-      const dateFormated = date.toLocaleDateString("pt-BR");
-      const timeFormated = date.toLocaleTimeString("pt-BR").slice(0, 5);
-
-      await supabase.from("notifications").insert({
-        barber_shop_id: barberShopId,
-        user_id: schedules.data[i].user_id,
-        message: `Seu corte agendado para o dia ${dateFormated} às ${timeFormated} foi desmarcado`,
-        is_read: false,
-      });
-    }
+  if (error) {
+    return {
+      isError: true,
+      message: "Não foi possível excluir esse horário, tente novamente",
+    };
   }
-
-  await supabase
-    .from("times")
-    .delete()
-    .eq("time_id", timeId)
-    .eq("barber_shop_id", barberShopId);
 }
 
 export async function EditTime(
@@ -550,21 +567,21 @@ export async function EditTime(
 ) {
   const supabase = await createClient();
 
-  const { data } = await supabase.auth.getUser();
-
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !timeId) {
     return;
   }
-  await supabase
-    .from("times")
-    .update({
-      time: newTime,
-    })
-    .eq("barber_shop_id", barberShopId)
-    .eq("barber_id", data.user?.id)
-    .eq("time_id", timeId);
+
+  const { error } = await supabase.rpc("editar_horario_barbearia", {
+    p_time_id: timeId,
+    p_novo_horario: newTime,
+  });
+
+  if (error) {
+    console.log(error);
+    return { isError: true, message: "Não foi possível editar o horário" };
+  }
 }
 
 export async function ScheduleAppointment(
@@ -601,12 +618,28 @@ export async function ScheduleAppointment(
     return;
   }
 
-  await supabase.from("scheduling").insert({
+  const { error } = await supabase.from("scheduling").insert({
     user_id: data.user?.id,
     barber_shop_id: barberShopId,
     time_id: timeId,
     scheduled_time: appointment,
   });
+
+  const barberInfo = await supabase
+    .from("barber_shop")
+    .select("barber_id")
+    .eq("barber_shop_id", barberShopId);
+
+  if (barberInfo.data && barberInfo.data.length > 0) {
+    await supabase.from("notifications").insert({
+      user_id: barberInfo.data[0].barber_id,
+      barber_shop_id: barberShopId,
+      message: "Um cliente agendou um corte",
+      is_read: false,
+    });
+  }
+
+  return error;
 }
 
 export async function getBarberAppointments(barberShopId: string) {
@@ -630,7 +663,7 @@ export async function getBarberAppointments(barberShopId: string) {
         const date = new Date(barberSchedules.data[i].scheduled_time);
 
         const dateFormated = date.toLocaleDateString("pt-BR");
-        const timeFormated = date.toLocaleDateString("pt-BR").slice(0, 5);
+        const timeFormated = date.toLocaleTimeString("pt-BR").slice(0, 5);
 
         listBarberAppointments.push({
           schedulingdId: barberSchedules.data[i].scheduling_id,
@@ -659,7 +692,7 @@ export async function deleteAppointment(
     return;
   }
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber) {
     return;
@@ -667,11 +700,15 @@ export async function deleteAppointment(
 
   const supabase = await createClient();
 
-  await supabase
+  const { error } = await supabase
     .from("scheduling")
     .delete()
     .eq("barber_shop_id", barberShopId)
     .eq("scheduling_id", schedulingdId);
+
+  if (error) {
+    return error;
+  }
 
   await supabase.from("notifications").insert({
     barber_shop_id: barberShopId,
@@ -684,37 +721,35 @@ export async function deleteAppointment(
 export async function AddBannerBarberShop(
   bannerImage: File,
   barberShopId: string,
+  isBannerExists: boolean,
+  filePath?: string | undefined,
 ) {
   const supabase = await createClient();
 
-  const isBarber = verifyIsBarber(barberShopId);
+  const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber) {
     return;
   }
 
-  const { error } = await supabase.storage
-    .from("banners-barbershop")
-    .upload(`${barberShopId}/banner-barbershop.png`, bannerImage);
+  if (filePath && isBannerExists) {
+    const { error } = await supabase.storage
+      .from("banners-barbershop")
+      .upload(
+        `${barberShopId}/banner-barbershop.png${crypto.randomUUID()}`,
+        bannerImage,
+      );
 
-  return error;
-}
+    await supabase.storage.from("banners-barbershop").remove([`${filePath}`]);
+    return error;
+  } else {
+    const { error } = await supabase.storage
+      .from("banners-barbershop")
+      .upload(
+        `${barberShopId}/banner-barbershop${crypto.randomUUID()}.png`,
+        bannerImage,
+      );
 
-export async function UpdateBannerBarberShop(
-  bannerImage: File,
-  barberShopId: string,
-) {
-  const supabase = await createClient();
-
-  const isBarber = verifyIsBarber(barberShopId);
-
-  if (!isBarber) {
-    return;
+    return error;
   }
-
-  const { error } = await supabase.storage
-    .from("banners-barbershop")
-    .update(`${barberShopId}/banner-barbershop.png`, bannerImage);
-
-  return error;
 }

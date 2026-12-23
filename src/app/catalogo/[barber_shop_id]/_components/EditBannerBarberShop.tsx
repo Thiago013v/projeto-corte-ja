@@ -7,8 +7,6 @@ import { IoIosClose } from "react-icons/io";
 import { MdOutlineFileUpload } from "react-icons/md";
 import { ChangeEvent } from "react";
 import { AddBannerBarberShop } from "@/lib/supabase/barberShop";
-import { UpdateBannerBarberShop } from "@/lib/supabase/barberShop";
-import { createClient } from "@/lib/supabase/client";
 import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 import { useState } from "react";
 import { Spinner } from "@/components/ui/spinner";
@@ -16,9 +14,11 @@ import { Spinner } from "@/components/ui/spinner";
 export default function EditBannerBarberShop({
   barberShopId,
   setBanner,
+  banner,
 }: {
   barberShopId: string;
   setBanner: (newBanner: string) => void;
+  banner: string | undefined;
 }) {
   const { setShowEditBannerBarberShop, showEditBannerBarberShop } =
     useBarberShopContext();
@@ -77,23 +77,20 @@ export default function EditBannerBarberShop({
 
                 if (e.target.files && e.target.files.length > 0) {
                   try {
-                    const supabase = createClient();
+                    if (banner) {
+                      const filePath = banner.split(
+                        `/object/public/banners-barbershop/`,
+                      )[1];
 
-                    const BannerExists = await supabase.storage
-                      .from("banners-barbershop")
-                      .exists(`${barberShopId}/banner-barbershop.png`);
-
-                    if (BannerExists.error) {
-                      throw new Error();
-                    }
-
-                    if (BannerExists.data) {
-                      const error = await UpdateBannerBarberShop(
+                      const error = await AddBannerBarberShop(
                         e.target.files[0],
                         barberShopId,
+                        true,
+                        filePath,
                       );
 
                       if (error) {
+                        setIsSending(false);
                         throw new Error();
                       }
 
@@ -101,31 +98,26 @@ export default function EditBannerBarberShop({
                       setIsSucess(true);
                       setMessage("Banner atualizado");
                       setShowToastCorteJa(true);
+                      setBanner(URL.createObjectURL(e.target.files[0]));
                       setShowEditBannerBarberShop(false);
                       return;
                     } else {
                       const error = await AddBannerBarberShop(
                         e.target.files[0],
                         barberShopId,
+                        false,
                       );
 
                       if (error) {
-                        return;
-                      }
-
-                      const newBanner = await supabase
-                        .from("barber_shop")
-                        .select("banner_url")
-                        .eq("barber_shop_id", barberShopId);
-
-                      if (newBanner.data && newBanner.data.length > 0) {
-                        setBanner(newBanner.data[0].banner_url);
+                        setIsSending(false);
+                        throw new Error();
                       }
 
                       setIsSending(false);
                       setIsSucess(true);
                       setMessage("Banner adicionado");
                       setShowToastCorteJa(true);
+                      setBanner(URL.createObjectURL(e.target.files[0]));
                       setShowEditBannerBarberShop(false);
                       return;
                     }

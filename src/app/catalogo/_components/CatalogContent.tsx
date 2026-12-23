@@ -41,6 +41,7 @@ export default function CatalogContent() {
   const nameBarberShop = searchParams.get("filterNameBarberShop");
   const stateBarberShop = searchParams.get("filterStateBarberShop");
   const cityBarberShop = searchParams.get("filterCityBarberShop");
+  const [isError, setIsError] = useState<boolean>(false);
 
   useEffect(() => {
     async function getBarbersShopList() {
@@ -52,7 +53,12 @@ export default function CatalogContent() {
       ) {
         const barbersShop = await GetBarbersShop(0, 5);
 
-        setListBarbersShop(barbersShop);
+        if (barbersShop.error) {
+          setIsError(true);
+          return;
+        }
+
+        setListBarbersShop(barbersShop.data);
 
         return;
       } else {
@@ -64,7 +70,12 @@ export default function CatalogContent() {
           cityBarberShop,
         );
 
-        setListBarbersShop(barbersShop);
+        if (barbersShop.error) {
+          setIsError(true);
+          return;
+        }
+
+        setListBarbersShop(barbersShop.data);
 
         return;
       }
@@ -112,10 +123,17 @@ export default function CatalogContent() {
               ></CardBarber>
             </Link>
           ))}
-          {listBarbersShop?.length === 0 && (
+          {listBarbersShop?.length === 0 && !isError ? (
             <li className="text-2xl text-zinc-500 font-bold">
               Nenhuma barbearia encontrada
             </li>
+          ) : (
+            listBarbersShop?.length === 0 &&
+            isError && (
+              <li className="text-2xl text-red-500 font-bold">
+                Ocorreu um erro durante a busca por barbearias
+              </li>
+            )
           )}
         </ul>
 

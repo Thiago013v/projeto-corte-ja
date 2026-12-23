@@ -5,6 +5,7 @@ import { AnimatePresence } from "motion/react";
 import { DateScheduleType } from "./AppointmentSchedulingCard";
 import { ScheduleAppointment } from "@/lib/supabase/barberShop";
 import useBarberShopContext from "../_hooks/useBarberShopContext";
+import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 
 export default function ConfirmCutCard({
   showConfirmCutCard,
@@ -22,6 +23,8 @@ export default function ConfirmCutCard({
   setShowCalendarCard: (boolean: boolean) => void;
 }) {
   const { setShowAppointmentSchedulingCard } = useBarberShopContext();
+  const { setIsError, setIsSucess, setShowToastCorteJa, setMessage } =
+    useToastCorteJaContext();
 
   const month = dateSchedule?.month;
 
@@ -77,7 +80,7 @@ export default function ConfirmCutCard({
             <button
               className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-full font-bold"
               onClick={async () => {
-                ScheduleAppointment(
+                const error = await ScheduleAppointment(
                   barberShopId,
                   dateSchedule?.day,
                   dateSchedule?.month,
@@ -86,6 +89,16 @@ export default function ConfirmCutCard({
                   dateSchedule?.timeId,
                 );
 
+                if (error) {
+                  setIsError(true);
+                  setMessage("Não foi possível confirmar o agendamento");
+                  setShowToastCorteJa(true);
+                  return;
+                }
+
+                setIsSucess(true);
+                setMessage("Agendamento confirmado com sucesso");
+                setShowToastCorteJa(true);
                 setShowConfirmCutCard(false);
                 setShowAvailableSlotsCard(false);
                 setShowAppointmentSchedulingCard(false);

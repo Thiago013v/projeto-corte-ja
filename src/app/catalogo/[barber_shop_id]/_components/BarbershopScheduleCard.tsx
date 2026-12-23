@@ -10,6 +10,7 @@ import { Dayjs } from "dayjs";
 import { useState } from "react";
 import { IoIosClose } from "react-icons/io";
 import { AddNewTime } from "@/lib/supabase/barberShop";
+import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 
 export default function BarberShopScheduleCard({
   barberShopId,
@@ -18,6 +19,8 @@ export default function BarberShopScheduleCard({
 }) {
   const { showBarberShopScheduleCard, setShowBarberShopScheduleCard } =
     useBarberShopContext();
+  const { setIsError, setIsSucess, setMessage, setShowToastCorteJa } =
+    useToastCorteJaContext();
   const [newTime, setNewTime] = useState<Dayjs | null>(null);
   const [monday, setMonday] = useState<boolean>(false);
   const [tuesday, setTuesday] = useState<boolean>(false);
@@ -117,7 +120,7 @@ export default function BarberShopScheduleCard({
           <button
             className="p-2 bg-secondary hover:bg-hover-secondary rounded-lg text-surface mt-4 w-[50%] font-bold cursor-pointer"
             onClick={async () => {
-              await AddNewTime(
+              const error = await AddNewTime(
                 barberShopId,
                 newTime?.format("HH:mm"),
                 monday,
@@ -129,6 +132,18 @@ export default function BarberShopScheduleCard({
                 sunday,
               );
 
+              if (error && error.length > 0) {
+                setIsError(true);
+                setMessage(
+                  "Houve um erro durante o cadastro de horários, verifique os horários não adicionados e tente novamente",
+                );
+                setShowToastCorteJa(true);
+                return;
+              }
+
+              setIsSucess(true);
+              setMessage("Todos os horários foram cadastrados.");
+              setShowToastCorteJa(true);
               setShowBarberShopScheduleCard(false);
               setMonday(false);
               setTuesday(false);

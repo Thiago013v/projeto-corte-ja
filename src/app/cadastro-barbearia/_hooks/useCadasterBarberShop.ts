@@ -122,6 +122,8 @@ export default function useCadasterBarberShop() {
   const verifyCnpj = async (cnpj: string, userName: string, cpf: string) => {
     const objectVerifyCnpj = await verifyIsValidCnpj(cnpj, userName, cpf);
 
+    console.log(userName, cpf, cnpj);
+
     setErrorCnpj(objectVerifyCnpj);
   };
 
@@ -135,30 +137,33 @@ export default function useCadasterBarberShop() {
     setIsSending(true);
     const cadasterBarberShopInfo = await cadasterBarberShop(dataCadaster);
 
-    if (cadasterBarberShopInfo.error) {
-      setError({ messageError: "Não foi possível cadastrar a barbearia." });
-      setIsSending(false);
+    if (cadasterBarberShopInfo) {
+      if (cadasterBarberShopInfo.error) {
+        setError({ messageError: "Não foi possível cadastrar a barbearia." });
+        setIsSending(false);
+        return;
+      }
 
-      return;
-    }
+      const { data } = await supabase
+        .from("barber_shop")
+        .select("barber_shop_id")
+        .eq("barber_id", cadasterBarberShopInfo.barberId);
 
-    const { data } = await supabase
-      .from("barber_shop")
-      .select("barber_shop_id")
-      .eq("barber_id", cadasterBarberShopInfo.barberId);
+      if (data && data.length > 0) {
+        setShowToastCorteJa(true);
+        setIsSucess(true);
+        setMessage("Sua barbearia foi cadastrada com sucesso.");
 
-    if (data && data.length > 0) {
-      setShowToastCorteJa(true);
-      setIsSucess(true);
-      setMessage("Sua barbearia foi cadastrada com sucesso.");
+        setIsSending(false);
+        router.push(`/catalogo/${data[0].barber_shop_id}`);
+      } else {
+        setError({ messageError: "Não foi possível cadastrar a barbearia." });
+        setIsSending(false);
 
-      setIsSending(false);
-      router.push(`/catalogo/${data[0].barber_shop_id}`);
+        return;
+      }
     } else {
-      setError({ messageError: "Não foi possível cadastrar a barbearia." });
-      setIsSending(false);
-
-      return;
+      console.log("entramos aqui");
     }
   };
 

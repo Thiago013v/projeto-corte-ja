@@ -12,7 +12,7 @@ export default async function GetBarbersShop(
   if (!filterStateBarberShop) {
     const supabase = await createClient();
 
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("barber_shop")
       .select(
         "barber_shop_id, barber_shop_name, state, city, rating, banner_url",
@@ -27,11 +27,14 @@ export default async function GetBarbersShop(
       )
       .range(from, to);
 
-    return data;
+    return {
+      data: data,
+      error: error,
+    };
   } else {
     const supabase = await createClient();
 
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("barber_shop")
       .select(
         "barber_shop_id, barber_shop_name, state, city, rating, banner_url",
@@ -47,6 +50,9 @@ export default async function GetBarbersShop(
       .eq("state", filterStateBarberShop)
       .range(from, to);
 
-    return data;
+    return {
+      data: data,
+      error: error,
+    };
   }
 }
