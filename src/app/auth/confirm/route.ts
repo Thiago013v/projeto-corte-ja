@@ -6,7 +6,6 @@ export async function GET(request: NextRequest) {
 
   const tokenHash = searchParams.get("token_hash") ?? "";
   const type = searchParams.get("type") ?? "";
-  const next = searchParams.get("next") ?? "/";
 
   const supabase = await createClient();
 
@@ -17,13 +16,9 @@ export async function GET(request: NextRequest) {
     });
 
     if (!error) {
-      const redirectUrl = new URL(next, request.url);
-
-      if (redirectUrl.origin === request.nextUrl.origin) {
-        return NextResponse.redirect(redirectUrl);
-      }
+      return NextResponse.redirect(new URL("/", request.url));
     }
   }
 
-  return NextResponse.redirect(new URL(next, request.url));
+  return NextResponse.redirect(new URL("/catalogo", request.url));
 }
