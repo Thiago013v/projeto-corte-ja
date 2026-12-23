@@ -152,6 +152,8 @@ export default function BarberShopContent({
   }>();
   const [isEditState, setIsEditState] = useState<boolean>(false);
 
+  console.log(banner);
+
   return (
     <>
       <ToastCorteJa />
@@ -180,6 +182,7 @@ export default function BarberShopContent({
       <EditBannerBarberShop
         barberShopId={barberShopId}
         setBanner={setBanner}
+        banner={banner}
       ></EditBannerBarberShop>
       <BarberAppointmentsCard
         barberShopId={barberShopId}

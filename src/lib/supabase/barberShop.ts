@@ -705,6 +705,8 @@ export async function deleteAppointment(
 export async function AddBannerBarberShop(
   bannerImage: File,
   barberShopId: string,
+  isBannerExists: boolean,
+  filePath?: string | undefined,
 ) {
   const supabase = await createClient();
 
@@ -714,28 +716,24 @@ export async function AddBannerBarberShop(
     return;
   }
 
-  const { error } = await supabase.storage
-    .from("banners-barbershop")
-    .upload(`${barberShopId}/banner-barbershop.png`, bannerImage);
+  if (filePath && isBannerExists) {
+    const { error } = await supabase.storage
+      .from("banners-barbershop")
+      .upload(
+        `${barberShopId}/banner-barbershop.png${crypto.randomUUID()}`,
+        bannerImage,
+      );
 
-  return error;
-}
+    await supabase.storage.from("banners-barbershop").remove([`${filePath}`]);
+    return error;
+  } else {
+    const { error } = await supabase.storage
+      .from("banners-barbershop")
+      .upload(
+        `${barberShopId}/banner-barbershop${crypto.randomUUID()}.png`,
+        bannerImage,
+      );
 
-export async function UpdateBannerBarberShop(
-  bannerImage: File,
-  barberShopId: string,
-) {
-  const supabase = await createClient();
-
-  const isBarber = await verifyIsBarber(barberShopId);
-
-  if (!isBarber) {
-    return;
+    return error;
   }
-
-  const { error } = await supabase.storage
-    .from("banners-barbershop")
-    .update(`${barberShopId}/banner-barbershop.png`, bannerImage);
-
-  return error;
 }
