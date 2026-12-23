@@ -83,12 +83,7 @@ export default function EditBannerBarberShop({
                       .from("banners-barbershop")
                       .exists(`${barberShopId}/banner-barbershop.png`);
 
-                    if (BannerExists.error) {
-                      setIsSending(false);
-                      throw new Error();
-                    }
-
-                    if (BannerExists.data) {
+                    if (!BannerExists.error) {
                       const error = await UpdateBannerBarberShop(
                         e.target.files[0],
                         barberShopId,
@@ -117,20 +112,13 @@ export default function EditBannerBarberShop({
                         throw new Error();
                       }
 
-                      const newBanner = await supabase
-                        .from("barber_shop")
-                        .select("banner_url")
-                        .eq("barber_shop_id", barberShopId);
-
-                      if (newBanner.data && newBanner.data.length > 0) {
-                        setBanner(newBanner.data[0].banner_url);
-                        setIsSending(false);
-                        setIsSucess(true);
-                        setMessage("Banner adicionado");
-                        setShowToastCorteJa(true);
-                        setShowEditBannerBarberShop(false);
-                        return;
-                      }
+                      setIsSending(false);
+                      setIsSucess(true);
+                      setMessage("Banner adicionado");
+                      setShowToastCorteJa(true);
+                      setBanner(URL.createObjectURL(e.target.files[0]));
+                      setShowEditBannerBarberShop(false);
+                      return;
                     }
                   } catch {
                     setIsError(true);
