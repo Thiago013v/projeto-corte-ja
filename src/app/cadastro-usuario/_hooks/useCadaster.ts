@@ -74,24 +74,32 @@ export function useCadaster() {
           isError: true,
           messageError: "CPF inválido.",
         });
-        return;
+        return false;
       } else {
         setErrorCpf({
           isError: false,
           messageError: "",
         });
-        return;
+        return true;
       }
     } catch {
       setErrorCpf({
         isError: true,
         messageError: "Erro ao consultar o CPF. Tente novamente.",
       });
+
+      return false;
     }
   };
 
   const onSubmit = async (dataCadaster: typeData) => {
-    if (errorCpf?.isError) {
+    const isVerifyCpf = await verifyCpf(dataCadaster.cpf);
+
+    if (!isVerifyCpf) {
+      setErrorCpf({
+        isError: true,
+        messageError: "CPF inválido.",
+      });
       return;
     }
 

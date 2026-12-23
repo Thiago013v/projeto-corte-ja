@@ -27,11 +27,9 @@ export async function readNotification(notificationId: string | undefined) {
 
   const { data } = await supabase.auth.getUser();
 
-  const { error } = await supabase
+  await supabase
     .from("notifications")
     .update({ is_read: true })
     .eq("notification_id", notificationId)
     .eq("user_id", data.user?.id);
-
-  console.log(error);
 }

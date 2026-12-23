@@ -13,14 +13,22 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { IoIosClose } from "react-icons/io";
 import { createClient } from "@/lib/supabase/client";
 import { EditTime } from "@/lib/supabase/barberShop";
+import useToastCorteJaContext from "@/app/_hooks/useToastCorteJaContext";
 
 export default function EditOrDeleteTimeCard({
   setShowEditOrDeleteTimeCard,
+  setShowDayTimeSlotsCard,
+  setShowWeekDaysCard,
 }: {
   setShowEditOrDeleteTimeCard: (boolean: boolean) => void;
+  setShowDayTimeSlotsCard: (boolean: boolean) => void;
+  setShowWeekDaysCard: (boolean: boolean) => void;
 }) {
-  const { InfoConfirmEditOrDeleteTimeCard } = useBarberShopContext();
+  const { InfoConfirmEditOrDeleteTimeCard, setShowEditScheduleCard } =
+    useBarberShopContext();
   const [currentTime, setCurrentTime] = useState<Dayjs | null>(null);
+  const { setIsError, setMessage, setShowToastCorteJa, setIsSucess } =
+    useToastCorteJaContext();
 
   useEffect(() => {
     if (InfoConfirmEditOrDeleteTimeCard?.editOrDelete === "edit") {
@@ -79,12 +87,26 @@ export default function EditOrDeleteTimeCard({
             <button
               className="bg-secondary p-2 pl-4 pr-4 rounded-md text-surface hover:bg-hover-secondary text-[15px] sm:text-[1.1rem] cursor-pointer w-full font-bold"
               onClick={async () => {
-                await DeleteTime(
+                const error = await DeleteTime(
                   InfoConfirmEditOrDeleteTimeCard.barberShopId,
                   InfoConfirmEditOrDeleteTimeCard.timeId,
                 );
 
+                if (error?.isError) {
+                  setIsError(true);
+                  setMessage(error.message);
+                  setShowToastCorteJa(true);
+                  return;
+                }
+
+                setIsSucess(true);
+                setShowToastCorteJa(true);
+                setMessage("Horário excluído");
                 setShowEditOrDeleteTimeCard(false);
+                setShowDayTimeSlotsCard(false);
+                setShowEditScheduleCard(false);
+                setShowToastCorteJa(true);
+                setShowWeekDaysCard(true);
                 return;
               }}
             >
@@ -127,13 +149,27 @@ export default function EditOrDeleteTimeCard({
           <button
             className="p-2 bg-secondary hover:bg-hover-secondary rounded-lg text-surface mt-4 w-[50%] font-bold cursor-pointer"
             onClick={async () => {
-              await EditTime(
+              const error = await EditTime(
                 InfoConfirmEditOrDeleteTimeCard.barberShopId,
                 InfoConfirmEditOrDeleteTimeCard.timeId,
-                currentTime?.format("HH:mm"),
+                currentTime?.format("HH:mm:ss"),
               );
 
+              if (error?.isError) {
+                setIsError(true);
+                setShowToastCorteJa(true);
+                setMessage(error.message);
+                return;
+              }
+
+              setIsSucess(true);
+              setShowToastCorteJa(true);
+              setMessage("Horário editado");
               setShowEditOrDeleteTimeCard(false);
+              setShowDayTimeSlotsCard(false);
+              setShowEditScheduleCard(false);
+              setShowToastCorteJa(true);
+              setShowWeekDaysCard(true);
             }}
           >
             Adicionar novo horário

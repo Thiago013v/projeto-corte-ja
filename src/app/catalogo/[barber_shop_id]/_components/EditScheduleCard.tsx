@@ -54,7 +54,9 @@ export default function EditScheduleCard({
 
           {showEditOrDeleteTimeCard && (
             <EditOrDeleteTimeCard
+              setShowDayTimeSlotsCard={setShowDayTimeSlotsCard}
               setShowEditOrDeleteTimeCard={setShowEditOrDeleteTimeCard}
+              setShowWeekDaysCard={setShowWeekDaysCard}
             ></EditOrDeleteTimeCard>
           )}
         </motion.div>

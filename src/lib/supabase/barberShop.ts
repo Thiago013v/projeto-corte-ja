@@ -547,35 +547,15 @@ export async function DeleteTime(
     return;
   }
 
-  const schedules = await supabase
-    .from("scheduling")
-    .select("user_id, scheduled_time")
-    .eq("time_id", timeId);
+  const { error } = await supabase.rpc("cancelar_horario_barbearia", {
+    p_time_id: timeId,
+  });
 
-  if (schedules.data && schedules.data.length > 0) {
-    for (let i = 0; i < schedules.data.length; i++) {
-      const { error } = await supabase
-        .from("times")
-        .delete()
-        .eq("time_id", timeId)
-        .eq("barber_shop_id", barberShopId);
-
-      if (error) {
-        return;
-      }
-
-      const date = new Date(schedules.data[i].scheduled_time);
-
-      const dateFormated = date.toLocaleDateString("pt-BR");
-      const timeFormated = date.toLocaleTimeString("pt-BR").slice(0, 5);
-
-      await supabase.from("notifications").insert({
-        barber_shop_id: barberShopId,
-        user_id: schedules.data[i].user_id,
-        message: `Seu corte agendado para o dia ${dateFormated} às ${timeFormated} foi desmarcado`,
-        is_read: false,
-      });
-    }
+  if (error) {
+    return {
+      isError: true,
+      message: "Não foi possível excluir esse horário, tente novamente",
+    };
   }
 }
 
@@ -586,21 +566,20 @@ export async function EditTime(
 ) {
   const supabase = await createClient();
 
-  const { data } = await supabase.auth.getUser();
-
   const isBarber = await verifyIsBarber(barberShopId);
 
   if (!isBarber || !timeId) {
     return;
   }
-  await supabase
-    .from("times")
-    .update({
-      time: newTime,
-    })
-    .eq("barber_shop_id", barberShopId)
-    .eq("barber_id", data.user?.id)
-    .eq("time_id", timeId);
+
+  const { error } = await supabase.rpc("editar_horario_barbearia", {
+    p_time_id: timeId,
+    p_novo_horario: newTime,
+  });
+
+  if (error) {
+    return { isError: true, message: "Não foi possível editar o horário" };
+  }
 }
 
 export async function ScheduleAppointment(
