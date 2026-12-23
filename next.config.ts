@@ -13,6 +13,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "50mb",
+    },
+  },
+  images: {
+    remotePatterns: [
+      new URL("https://azqbwvtxxfcvtjlpalbf.supabase.co/storage/v1/object/**"),
+    ],
+  },
 };
 
 export default nextConfig;
