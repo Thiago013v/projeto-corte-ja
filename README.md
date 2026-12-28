@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<h1 align="center" style="font-weight: bold;">CorteJá</h1>
 
-## Getting Started
+<h2 id="about">📌 About</h2>
 
-First, run the development server:
+O CorteJá é uma plataforma que ajuda barbeiros a aumentar a visibilidade de suas barbearias, facilitando também a busca por estabelecimentos próximos por parte dos clientes.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+<h2 id="technologies">🛠️ Technologies</h2>
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Tecnologia                                                                                                                                | Responsabilidade                                                                                       |
+| :---------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------- |
+| ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)                  | Garantir maior segurança na tipagem dos dados e identificar possíveis erros durante o desenvolvimento. |
+| ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)                             | Facilitar e agilizar o desenvolvimento da interface por meio de componentes reutilizáveis.             |
+| ![Next JS](https://img.shields.io/badge/Next-%23000.svg?style=for-the-badge&logo=next.js&logoColor=white)                                 | Melhorar o SEO da aplicação e facilitar a execução de tarefas no servidor.                             |
+| ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)              | Tornar a estilização das páginas mais prática e ágil.                                                  |
+| ![React Hook Form](https://img.shields.io/badge/React%20Hook%20Form-%23EC5990.svg?style=for-the-badge&logo=reacthookform&logoColor=white) | Gerenciar os formulários e auxiliar na validação dos dados no front-end.                               |
+| ![Supabase](https://img.shields.io/badge/Supabase-%233ECF8E.svg?style=for-the-badge&logo=supabase&logoColor=white)                        | Gerenciar o banco de dados, a autenticação e os demais serviços utilizados pela aplicação.             |
+| ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)                              | Hospedar e disponibilizar a aplicação na internet por meio do deploy.                                  |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+<h2 id="features">📝 Features</h2>
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Clientes
 
-## Learn More
+- Busca por barbearias
+- Agendamento
+- Cancelamento de horários
+- Avaliação de barbearias
 
-To learn more about Next.js, take a look at the following resources:
+### Barbeiros
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Cadastro de barbearia
+- Adição de novos horários
+- Edição de novos horários
+- Remover horários
+- Desmarcar horários
+- Editar informações da barbearia
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+<h2 id="screenshots">📸 Screenshots</h2>
 
-## Deploy on Vercel
+<p align="center">
+  <img src="./docs/images/landing-page.png">
+</p>
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+<p align="center">
+  <img src="./docs/images/tela-cadastro.png">
+</p>
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<p align="center">
+  <img src="./docs/images/tela-login.png">
+</p>
+
+<p align="center">
+  <img src="./docs/images/tela-catalogo.png">
+</p>
+
+<h2 id="getting-started">🚀 Getting started</h2>
+
+Para utilizar o CorteJá, basta acessar a aplicação através do link abaixo:
+
+🔗 [projeto-corte-ja.vercel.app](https://projeto-corte-ja.vercel.app/)
