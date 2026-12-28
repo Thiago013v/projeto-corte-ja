@@ -1,6 +1,6 @@
 <h1 align="center" style="font-weight: bold;">CorteJá</h1>
 
-<p align="center">[🇺🇸 English](./README.md) | 🇧🇷 Português</p>
+<p align="center"><a href="./README.md">🇺🇸 English</a> | 🇧🇷 Português</p>
 
 <h2 id="about">📌 Sobre</h2>
 
