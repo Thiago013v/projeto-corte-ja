@@ -1,40 +1,42 @@
 <h1 align="center" style="font-weight: bold;">CorteJá</h1>
 
+<p align="center">🇺🇸 English | [🇧🇷 Português](./README-pt-br.md)</p>
+
 <h2 id="about">📌 About</h2>
 
-O CorteJá é uma plataforma que ajuda barbeiros a aumentar a visibilidade de suas barbearias, facilitando também a busca por estabelecimentos próximos por parte dos clientes.
+CorteJá is a platform that helps barbers increase the visibility of their barbershops while making it easier for customers to find nearby establishments.
 
 <h2 id="technologies">🛠️ Technologies</h2>
 
-| Tecnologia                                                                                                                                | Responsabilidade                                                                                       |
-| :---------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------- |
-| ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)                  | Garantir maior segurança na tipagem dos dados e identificar possíveis erros durante o desenvolvimento. |
-| ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)                             | Facilitar e agilizar o desenvolvimento da interface por meio de componentes reutilizáveis.             |
-| ![Next JS](https://img.shields.io/badge/Next-%23000.svg?style=for-the-badge&logo=next.js&logoColor=white)                                 | Melhorar o SEO da aplicação e facilitar a execução de tarefas no servidor.                             |
-| ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)              | Tornar a estilização das páginas mais prática e ágil.                                                  |
-| ![React Hook Form](https://img.shields.io/badge/React%20Hook%20Form-%23EC5990.svg?style=for-the-badge&logo=reacthookform&logoColor=white) | Gerenciar os formulários e auxiliar na validação dos dados no front-end.                               |
-| ![Supabase](https://img.shields.io/badge/Supabase-%233ECF8E.svg?style=for-the-badge&logo=supabase&logoColor=white)                        | Gerenciar o banco de dados, a autenticação e os demais serviços utilizados pela aplicação.             |
-| ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)                              | Hospedar e disponibilizar a aplicação na internet por meio do deploy.                                  |
+| Technology                                                                                                                                | Purpose                                                                          |
+| :---------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------- |
+| ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)                  | Improve type safety and identify potential errors during development.            |
+| ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)                             | Simplify and speed up interface development through reusable components.         |
+| ![Next JS](https://img.shields.io/badge/Next-%23000.svg?style=for-the-badge&logo=next.js&logoColor=white)                                 | Improve the application's SEO and simplify server-side operations.               |
+| ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)              | Make page styling more practical and efficient.                                  |
+| ![React Hook Form](https://img.shields.io/badge/React%20Hook%20Form-%23EC5990.svg?style=for-the-badge&logo=reacthookform&logoColor=white) | Manage forms and assist with client-side data validation.                        |
+| ![Supabase](https://img.shields.io/badge/Supabase-%233ECF8E.svg?style=for-the-badge&logo=supabase&logoColor=white)                        | Manage the database, authentication, and other services used by the application. |
+| ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)                              | Host and deploy the application, making it available online.                     |
 
 <h2 id="features">📝 Features</h2>
 
-### Clientes
+### Customers
 
-- Busca por barbearias
-- Agendamento
-- Cancelamento de horários
-- Avaliação de barbearias
+- Search for barbershops
+- Book appointments
+- Cancel appointments
+- Rate barbershops
 
-### Barbeiros
+### Barbers
 
-- Cadastro de barbearia
-- Adição de novos horários
-- Edição de novos horários
-- Remover horários
-- Desmarcar horários
-- Editar informações da barbearia
+- Register a barbershop
+- Add new time slots
+- Edit existing time slots
+- Remove time slots
+- Cancel appointments
+- Edit barbershop information
 
-<h2 id="screenshots">📸 Screenshots</h2>
+<h2 id="screenshots">📸 Project screenshots</h2>
 
 <p align="center">
   <img src="./docs/images/landing-page.png">
@@ -52,8 +54,8 @@ O CorteJá é uma plataforma que ajuda barbeiros a aumentar a visibilidade de su
   <img src="./docs/images/tela-catalogo.png">
 </p>
 
-<h2 id="getting-started">🚀 Getting started</h2>
+<h2 id="getting-started">🚀 Access CorteJá</h2>
 
-Para utilizar o CorteJá, basta acessar a aplicação através do link abaixo:
+To use CorteJá, simply access the application through the link below:
 
 🔗 [projeto-corte-ja.vercel.app](https://projeto-corte-ja.vercel.app/)
